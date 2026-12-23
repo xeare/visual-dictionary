@@ -22,7 +22,7 @@ Run `npm install` once if `node_modules` is missing. Drawing the images needs Ch
 5. **Write the file**, following the two sections below. The types in `src/dictionary/word.ts` and `src/pictures/picture.ts` document every field.
 6. **Link it both ways.** Add the word to `confusedWith` of its look-alikes, and them to its own.
 7. **Build and check:** `npm run build`, then `npx vitest run -t "<id>"`.
-8. **Look at `refs/<id>.png` yourself.** This step is not optional; the checks cannot tell whether a picture is clear. See "Judge the picture".
+8. **Look at `refs/<id>.png` and `cards/<id>.webp` yourself.** The second is the card in the gallery. This step is not optional; the checks cannot tell whether a picture is clear. See "Judge the picture".
 9. When every word is done, run `npm run check` once.
 
 ### The text
@@ -80,7 +80,7 @@ If any answer is no, change the picture and look again. Exaggerate: a textbook e
 
 1. Delete `src/words/<category>/<id>.ts`.
 2. Remove its id from every `confusedWith` (search `src/words` for `'<id>'`), and drop mentions of it in `wrong`. If that leaves a word with no look-alike, give it another real one.
-3. Run `npm run check`. The build deletes the unused image; if it says it could not, tell the user which file to delete.
+3. Run `npm run check`. The build deletes the unused images from `refs/` and `cards/`; if it says it could not, tell the user which files to delete.
 
 ## Change a word
 

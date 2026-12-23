@@ -5,6 +5,9 @@ import { cn } from '@/lib/utils';
 import { CopyButton } from './CopyButton';
 import { Picture } from './Picture';
 
+/** While developing, saved images would be missing or out of date, so every card is drawn live. */
+const drawsEveryCard = import.meta.env.DEV;
+
 interface Props {
   word: Word;
   isSelected: boolean;
@@ -21,7 +24,22 @@ export const Card = memo(function Card({ word, isSelected, onSelect }: Props) {
         isSelected && 'ring-primary hover:ring-primary ring-4',
       )}
     >
-      <Picture word={word} plays={isSelected} asCard className="aspect-[4/3] w-full" />
+      <div className="relative aspect-[4/3]">
+        {!drawsEveryCard && (
+          <img
+            src={`cards/${word.id}.webp`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="size-full"
+          />
+        )}
+        {/* Transparent until it has drawn, so the saved image shows until then. */}
+        {(isSelected || drawsEveryCard) && (
+          <Picture word={word} plays={isSelected} asCard className="absolute inset-0 size-full" />
+        )}
+      </div>
       <div
         className={cn(
           'flex min-h-9 items-center px-2.5 py-1 text-[17px] leading-tight font-bold',

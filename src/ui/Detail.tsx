@@ -71,13 +71,21 @@ export function Detail({ word, onOpen }: Props) {
             {word.id}.png
           </a>
         )}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <CopyButton
             size="lg"
-            className="h-11 flex-2 text-base font-bold"
+            className="h-11 flex-1 text-base font-bold"
             copy={() => navigator.clipboard.writeText(requestFor(word, location.href))}
           >
-            Copy this
+            Copy with image
+          </CopyButton>
+          <CopyButton
+            size="lg"
+            variant="outline"
+            className="h-11 flex-1 text-base font-semibold"
+            copy={() => navigator.clipboard.writeText(word.ask)}
+          >
+            Copy text
           </CopyButton>
           <CopyButton
             size="lg"

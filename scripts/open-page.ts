@@ -31,6 +31,8 @@ export async function openPage(): Promise<{ page: Page; problems: string[]; clos
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(error.message));
   page.on('console', (message) => {
+    // The build opens the page before it has saved the cards of new words. A test checks they all load.
+    if (message.location().url.includes('/cards/')) return;
     if (message.type() === 'error') problems.push(message.text());
   });
   await page.goto(new URL('index.html', project).href);

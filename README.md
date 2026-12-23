@@ -4,6 +4,8 @@ Open `index.html`. Find a picture that looks like what you have in mind, and cop
 
 `refs/` has one image per word that any agent can read, and `refs/index.md` lists them all.
 
+`cards/` has the small images the page shows. Keep it beside `index.html`.
+
 ## Adding and removing words
 
 Open this folder with an agent and ask: "add chromatic aberration", "remove halftone", "add these five". The `dictionary-words` skill tells it how.
@@ -16,7 +18,7 @@ Needs Node 22 or later, and Chrome or Edge.
 | --- | --- |
 | `npm install` | Once, before anything else |
 | `npm run dev` | Live preview while you change things |
-| `npm run build` | Rebuilds `index.html` and the images of changed words |
+| `npm run build` | Rebuilds `index.html`, and the `refs/` and `cards/` images of changed words |
 | `npm run check` | Builds, then checks every word, picture and control |
 
 - `src/words/` has one file per word, in a folder per category.

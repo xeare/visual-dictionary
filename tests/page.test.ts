@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openPage } from '../scripts/open-page';
-import { fingerprints, refs, savedFingerprints } from '../scripts/reference-files';
+import { cards, fingerprints, refs, savedFingerprints } from '../scripts/reference-files';
 import { words } from '../src/dictionary/dictionary';
 
 // Everything here runs the built index.html, so run "npm run build" first ("npm run check" does).
@@ -19,6 +19,20 @@ it('was built from the current words', async () => {
 it('has an up-to-date agent image for every word', async () => {
   expect(await savedFingerprints()).toEqual(await fingerprints());
   expect(words.filter(({ id }) => !existsSync(new URL(`${id}.png`, refs))).map(({ id }) => id)).toEqual([]);
+});
+
+it('has a card image for every word', async () => {
+  expect(words.filter(({ id }) => !existsSync(new URL(`${id}.webp`, cards))).map(({ id }) => id)).toEqual([]);
+  const broken = await opened.page.evaluate(async () => {
+    const loads = window.visualDictionary.words.map(async ({ id }) => {
+      const image = new Image();
+      image.src = `cards/${id}.webp`;
+      await image.decode().catch(() => {});
+      return image.naturalWidth ? [] : [id];
+    });
+    return (await Promise.all(loads)).flat();
+  });
+  expect(broken).toEqual([]);
 });
 
 describe('pictures', () => {
@@ -62,7 +76,9 @@ describe('using it', () => {
   const picked = () =>
     opened.page.locator('[data-testid=gallery] button[aria-pressed=true][aria-label*=":"]').count();
   const title = () => opened.page.locator('article h2').textContent();
-  const clipboard = () => opened.page.evaluate(() => navigator.clipboard.readText());
+  // Windows hands text back with its own line endings.
+  const clipboard = async () =>
+    (await opened.page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r\n', '\n');
 
   beforeEach(async () => {
     await opened.page.evaluate(() => localStorage.clear());
@@ -85,6 +101,16 @@ describe('using it', () => {
     const [ask, image] = (await clipboard()).split('\nReference image: ');
     expect(ask).toBe(words.find(({ id }) => id === 'overshoot')!.ask);
     expect(existsSync(image!)).toBe(true);
+  });
+
+  it('copies the text with or without the image path', async () => {
+    const { page } = opened;
+    const { ask, id } = words[0]!;
+    await page.getByRole('button', { name: 'Copy text', exact: true }).click();
+    await expect.poll(clipboard).toBe(ask);
+    await page.getByRole('button', { name: 'Copy with image', exact: true }).click();
+    await expect.poll(clipboard).toContain(`${ask}\nReference image: `);
+    expect(await clipboard()).toContain(`${id}.png`);
   });
 
   it('copies the image itself', async () => {
@@ -137,7 +163,14 @@ describe('using it', () => {
     const { page } = opened;
     await pick('overshoot');
     await settle();
-    expect([await isMoving('overshoot'), await isMoving('anticipation')]).toEqual([true, false]);
+    expect(await isMoving('overshoot')).toBe(true);
+    // The rest are saved images, so opening the page does not draw them.
+    expect(await page.locator('[data-testid=gallery] canvas').count()).toBe(1);
+    const saved = card('anticipation').locator('img');
+    await saved.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => saved.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
     await page.getByRole('button', { name: 'Pause', exact: true }).click();
     await settle();
     expect(await isMoving('overshoot')).toBe(false);
@@ -145,20 +178,23 @@ describe('using it', () => {
 
   it('shows the telling moment of a picture chosen while paused', async () => {
     const { page } = opened;
-    const look = () =>
-      card('overshoot')
-        .locator('canvas')
-        .evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
-    await card('overshoot').scrollIntoViewIfNeeded();
-    await settle();
-    const before = await look();
     await page.getByRole('button', { name: 'Pause', exact: true }).click();
     await pick('overshoot');
     await settle();
-    expect(await look()).toBe(before);
+    const showsStill = await card('overshoot')
+      .locator('canvas')
+      .evaluate((canvas: HTMLCanvasElement) => {
+        const { words, drawPicture } = window.visualDictionary;
+        const word = words.find(({ id }) => id === 'overshoot')!;
+        const still = document.createElement('canvas');
+        [still.width, still.height] = [canvas.width, canvas.height];
+        drawPicture(still, word, { time: word.picture.still, asCard: true });
+        return canvas.toDataURL() === still.toDataURL();
+      });
+    expect(showsStill).toBe(true);
   }, 60_000);
 
-  it('draws a picture at full sharpness again once it stops playing', async () => {
+  it('draws a picture at full sharpness again once it is paused', async () => {
     const { page } = opened;
     const sharp = () =>
       card('ambient-occlusion')
@@ -166,7 +202,7 @@ describe('using it', () => {
         .evaluate((canvas: HTMLCanvasElement) => canvas.width / canvas.clientWidth);
     await pick('ambient-occlusion');
     await page.waitForTimeout(12_000);
-    await pick('fill-light');
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
     await expect.poll(sharp).toBeGreaterThan(0.98);
   }, 60_000);
 

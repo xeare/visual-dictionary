@@ -24,12 +24,32 @@ export default defineWord({
     kind: 'painted',
     still: 1.0,
     glsl: /* glsl */ `
+// Loops that start at zero (a uniform) are not unrolled. Otherwise Windows takes a minute to compile this.
+float layers(vec2 p) {
+  float sum = 0.0, size = 0.5;
+  for (int i = zero; i < 5; i++) {
+    sum += noise(p) * size;
+    p = p * 2.03 + 17.0;
+    size *= 0.5;
+  }
+  return sum;
+}
+float layers(vec3 p) {
+  float sum = 0.0, size = 0.5;
+  for (int i = zero; i < 4; i++) {
+    sum += noise(p) * size;
+    p = p * 2.03 + 17.0;
+    size *= 0.5;
+  }
+  return sum;
+}
+
 float bankHeight(vec2 xz) {
   float shoreCurve = -0.82 + 0.48 * sin(xz.y * 0.55 + 0.6) - 0.34 * xz.y;
   float slope = clamp((shoreCurve - xz.x) * 0.40, -0.6, 1.35);
   float backSlope = clamp((-xz.y - 2.45 + 0.42 * sin(xz.x * 0.72)) * 0.36, -0.5, 1.1);
   float h = max(slope, backSlope) - 0.08;
-  h += 0.05 * (fbm(xz * 1.4 + 2.1) - 0.5);
+  h += 0.05 * (layers(xz * 1.4 + 2.1) - 0.5);
   h += 0.014 * (noise(xz * 14.0) - 0.5);
   return h;
 }
@@ -40,8 +60,10 @@ float rockD(vec3 p, vec3 c, vec3 s, float r, float seed) {
   float d = (length(q) - r) * min(s.x, min(s.y, s.z));
   float flatTop = (q.y - r * 0.78) * s.y;
   d = max(d, flatTop - 0.14);
-  float strata = sin(p.y * 7.0 + fbm(p * 2.1 + seed) * 3.5) * 0.025;
-  float n = fbm(p * 1.9 + seed) - 0.5;
+  // Too far away for the roughness to matter, and it is most of the work.
+  if (d > 0.7) return d - 0.12;
+  float strata = sin(p.y * 7.0 + layers(p * 2.1 + seed) * 3.5) * 0.025;
+  float n = layers(p * 1.9 + seed) - 0.5;
   float n2 = noise(p * 6.0 + seed * 2.3) - 0.5;
   return d + 0.16 * n + 0.032 * n2 + strata;
 }
@@ -72,11 +94,15 @@ vec2 mapInfo(vec3 p) {
   vec2 res = vec2(dBank, 1.0);
 
   // Hero boulder on left-center, companion boulder on far-left, low stepping stone in foreground
-  float b1 = rockD(p, vec3(-0.76, 0.44, 0.34), vec3(1.16, 0.92, 0.96), 0.80, 1.7);
-  float b2 = rockD(p, vec3(-1.82, 0.22, 1.28), vec3(0.74, 0.58, 0.70), 0.62, 5.4);
-  float b3 = rockD(p, vec3(0.22, 0.06, 1.38), vec3(0.56, 0.44, 0.48), 0.54, 9.1);
-  float b4 = rockD(p, vec3(-1.38, 0.18, -0.95), vec3(0.92, 0.64, 0.78), 0.68, 12.6);
-  float dRocks = min(min(b1, b2), min(b3, b4));
+  float dRocks = 1e3;
+  for (int i = zero; i < 4; i++) {
+    vec3 c = vec3(-0.76, 0.44, 0.34), s = vec3(1.16, 0.92, 0.96);
+    float r = 0.80, seed = 1.7;
+    if (i == 1) { c = vec3(-1.82, 0.22, 1.28); s = vec3(0.74, 0.58, 0.70); r = 0.62; seed = 5.4; }
+    if (i == 2) { c = vec3(0.22, 0.06, 1.38); s = vec3(0.56, 0.44, 0.48); r = 0.54; seed = 9.1; }
+    if (i == 3) { c = vec3(-1.38, 0.18, -0.95); s = vec3(0.92, 0.64, 0.78); r = 0.68; seed = 12.6; }
+    dRocks = min(dRocks, rockD(p, c, s, r, seed));
+  }
   if (dRocks < res.x) res = vec2(dRocks, 2.0);
 
   float dWood = pilingsD(p);
@@ -99,12 +125,12 @@ vec3 skyCol(vec3 way) {
   // Soft high clouds
   if (way.y > 0.03) {
     vec2 cuv = way.xz / (way.y + 0.25) * 1.1;
-    float cl = smoothstep(0.52, 0.78, fbm(cuv + vec2(0.8, -0.3)));
+    float cl = smoothstep(0.52, 0.78, layers(cuv + vec2(0.8, -0.3)));
     c = mix(c, vec3(0.94, 0.96, 0.98), cl * 0.45 * smoothstep(0.03, 0.24, way.y));
   }
   // Distant alpine mountain ridge across the lake
   float ang = atan(way.x, -way.z);
-  float mtn = 0.075 + 0.075 * sin(ang * 2.7 + 0.5) + 0.045 * (fbm(vec2(ang * 5.2, 1.4)) - 0.5);
+  float mtn = 0.075 + 0.075 * sin(ang * 2.7 + 0.5) + 0.045 * (layers(vec2(ang * 5.2, 1.4)) - 0.5);
   if (way.y > 0.0 && way.y < mtn) {
     float snow = smoothstep(mtn - 0.035, mtn - 0.008, way.y + 0.025 * (noise(vec2(ang * 18.0, way.y * 30.0)) - 0.5));
     vec3 ridge = mix(vec3(0.22, 0.34, 0.48), vec3(0.76, 0.83, 0.90), snow * 0.42);
@@ -117,10 +143,8 @@ vec3 skyCol(vec3 way) {
   return c;
 }
 
-vec3 shadeSolid(vec3 pos, vec3 n, vec3 way, float matId) {
+vec3 shadeSolid(vec3 pos, vec3 n, vec3 way, float matId, float occ, float sh) {
   vec3 sunDir = normalize(vec3(0.52, 0.56, 0.64));
-  float occ = occlusion(pos, n);
-  float sh = shadow(pos + n * 0.015, sunDir, 0.14);
 
   // Realistic linear-space warm pale dry stone, wood, and pebble colors
   vec3 dryAlbedo;
@@ -130,16 +154,16 @@ vec3 shadeSolid(vec3 pos, vec3 n, vec3 way, float matId) {
   if (matId < 1.5) {
     // Warm pale pebble & gravel lakeside bank
     float peb = noise(pos.xz * 26.0) * 0.55 + noise(pos.xz * 58.0) * 0.45;
-    float patchN = fbm(pos.xz * 2.4 + 3.0);
+    float patchN = layers(pos.xz * 2.4 + 3.0);
     dryAlbedo = mix(vec3(0.32, 0.28, 0.22), vec3(0.48, 0.43, 0.35), peb);
     dryAlbedo *= 0.85 + 0.28 * patchN;
     dryRough = 0.94;
   } else if (matId < 2.5) {
     // Weathered warm pale granite/limestone boulders
-    float rockN = fbm(pos * 4.2 + 1.2);
+    float rockN = layers(pos * 4.2 + 1.2);
     float fineN = noise(pos * 18.0);
-    float crack = smoothstep(0.46, 0.50, abs(fbm(pos * 3.6 + 4.1) - 0.5));
-    float lichen = smoothstep(0.60, 0.84, n.y) * smoothstep(0.54, 0.78, fbm(pos.xz * 3.5 + 7.0));
+    float crack = smoothstep(0.46, 0.50, abs(layers(pos * 3.6 + 4.1) - 0.5));
+    float lichen = smoothstep(0.60, 0.84, n.y) * smoothstep(0.54, 0.78, layers(pos.xz * 3.5 + 7.0));
     dryAlbedo = mix(vec3(0.28, 0.26, 0.23), vec3(0.45, 0.41, 0.36), rockN);
     dryAlbedo *= (0.86 + 0.24 * fineN) * (0.84 + 0.16 * crack);
     dryAlbedo = mix(dryAlbedo, vec3(0.24, 0.29, 0.18), lichen * 0.35 * smoothstep(0.54, 0.88, pos.y));
@@ -156,7 +180,7 @@ vec3 shadeSolid(vec3 pos, vec3 n, vec3 way, float matId) {
   }
 
   // Wet shoreline band: climbs ~35-44 cm above y = 0 with organic capillary wicking
-  float wickNoise = 0.11 * (fbm(pos.xz * 2.5 + vec2(1.7, 3.9)) - 0.5)
+  float wickNoise = 0.11 * (layers(pos.xz * 2.5 + vec2(1.7, 3.9)) - 0.5)
                   + 0.05 * (noise(pos.xz * 8.5) - 0.5)
                   + 0.10 * grainVar;
   float wetTop = 0.44 + wickNoise;
@@ -197,19 +221,51 @@ vec3 picture(vec2 p) {
   float tSolid = march(from, way, 22.0);
   float tWater = way.y < -0.0005 ? -from.y / way.y : -1.0;
 
+  bool onLand = tSolid > 0.0 && (tWater < 0.0 || tSolid < tWater);
+  bool onWater = !onLand && tWater > 0.0 && tWater < 45.0;
+  if (!onLand && !onWater) return skyCol(way);
+  vec3 pos = from + way * (onLand ? tSolid : tWater);
+
+  // Which way the surface faces, how open it is, and what it is made of. One loop, because every
+  // separate use of the map adds seconds of compiling.
+  vec3 n = vec3(0.0);
+  float shut = 0.0, weight = 1.0, matId = 0.0, nearObj = 0.0;
+  for (int i = zero; i < 10; i++) {
+    vec3 e = 0.5773 * (2.0 * vec3((((i + 3) >> 1) & 1), ((i >> 1) & 1), (i & 1)) - 1.0);
+    float h = 0.02 + 0.11 * float(i - 4);
+    vec3 q = pos;
+    if (onWater) q.y = 0.28;
+    else if (i < 4) q += 0.0009 * e;
+    else if (i < 9) q += n * h;
+    vec2 info = mapInfo(q);
+    if (onWater) {
+      n = vec3(0.0, 1.0, 0.0);
+      nearObj = info.x;
+      break;
+    }
+    if (i < 4) n += e * info.x;
+    if (i == 3) n = normalize(n);
+    if (i > 3 && i < 9) {
+      shut += (h - info.x) * weight;
+      weight *= 0.78;
+    }
+    matId = info.y;
+  }
+  float occ = clamp(1.0 - 1.5 * shut, 0.0, 1.0);
+  vec3 sunDir = normalize(vec3(0.52, 0.56, 0.64));
+  // Worked out once for land and water, which also halves what has to be compiled.
+  float sh = shadow(pos + n * (onLand ? 0.015 : 0.03), sunDir, onLand ? 0.14 : 0.16);
+
   // Hit solid above water
-  if (tSolid > 0.0 && (tWater < 0.0 || tSolid < tWater)) {
-    vec3 pos = from + way * tSolid;
-    vec3 n = normalAt(pos);
-    float matId = mapInfo(pos).y;
-    vec3 col = shadeSolid(pos, n, way, matId);
+  if (onLand) {
+    vec3 col = shadeSolid(pos, n, way, matId, occ, sh);
     float haze = smoothstep(8.5, 22.0, tSolid);
     return mix(col, skyCol(way), haze * 0.62);
   }
 
   // Hit calm lake water surface (identical in both without and with)
-  if (tWater > 0.0 && tWater < 45.0) {
-    vec3 wp = from + way * tWater;
+  {
+    vec3 wp = pos;
     // Gentle lake ripples
     vec2 wuv = wp.xz * 2.8;
     float r1 = noise(wuv + vec2(time * 0.25, -time * 0.18)) - 0.5;
@@ -220,12 +276,9 @@ vec3 picture(vec2 p) {
     vec3 refl = skyCol(rWay);
 
     // Subtle reflection darkening where nearby rocks and pilings stand over the water
-    float nearObj = map(vec3(wp.x, 0.28, wp.z));
     float reflShadow = smoothstep(-0.15, 0.55, nearObj);
     refl *= mix(0.40, 1.0, reflShadow);
 
-    vec3 sunDir = normalize(vec3(0.52, 0.56, 0.64));
-    float sh = shadow(wp + vec3(0.0, 0.03, 0.0), sunDir, 0.16);
     float fres = 0.06 + 0.88 * pow(1.0 - max(dot(wn, -way), 0.0), 4.0);
 
     // Calm alpine lake water body color
@@ -245,8 +298,6 @@ vec3 picture(vec2 p) {
     float distFade = smoothstep(10.0, 42.0, tWater);
     return mix(col, skyCol(vec3(way.x, max(way.y, 0.01), way.z)), distFade * 0.72);
   }
-
-  return skyCol(way);
 }
 `,
   },

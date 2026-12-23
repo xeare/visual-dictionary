@@ -15,7 +15,7 @@ export function referencePath(word: Pick<Word, 'id'>, page: string): string | un
   return url.host ? `\\\\${url.host}${path.replaceAll('/', '\\')}` : path;
 }
 
-/** What "Copy this" puts on the clipboard. */
+/** What "Copy with image" puts on the clipboard: the sentence, and where an agent finds the image. */
 export function requestFor(word: Pick<Word, 'id' | 'ask'>, page: string): string {
   const path = referencePath(word, page);
   return path ? `${word.ask}\nReference image: ${path}` : word.ask;

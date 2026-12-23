@@ -3,12 +3,14 @@ import { readFile, readdir } from 'node:fs/promises';
 import { project } from './open-page';
 
 export const refs = new URL('refs/', project);
+/** What the gallery shows for every card that is not selected. */
+export const cards = new URL('cards/', project);
 export const manifestFile = new URL('manifest.json', refs);
 
 const read = async (path: string) =>
   (await readFile(new URL(path, project), 'utf8')).replaceAll('\r\n', '\n');
 
-/** Word id to a fingerprint of everything its image is made from, so stale images can be spotted. */
+/** Word id to a fingerprint of everything its images are made from, so stale images can be spotted. */
 export async function fingerprints(): Promise<Record<string, string>> {
   const drawing = (await readdir(new URL('src/pictures/', project)))
     .sort()
