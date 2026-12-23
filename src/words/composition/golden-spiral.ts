@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'golden ratio fibonacci phi spiral curl swirl flow eye focal natural curve composition shell wave nautilus framing sweep guide arc',
-  confusedWith: ['rule-of-thirds', 'symmetry'],
+  confusedWith: ['rule-of-thirds', 'symmetry', 'radial-composition', 's-curve'],
   order: 7,
   picture: {
     kind: 'painted',

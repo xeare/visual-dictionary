@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'empty space breathing room minimalist lonely vast spacious uncluttered open sky calm clean composition white space sparse isolated quiet crowded busy journey',
-  confusedWith: ['silhouette', 'scale-reference'],
+  confusedWith: ['silhouette', 'scale-reference', 'asymmetrical-balance', 'fill-the-frame'],
   order: 55,
   picture: {
     kind: 'painted',

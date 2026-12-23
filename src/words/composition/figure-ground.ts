@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'separation camouflage blends busy background clutter readability pop foreground lost hard to see noisy wall character visibility',
-  confusedWith: ['value-contrast', 'readable-silhouette'],
+  confusedWith: ['value-contrast', 'readable-silhouette', 'tangents'],
   order: 25,
   picture: {
     kind: 'painted',

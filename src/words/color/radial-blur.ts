@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'zoom blur speed boost warp rush dash nitro impact streaks from center tunnel hyperspace adrenaline fast',
-  confusedWith: ['motion-blur', 'depth-of-field', 'dolly-zoom', 'chromatic-aberration'],
+  confusedWith: ['motion-blur', 'depth-of-field', 'dolly-zoom', 'chromatic-aberration', 'radial-composition'],
   order: 62,
   picture: {
     kind: 'scene',

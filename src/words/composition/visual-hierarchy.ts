@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'priority focal point attention order cluttered competing noisy importance eye busy primary secondary tertiary emphasis dominant read glance',
-  confusedWith: ['scale-reference', 'set-dressing'],
+  confusedWith: ['scale-reference', 'set-dressing', 'pattern-break', 'triangular-composition'],
   order: 55,
   picture: {
     kind: 'painted',

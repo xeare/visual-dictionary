@@ -18,7 +18,14 @@ export default defineWord({
   ],
   searches:
     'off center framing grid 3x3 third balance cinematic shot layout composition camera placement horizon dead center bullseye lead room',
-  confusedWith: ['lead-room', 'leading-lines', 'value-contrast', 'golden-spiral'],
+  confusedWith: [
+    'lead-room',
+    'leading-lines',
+    'value-contrast',
+    'golden-spiral',
+    'asymmetrical-balance',
+    'rule-of-odds',
+  ],
   order: 5,
   picture: {
     kind: 'scene',

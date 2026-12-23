@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Only zooming in, so the subject grows too', 'Faces stretched like in a door peephole'],
   searches:
     'zoom telephoto wide angle fov field of view lens mm background compression flat big mountain portrait camera distance',
-  confusedWith: ['dolly-zoom', 'isometric', 'lens-distortion'],
+  confusedWith: ['dolly-zoom', 'isometric', 'lens-distortion', 'fill-the-frame', 'one-point-perspective'],
   order: 100,
   picture: {
     kind: 'painted',

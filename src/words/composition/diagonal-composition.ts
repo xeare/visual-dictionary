@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'slant angled dynamic energy action slope tension movement static flat diagonal composition ridge uphill sweep drama momentum',
-  confusedWith: ['leading-lines', 'tilted-camera'],
+  confusedWith: ['leading-lines', 'tilted-camera', 's-curve'],
   order: 12,
   picture: {
     kind: 'painted',

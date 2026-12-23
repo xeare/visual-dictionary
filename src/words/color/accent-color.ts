@@ -10,7 +10,13 @@ export default defineWord({
   wrong: ['The bright color used on random decoration', 'Many bright colors fighting for attention'],
   searches:
     "pop of color red highlight where do i go guide player yellow paint mirror's edge one color stands out splash climbable ledge",
-  confusedWith: ['complementary-colors', 'limited-palette', 'value-contrast', 'desaturation'],
+  confusedWith: [
+    'complementary-colors',
+    'limited-palette',
+    'value-contrast',
+    'desaturation',
+    'pattern-break',
+  ],
   order: 36,
   picture: {
     kind: 'painted',

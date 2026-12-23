@@ -16,7 +16,17 @@ export default defineWord({
   ],
   searches:
     'wes anderson mirror balanced centered formal axis hallway grand order kubrick shining one-point corridor throne hall composition symmetrical',
-  confusedWith: ['frame-within-a-frame', 'set-dressing', 'golden-spiral', 'art-deco'],
+  confusedWith: [
+    'frame-within-a-frame',
+    'set-dressing',
+    'golden-spiral',
+    'art-deco',
+    'asymmetrical-balance',
+    'knolling',
+    'one-point-perspective',
+    'radial-composition',
+    'triangular-composition',
+  ],
   order: 18,
   picture: {
     kind: 'painted',
