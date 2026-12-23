@@ -25,7 +25,7 @@ function drawArena(c: CanvasRenderingContext2D) {
   wall.addColorStop(0, '#302620');
   wall.addColorStop(1, '#44372d');
   c.fillStyle = wall;
-  c.fillRect(0, 0, 760, ground);
+  c.fillRect(-900, -900, 3000, 900 + ground);
 
   // Subtle distant arena pillars for depth without clutter
   c.fillStyle = 'rgba(20, 15, 12, 0.22)';
@@ -35,9 +35,9 @@ function drawArena(c: CanvasRenderingContext2D) {
 
   // Subtle floor horizon band
   c.fillStyle = '#241c17';
-  c.fillRect(0, ground, 760, 520 - ground);
+  c.fillRect(-900, ground, 3000, 900);
   c.fillStyle = 'rgba(255, 224, 185, 0.14)';
-  c.fillRect(0, ground, 760, 3);
+  c.fillRect(-900, ground, 3000, 3);
 }
 
 function drawEnemyDrone(c: CanvasRenderingContext2D, x: number, y: number, time: number, phase: number) {

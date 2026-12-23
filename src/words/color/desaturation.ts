@@ -38,7 +38,7 @@ export default defineWord({
 vec3 effect(vec2 uv) {
   vec3 c = screen(scene(uv));
   float luma = dot(c, vec3(.2126, .7152, .0722));
-  return mix(vec3(luma), c, .15);
+  return mix(vec3(luma), c, .28);
 }
 `,
       },

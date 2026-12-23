@@ -21,7 +21,7 @@ export default defineWord({
   summary: 'Fast camera zoom-in on impact',
   meaning:
     'The camera snaps briefly inward toward a heavy hit, then eases smoothly back to normal framing. Unlike random screen shake, this single clean pulse makes impacts feel focused and forceful without rattling the whole view.',
-  ask: 'Add a camera punch on heavy impact: zoom in 15 to 25 percent with a slight kick toward the hit, then ease smoothly back within 200 ms without random shaking.',
+  ask: 'Add a camera punch on heavy impact: zoom in 5 to 15 percent with a slight kick toward the hit, then ease smoothly back within 200 ms without random shaking.',
   right: [
     'Whole frame snaps briefly closer on impact',
     'Smooth recovery back to normal framing without jitter',

@@ -3,6 +3,7 @@ import { drawFigure, walkingFeet } from '../../pictures/figure';
 
 const [ground, stride, speed] = [430, 96, 180];
 const cycleLen = stride * 2;
+const zoom = 1.3;
 
 function poseAt(time: number, on: boolean) {
   const x = 120 + time * speed;
@@ -136,17 +137,23 @@ export default defineWord({
   picture: {
     kind: 'motion',
     background: '#5a352a',
-    loop: 2.8,
+    loop: (cycleLen * 3) / speed,
     still: 1.47,
-    frames: [0.4, 0.93, 1.47, 2.0, 2.53],
+    frames: [0.4, 0.67, 0.93, 1.2, 1.47],
     draw(pen, time, on) {
       const { c, floor } = pen;
       floor(ground);
 
+      // The view walks along with them, close up, so three full strides loop without a jump
+      c.save();
+      c.translate(380, ground);
+      c.scale(zoom, zoom);
+      c.translate(-120 - time * speed, -ground);
+
       // Even floor tick marks so identical walking speed and stride are unmistakable
-      for (let i = -2; i < 14; i++) {
+      for (let i = -8; i < 20; i++) {
         c.fillStyle = '#ffffff30';
-        c.fillRect(i * 76 + 18, ground, 5, 20);
+        c.fillRect(i * 72 + 18, ground, 5, 20);
       }
 
       const pose = poseAt(time, on);
@@ -232,6 +239,7 @@ export default defineWord({
 
       drawCap(c, pose.head, pose.capTilt, pose.capLift);
       drawBag(c, pose.hands[0], pose.bagTilt);
+      c.restore();
     },
   },
 });

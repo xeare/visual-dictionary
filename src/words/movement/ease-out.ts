@@ -12,11 +12,12 @@ export default defineWord({
   ],
   wrong: [
     'Even spacing all the way across that slams to a dead stop (that is linear)',
+    'Starting gently before it speeds up (that is easing)',
     'Rebounding back off the target (that is bounce)',
   ],
   searches:
     'ease out decelerate deceleration snappy responsive cushioned ui menu slide settle smooth stop tween cubic exponential fast start slow end dash panel glide brake',
-  confusedWith: ['bounce', 'follow-camera', 'staggered-timing'],
+  confusedWith: ['easing', 'ease-in', 'bounce', 'follow-camera', 'staggered-timing'],
   order: 7,
   picture: {
     kind: 'motion',

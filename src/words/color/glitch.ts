@@ -15,6 +15,7 @@ export default defineWord({
     'Smooth rainbow fringes only at screen corners (that is chromatic aberration)',
     'Even dark horizontal lines across the whole frame (that is scanlines)',
     'Uniform blur or color wash hiding the whole picture',
+    'Flashing faster than 3 times a second, which can trigger seizures',
   ],
   searches:
     'corrupt corrupted data tear tearing static signal broken cyber cyberpunk hack hacking vhs artifact error distortion datamosh rgb split malfunction',
@@ -42,8 +43,8 @@ float box(vec2 uv, vec2 p, vec2 s) {
 }
 
 vec3 effect(vec2 uv) {
-  // Snappy digital time steps; still = 0.5 lands on step 4 with full burst
-  float t = floor(time * 8.);
+  // Five digital steps a second: snappy, but under 3 full flashes. still = 0.5 lands on step 4 with full burst
+  float t = floor(time * 5. + 2.);
   float cycle = mod(t, 12.);
   float burst = step(1.5, cycle);
   // Deterministic jitter per step (zeroed at still = 0.5 -> t = 4. for textbook framing)

@@ -176,7 +176,7 @@ export default defineWord({
   summary: 'Whole screen flashes bright white',
   meaning:
     'A sudden, bright wash of white or warm color floods the entire viewport on a huge explosion or killing blow, then fades away within a fraction of a second. It sells blinding energy without redrawing the scene.',
-  ask: 'Add a screen flash on explosions or finishers: wash the whole viewport with additive white peaking at 70 to 90 percent and fading in 80 to 150 ms, never turning shapes into silhouettes.',
+  ask: 'Add a screen flash on explosions or finishers: wash the whole viewport with additive white peaking at 70 to 90 percent and fading in 80 to 150 ms, never more than 3 flashes a second.',
   right: [
     'Bright white or warm wash covers the whole frame edge-to-edge at detonation',
     'Peaks instantly on impact and fades back to normal within a split second',

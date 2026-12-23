@@ -12,7 +12,7 @@ function drawRange(c: CanvasRenderingContext2D) {
   sky.addColorStop(0, '#3e472a');
   sky.addColorStop(1, '#55613b');
   c.fillStyle = sky;
-  c.fillRect(0, 0, 760, 355);
+  c.fillRect(-900, -900, 3000, 1255);
 
   // Distant shooting-range berm
   c.fillStyle = '#394127';
@@ -28,7 +28,7 @@ function drawRange(c: CanvasRenderingContext2D) {
 
   // Range floor slab
   c.fillStyle = '#2d331f';
-  c.fillRect(0, 355, 760, 165);
+  c.fillRect(-900, 355, 3000, 900);
 
   // Subtle perspective lane lines converging toward the target
   c.strokeStyle = 'rgba(255, 255, 255, 0.08)';

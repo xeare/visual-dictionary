@@ -74,7 +74,7 @@ float needleLayer(
     float arcDist = abs(dAng) * rIso;
 
     // Fast electric length flutter when playing.
-    float flutter = sin(time * (16. + rndPulse * 10.) + rndPulse * TAU) * .04;
+    float flutter = sin(time * (10. + rndPulse * 6.) + rndPulse * TAU) * .04;
     // Scale start slightly toward corners so the central focal oval stays clean and balanced.
     float reach = mix(minStart, maxStart, pow(rndLen, .82)) * mix(.94, 1.08, clamp((edgeEllip - 1.) * 2.2, 0., 1.)) + flutter;
     if (rEllip <= reach) continue;
@@ -111,7 +111,7 @@ vec3 effect(vec2 uv) {
   float fine = needleLayer(ang, rIso, rEllip, edgeEllip, 114., 23., .67, .96, .0018, .0062, .72, 1.35);
   // Layer 3: High-energy electric-cyan accent streaks pulsing outward in time.
   float accent = needleLayer(ang, rIso, rEllip, edgeEllip, 64., 57., .58, .88, .0025, .0085, .48, 1.55);
-  float pulse = .72 + .28 * sin(rEllip * 14. - time * 24. + ang * 2.);
+  float pulse = .72 + .28 * sin(rEllip * 14. - time * 15. + ang * 2.);
 
   vec3 cyanStreak = vec3(.42, .96, 1.25);
   vec3 paleCyan = vec3(.80, .98, 1.18);

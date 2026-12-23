@@ -74,7 +74,9 @@ vec3 paintSky(vec3 way, bool reflectPass) {
   // Giant low sun centered directly above the highway vanishing point
   vec2 sunPos = vec2(0., .225);
   float sunR = .295;
-  float sunDist = length(vec2(sx, sy) - sunPos);
+  // Same flat projection as sx, so the disc stays round
+  float sunY = max(way.y, 0.) / max(-way.z, .12);
+  float sunDist = length(vec2(sx, sunY) - sunPos);
   float sunMask = smoothstep(sunR + .0035, sunR - .0035, sunDist);
 
   // Stars in upper sky (only in synthwave mode, never inside the sun disc)
@@ -100,8 +102,8 @@ vec3 paintSky(vec3 way, bool reflectPass) {
 
   // Sun disc fill: plain pale daylight disc vs blazing golden-to-magenta sliced Outrun sun
   if (sunMask > .001) {
-    vec3 daySun = mix(vec3(1.05, .96, .72), vec3(1.15, 1.08, .86), smoothstep(0., .45, sy));
-    float tSun = clamp((sy + .01) / (sunPos.y + sunR), 0., 1.);
+    vec3 daySun = mix(vec3(1.05, .96, .72), vec3(1.15, 1.08, .86), smoothstep(0., .45, sunY));
+    float tSun = clamp((sunY + .01) / (sunPos.y + sunR), 0., 1.);
     vec3 synthSun = mix(vec3(1.45, .02, .72), vec3(2.25, .18, .22), smoothstep(.03, .42, tSun));
     synthSun = mix(synthSun, vec3(2.45, .88, .06), smoothstep(.38, .72, tSun));
     synthSun = mix(synthSun, vec3(2.55, 2.05, .28), smoothstep(.68, .98, tSun));
@@ -113,10 +115,10 @@ vec3 paintSky(vec3 way, bool reflectPass) {
         float fi = float(i);
         float cy = .216 - fi * .0365;
         float hw = .0048 + fi * .00245;
-        sliceOpen *= smoothstep(hw - .0016, hw + .0016, abs(sy - cy));
+        sliceOpen *= smoothstep(hw - .0016, hw + .0016, abs(sunY - cy));
       }
       // Deep velvet purple sky inside the slice gaps so the cutout bars read razor-sharp at card size
-      vec3 sliceGapSky = mix(vec3(.075, .006, .135), vec3(.032, .004, .085), smoothstep(0., .24, sy));
+      vec3 sliceGapSky = mix(vec3(.075, .006, .135), vec3(.032, .004, .085), smoothstep(0., .24, sunY));
       c = mix(c, sliceGapSky, sunMask * (1. - sliceOpen) * .82);
     }
     vec3 sunCol = mix(daySun, synthSun, on);
@@ -366,7 +368,7 @@ vec3 picture(vec2 p) {
       float pxWorldZ = pxWorldX / max(-way.y, .022);
 
       vec2 gx = gridContribution(gp.x / cellX, .025, pxWorldX / cellX);
-      vec2 gz = gridContribution((gp.z - time * 4.5) / cellZ, .023, pxWorldZ / cellZ);
+      vec2 gz = gridContribution((gp.z - time * 3.2) / cellZ, .023, pxWorldZ / cellZ);
 
       // Electric cyan highway shoulder rails at |x| = 2 * cellX, blazing magenta grid everywhere
       float isShoulder = smoothstep(.24, .06, abs(abs(gp.x) - roadHalf));

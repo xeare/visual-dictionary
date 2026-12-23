@@ -7,7 +7,7 @@ export default defineWord({
     'Right after taking a hit or starting a dodge, the character becomes untouchable for a short window, often blinking to show it. Follow-up attacks pass harmlessly through instead of draining all your health at once.',
   ask: 'Add invincibility frames: grant 0.5 to 1 second of blinking immunity after taking a hit, or 0.2 to 0.4 seconds mid-dodge, so overlapping attacks pass through instead of dealing damage every frame.',
   right: [
-    'The character blinks or turns semi-transparent while immune',
+    'The character blinks (at most 3 times a second) or turns semi-transparent while immune',
     'A second hazard passes straight through with no hit reaction',
     'Solid appearance returns as soon as the safe window ends',
   ],
@@ -47,8 +47,8 @@ export default defineWord({
       const orb2X = contactX + (time - hit2) * orbSpeed;
 
       const inIframes = on && time >= iframeStart && time < iframeEnd;
-      const blinkPhase = ((time - iframeStart) / 0.18) % 1;
-      const ghostPhase = blinkPhase < 0.58;
+      const blinkPhase = ((time - iframeStart) / 0.36) % 1;
+      const ghostPhase = blinkPhase < 0.64;
       const playerAlpha = inIframes ? (ghostPhase ? 0.3 : 0.78) : 1;
 
       // Hit 1 recoil (identical in without and with)

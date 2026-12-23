@@ -58,7 +58,7 @@ export default defineWord({
       floorGrad.addColorStop(0, '#223139');
       floorGrad.addColorStop(1, '#151e24');
       c.fillStyle = floorGrad;
-      c.fillRect(0, 0, 760, 520);
+      c.fillRect(-900, -900, 3000, 3000);
 
       // Subtle arena stone tile grid
       c.save();

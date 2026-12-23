@@ -1,193 +1,183 @@
 import { defineWord } from '../../dictionary/word';
 
-const [ground, size, xStart, xTurn] = [384, 122, 148, 602];
-const [moveStart, moveDuration] = [0.24, 1.88];
-const [maxTilt, cornerRadius] = [0.62, 16];
+// A race track seen from the front: two straights joined by two half circles
+const [middleX, middleY, straight, radius] = [380, 330, 140, 160];
+const lap = 4 * straight + 2 * Math.PI * radius;
+const [loop, size, maxTilt] = [3.2, 118, 0.6];
 
-/** Horizontal position and natural bank angle (radians, + leans right, - leans left) at a given time. */
-function stateAt(time: number): { x: number; tilt: number; moving: number } {
-  const u = (time - moveStart) / moveDuration;
-  if (u <= 0 || u >= 1) return { x: xStart, tilt: 0, moving: 0 };
+/** Where a point on the ground lands in the picture: [x, y, how large things look there]. */
+function onGround(across: number, near: number): [x: number, y: number, scale: number] {
+  const scale = 1 + near * 0.0013;
+  return [middleX + across * scale, middleY + near * 0.62 * scale, scale];
+}
 
-  const phase = Math.PI * u;
-  const s = Math.sin(phase);
-  const c = Math.cos(phase);
-  const pos = s ** 3;
-  const vel = 3 * Math.PI * s * s * c;
-  const acc = 3 * Math.PI * Math.PI * s * (3 * c * c - 1);
-
-  const rawTilt = 0.027 * acc + 0.1 * vel;
-  const tilt = maxTilt * Math.tanh(rawTilt / maxTilt);
-  const fade = Math.min(1, u / 0.08, (1 - u) / 0.08);
-  return { x: xStart + (xTurn - xStart) * pos, tilt, moving: fade };
+/** A point on the track after some distance, optionally off the middle line, with its heading and inward lean. */
+function onTrack(travelled: number, off = 0) {
+  const d = ((travelled % lap) + lap) % lap;
+  const bend = Math.PI * radius;
+  const reach = radius + off;
+  const turn = (side: 1 | -1, along: number) => {
+    const angle = side * (Math.PI / 2 - along / radius);
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    return {
+      across: side * (straight + reach * cos),
+      near: reach * sin,
+      heading: [side * sin, -side * cos] as const,
+      tilt: -side * maxTilt * Math.max(0, cos) ** 0.7,
+    };
+  };
+  if (d < 2 * straight) return { across: d - straight, near: reach, heading: [1, 0] as const, tilt: 0 };
+  if (d < 2 * straight + bend) return turn(1, d - 2 * straight);
+  if (d < 4 * straight + bend) {
+    return { across: 3 * straight + bend - d, near: -reach, heading: [-1, 0] as const, tilt: 0 };
+  }
+  return turn(-1, d - 4 * straight - bend);
 }
 
 export default defineWord({
   name: 'Banking',
   summary: 'Leans inward into turns',
   meaning:
-    'Characters, vehicles and ships tilt into turns and acceleration, just like a runner or bike leaning into a corner. Without it, sharp direction changes look stiff and weightless, like a board-game piece sliding upright on rails.',
-  ask: 'Add banking: tilt the body 15 to 30 degrees inward into turns and acceleration, scaled by lateral force, and level back upright when cruising or stopped instead of staying stiffly vertical.',
+    'Runners, bikes, cars and planes tilt toward the inside of a curve while they turn, and stand upright again on the straight. Without it, turning looks stiff and weightless, like a board-game piece sliding around on rails.',
+  ask: 'Add banking: while turning, tilt the body 15 to 30 degrees sideways toward the inside of the curve, more for sharper and faster turns, and level out on straights instead of staying stiffly upright.',
   right: [
-    'Tilts smoothly inward into every turn and quick start',
-    'Angle grows with sharper turns and returns upright at rest',
+    'Tilts smoothly toward the inside of every curve',
+    'Angle grows with sharper turns and returns upright on the straight',
   ],
   wrong: [
     'Sliding around corners stiffly upright like a chess piece',
     'Leaning the wrong way, outward instead of into the turn',
-    'Pulling back before moving (that is anticipation) or swinging past the stop (that is overshoot)',
+    'Tipping forward to speed up and backward to brake (that is lean)',
   ],
   searches:
-    'bank lean leaning tilt tilting roll carves carving turn turns corner cornering strafe pivot weight inertia centrifugal stiff upright rails bike ship airplane racing rigid robotic',
+    'bank lean leaning tilt tilting roll carves carving turn turns corner cornering strafe pivot weight inertia centrifugal stiff upright rails bike motorcycle ship airplane racing rigid robotic',
   confusedWith: ['anticipation', 'overshoot', 'follow-through', 'secondary-action', 'weight-shift', 'lean'],
   order: 50,
   picture: {
     kind: 'motion',
     background: '#376626',
-    loop: 2.6,
-    still: 1.18,
-    frames: [0.1, 0.7, 1.18, 1.5, 2.38],
-    draw({ c, block, floor }, time, on) {
-      floor(ground);
+    loop,
+    still: 2.72,
+    frames: [0.3, 0.78, 1.1, 1.9, 2.7],
+    draw({ c, block }, time, on) {
+      const edge = (off: number) => {
+        for (let i = 0; i <= 120; i++) {
+          const { across, near } = onTrack((i / 120) * lap * 0.99999, off);
+          const [x, y] = onGround(across, near);
+          if (i) c.lineTo(x, y);
+          else c.moveTo(x, y);
+        }
+        c.closePath();
+      };
 
-      // Hairpin turnaround path guide inside the floor band (identical in both versions)
-      const [topY, botY, turnR] = [424, 476, 26];
-      const midY = (topY + botY) / 2;
-      c.save();
-      c.strokeStyle = '#ffffffdc';
-      c.fillStyle = '#ffffffdc';
-      c.lineWidth = 7.5;
-      c.lineCap = 'round';
-      c.lineJoin = 'round';
+      // The road, the same in both versions
+      c.fillStyle = '#1f3d16';
       c.beginPath();
-      c.moveTo(xStart, topY);
-      c.lineTo(xTurn, topY);
-      c.arc(xTurn, midY, turnR, -Math.PI / 2, Math.PI / 2);
-      c.lineTo(xStart + 16, botY);
-      c.stroke();
-
-      // Outgoing right arrow along the top leg
-      c.beginPath();
-      c.moveTo(396, topY);
-      c.lineTo(372, topY - 13);
-      c.lineTo(372, topY + 13);
-      c.closePath();
-      c.fill();
-
-      // Return left arrowhead at the end of the U-turn path
-      c.beginPath();
-      c.moveTo(xStart - 6, botY);
-      c.lineTo(xStart + 22, botY - 14);
-      c.lineTo(xStart + 22, botY + 14);
-      c.closePath();
-      c.fill();
-
-      // Ground turnaround anchor dots
-      for (const tx of [xStart, xTurn]) {
+      edge(46);
+      edge(-46);
+      c.fill('evenodd');
+      c.strokeStyle = '#ffffff70';
+      c.lineWidth = 4;
+      for (const off of [46, -46]) {
         c.beginPath();
-        c.arc(tx, ground, 6.5, 0, Math.PI * 2);
+        edge(off);
+        c.stroke();
+      }
+
+      // Arrowheads on the road for the way round
+      c.strokeStyle = '#ffffffb0';
+      c.lineWidth = 7;
+      c.lineCap = c.lineJoin = 'round';
+      for (const [across, near, way] of [
+        [-60, radius, 1],
+        [60, radius, 1],
+        [-60, -radius, -1],
+        [60, -radius, -1],
+      ] as const) {
+        c.beginPath();
+        for (const [back, side] of [
+          [-16, -20],
+          [6, 0],
+          [-16, 20],
+        ] as const) {
+          const [x, y] = onGround(across + back * way, near + side);
+          c.lineTo(x, y);
+        }
+        c.stroke();
+      }
+
+      const placeAt = (moment: number) => {
+        const { across, near, heading, tilt } = onTrack((moment / loop) * lap);
+        const [x, y, scale] = onGround(across, near);
+        return { x, y, scale, heading, tilt: on ? tilt : 0, turning: Math.abs(tilt) / maxTilt };
+      };
+
+      const drawRunner = (moment: number, alpha = 1) => {
+        const { x, y, scale, heading, tilt } = placeAt(moment);
+        const wide = size * scale;
+        c.save();
+        c.fillStyle = `rgba(0,0,0,${0.35 * alpha})`;
+        c.beginPath();
+        c.ellipse(x, y, wide * 0.55, wide * 0.17, 0, 0, 7);
+        c.fill();
+        c.translate(x, y - Math.sin(Math.abs(tilt)) * wide * 0.3);
+        c.rotate(tilt);
+        block(0, 0, { size: wide, alpha, eyes: false });
+        // The eyes look where it is going, and are hidden when it runs away from us
+        if (alpha === 1 && heading[1] > -0.4) {
+          c.fillStyle = '#17130f';
+          for (const side of [-0.12, 0.12]) {
+            c.beginPath();
+            c.ellipse(wide * (heading[0] * 0.2 + side), -wide * 0.62, 6.5 * scale, 10 * scale, 0, 0, 7);
+            c.fill();
+          }
+        }
+        c.restore();
+      };
+
+      for (const [ago, alpha] of [
+        [0.66, 0.16],
+        [0.44, 0.22],
+        [0.22, 0.3],
+      ] as const) {
+        drawRunner(time - ago, alpha);
+      }
+      drawRunner(time);
+
+      // Upright line, and the angle between it and the tilted body
+      const { x, y, scale, tilt, turning } = placeAt(time);
+      c.globalAlpha = Math.min(1, turning * 1.6);
+      const reach = size * scale * 1.75;
+      const ray = (angle: number, long: number) => {
+        c.beginPath();
+        c.moveTo(x + Math.sin(angle) * size * scale * 1.12, y - Math.cos(angle) * size * scale * 1.12);
+        c.lineTo(x + Math.sin(angle) * long, y - Math.cos(angle) * long);
+        c.stroke();
+      };
+      c.strokeStyle = '#ffffffc0';
+      c.lineWidth = 5;
+      c.setLineDash([10, 10]);
+      ray(0, reach * 1.12);
+      if (Math.abs(tilt) > 0.12) {
+        ray(tilt, reach * 1.12);
+        c.setLineDash([]);
+        const side = Math.sign(tilt);
+        const tip = tilt - side * 0.02;
+        const neck = tilt - side * 0.13;
+        c.strokeStyle = c.fillStyle = '#ffffff';
+        c.lineWidth = 8;
+        c.beginPath();
+        c.arc(x, y, reach, -Math.PI / 2, neck - Math.PI / 2, side < 0);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(x + Math.sin(tip) * reach, y - Math.cos(tip) * reach);
+        for (const out of [-15, 15]) {
+          c.lineTo(x + Math.sin(neck) * (reach + out), y - Math.cos(neck) * (reach + out));
+        }
         c.fill();
       }
-      c.restore();
-
-      const liftFor = (angle: number) => {
-        const a = Math.abs(angle);
-        return (size / 2 - cornerRadius) * Math.sin(a) + cornerRadius * (1 - Math.cos(a));
-      };
-
-      const drawTiltedBlock = (x: number, angle: number, alpha = 1) => {
-        c.save();
-        c.translate(x, ground - liftFor(angle));
-        c.rotate(angle);
-        block(0, 0, { size, alpha });
-        c.restore();
-      };
-
-      const current = stateAt(time);
-      const activeTilt = on ? current.tilt : 0;
-
-      // Faint trailing ghosts from just before the current moment so motion and tilt read when paused
-      for (const [dt, alpha] of [
-        [0.26, 0.14],
-        [0.13, 0.25],
-      ] as const) {
-        const past = stateAt(time - dt);
-        if (Math.abs(past.x - current.x) > 10) {
-          drawTiltedBlock(past.x, on ? past.tilt : 0, alpha);
-        }
-      }
-
-      // Vertical plumb line and (when banking is on) curved bank-angle arc
-      if (current.moving > 0.05) {
-        const vx = current.x;
-        const vy = ground - liftFor(activeTilt);
-
-        c.save();
-        c.globalAlpha = current.moving;
-
-        // Vertical dashed reference line straight up from the block's base
-        c.strokeStyle = '#ffffff99';
-        c.lineWidth = 4.5;
-        c.lineCap = 'round';
-        c.setLineDash([10, 10]);
-        c.beginPath();
-        c.moveTo(vx, ground);
-        c.lineTo(vx, 108);
-        c.stroke();
-
-        if (on && Math.abs(activeTilt) > 0.05) {
-          const arcR = 206;
-          const rayLen = 252;
-          const startA = -Math.PI / 2;
-          const endA = startA + activeTilt;
-          const anticlockwise = activeTilt < 0;
-          const dir = anticlockwise ? -1 : 1;
-
-          // Translucent angle wedge between vertical and banked axis
-          c.setLineDash([]);
-          c.fillStyle = '#ffffff2a';
-          c.beginPath();
-          c.moveTo(vx, vy);
-          c.arc(vx, vy, arcR, startA, endA, anticlockwise);
-          c.closePath();
-          c.fill();
-
-          // Matching dashed centerline along the banked axis
-          c.strokeStyle = '#ffffffbb';
-          c.lineWidth = 4.5;
-          c.setLineDash([10, 10]);
-          c.beginPath();
-          c.moveTo(vx, vy);
-          c.lineTo(vx + Math.cos(endA) * rayLen, vy + Math.sin(endA) * rayLen);
-          c.stroke();
-          c.setLineDash([]);
-
-          // Bold curved angle arc stopping just shy of the arrowhead tip so it meets the ray cleanly
-          const headBack = 0.075 * dir;
-          const arcEnd = Math.abs(activeTilt) > 0.14 ? endA - headBack : endA;
-          c.strokeStyle = '#ffffff';
-          c.lineWidth = 7.5;
-          c.beginPath();
-          c.arc(vx, vy, arcR, startA, arcEnd, anticlockwise);
-          c.stroke();
-
-          // Crisp arrowhead pointing cleanly into the banked axis
-          const tipX = vx + Math.cos(endA) * arcR;
-          const tipY = vy + Math.sin(endA) * arcR;
-          const tangent = endA + dir * (Math.PI / 2);
-          c.fillStyle = '#ffffff';
-          c.beginPath();
-          c.moveTo(tipX, tipY);
-          c.lineTo(tipX + Math.cos(tangent + 2.55) * 20, tipY + Math.sin(tangent + 2.55) * 20);
-          c.lineTo(tipX + Math.cos(tangent - 2.55) * 20, tipY + Math.sin(tangent - 2.55) * 20);
-          c.closePath();
-          c.fill();
-        }
-        c.restore();
-      }
-
-      // Active yellow block
-      drawTiltedBlock(current.x, activeTilt);
+      c.setLineDash([]);
+      c.globalAlpha = 1;
     },
   },
 });

@@ -14,6 +14,7 @@ const rightStart: Point = [402, ground];
 const rightLand: Point = [494, blockTop];
 const leftEnd: Point = [424, 352];
 
+const resetAt = 2.6;
 const thigh = 82;
 const shin = 80;
 
@@ -33,11 +34,30 @@ interface State {
   shiftAmount: number;
 }
 
+/** The step up, then a small hop back to the start so the loop closes. */
 function poseAt(time: number, on: boolean): State {
+  const back = smooth((time - resetAt) / 0.42);
+  const pose = stepUp(Math.min(time, resetAt), on);
+  if (back === 0) return pose;
+  const start = stepUp(0, on);
+  const hop = Math.sin(back * Math.PI) * 44;
+  const blend = (a: Point, b: Point): Point => [lerp(a[0], b[0], back), lerp(a[1], b[1], back) - hop];
+  return {
+    hip: blend(pose.hip, start.hip),
+    leftFoot: blend(pose.leftFoot, start.leftFoot),
+    rightFoot: blend(pose.rightFoot, start.rightFoot),
+    lean: pose.lean * (1 - back),
+    shiftDir: 0,
+    shiftAmount: 0,
+  };
+}
+
+function stepUp(time: number, on: boolean): State {
   const preShift = smooth((time - 0.34) / 0.44);
   const rightStep = smooth((time - 0.86) / 0.76);
-  const transfer = smooth((time - 1.56) / 0.48);
-  const leftLift = smooth((time - 1.98) / 0.36);
+  const transfer = smooth((time - 1.36) / 0.6);
+  const rise = smooth((time - 1.7) / 0.5);
+  const leftLift = smooth((time - 1.64) / 0.42);
 
   // Feet follow the exact same path in both versions; right foot lifts high before reaching across
   const rightArc = Math.sin(rightStep * Math.PI);
@@ -73,7 +93,7 @@ function poseAt(time: number, on: boolean): State {
     const balancedLeftY = ground - 156;
     const balancedRightY = blockTop - 154;
     hipY = lerp(standY, balancedLeftY, preShift);
-    hipY = lerp(hipY, balancedRightY, transfer) - Math.sin(transfer * Math.PI) * 6;
+    hipY = lerp(hipY, balancedRightY, rise) - Math.sin(transfer * Math.PI) * 6;
 
     // Slight natural upright balance tilt so head stays stacked over the support foot
     lean = -0.05 * preShift * (1 - transfer) + 0.04 * transfer;
@@ -182,9 +202,9 @@ export default defineWord({
   picture: {
     kind: 'motion',
     background: '#465868',
-    loop: 2.8,
+    loop: 3.2,
     still: 1.24,
-    frames: [0.15, 0.72, 1.24, 1.88, 2.42],
+    frames: [0.15, 0.72, 1.24, 1.66, 2.42],
     draw(pen, time, on) {
       const { c, floor } = pen;
       floor(ground);

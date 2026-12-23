@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'accelerate acceleration slow start cubic quadratic curve ramp up heavy launch tween speed buildup takeoff fall',
-  confusedWith: ['easing', 'overshoot'],
+  confusedWith: ['easing', 'ease-out', 'overshoot'],
   order: 6,
   picture: {
     kind: 'motion',

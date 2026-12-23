@@ -44,17 +44,6 @@ export default defineWord({
         return dur * (from * u + (to - from) * (u / 2 - Math.sin(Math.PI * u) / (2 * Math.PI)));
       };
 
-      const speedScale = (t: number, dilated: boolean) => {
-        if (!dilated || t <= slowIn || t >= slowOut + ramp) return 1;
-        if (t < slowIn + ramp) {
-          const u = (t - slowIn) / ramp;
-          return 1 + (minScale - 1) * (0.5 - 0.5 * Math.cos(Math.PI * u));
-        }
-        if (t <= slowOut) return minScale;
-        const u = (t - slowOut) / ramp;
-        return minScale + (1 - minScale) * (0.5 - 0.5 * Math.cos(Math.PI * u));
-      };
-
       const simElapsed = (t: number, dilated: boolean) => {
         if (t <= tStart) return 0;
         if (!dilated) return t - tStart;
@@ -141,6 +130,11 @@ export default defineWord({
 
           const b = blockAt(su);
           c.save();
+          // The same beats on the floor, where neither the block nor the spear covers them
+          c.fillStyle = `rgba(255,255,255,${dotAlpha})`;
+          c.beginPath();
+          c.arc(b.x, floorY + 48, 4.6, 0, Math.PI * 2);
+          c.fill();
           c.fillStyle = `rgba(255,248,210,${dotAlpha})`;
           c.beginPath();
           c.arc(b.x, b.y - blockSize * 0.5, passed ? 6.2 : 4.8, 0, Math.PI * 2);
@@ -154,24 +148,6 @@ export default defineWord({
             c.fill();
           }
           c.restore();
-        }
-      }
-
-      // Faint closely-stacked trailing echoes while slowed down (proves smooth forward creep when paused)
-      const slowness = on ? clamp((1 - speedScale(time, true)) / (1 - minScale)) : 0;
-      if (slowness > 0.02 && s < 0.99 && guideFade > 0.01) {
-        const echoes: [number, number][] = [
-          [0.072, 0.13],
-          [0.048, 0.22],
-          [0.024, 0.34],
-        ];
-        for (const [stepBack, alpha] of echoes) {
-          const gs = s - stepBack;
-          if (gs <= 0.01) continue;
-          const gb = blockAt(gs);
-          const a = alpha * slowness * guideFade;
-          block(gb.x, gb.y, { size: blockSize, lean: gb.lean, alpha: a, eyes: false });
-          drawSpear(spearTipAt(gs), spearY, a * 1.1);
         }
       }
 

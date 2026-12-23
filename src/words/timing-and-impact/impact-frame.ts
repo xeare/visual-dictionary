@@ -313,6 +313,7 @@ export default defineWord({
     'Only the struck target turning white while the background stays colored (that is hit flash)',
     'Freezing motion without changing colors or contrast (that is hit stop)',
     'Holding the flash too long so it blinds the viewer instead of feeling snappy',
+    'Flashing more than 3 times a second, which can trigger seizures',
   ],
   searches:
     'impact frame sakuga anime manga black and white monochrome invert flash punchy heavy strike crunch finisher smash critical hit fighting comic burst lines silhouette',

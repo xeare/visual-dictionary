@@ -100,16 +100,33 @@ export default defineWord({
       // When enabled, show ghost at the grazed corner and a crisp curved nudge arrow
       if (on) {
         if (time >= tHit) {
-          block(x0, yHit, { size, alpha: 0.22 });
+          block(x0, yHit, { size, alpha: 0.3 });
         }
         arrow(
           [
-            [x0 - 4, yHit - half + 4],
-            [x0 + 18, yHit - half - 4],
-            [x1 + 4, yHit - half - 28],
+            [x0 - 22, yHit - half],
+            [x1 + 44, yHit - half],
           ],
-          5,
+          9,
         );
+      }
+
+      // Without it, a ghost and a red mark stay behind where the head snagged, with the fall below
+      if (!on && time >= tHit) {
+        const fade = 1 - ease((time - 1.9) / 0.4);
+        block(x0, yHit, { size, alpha: 0.3 * fade });
+        c.save();
+        c.globalAlpha = fade;
+        c.strokeStyle = '#ff5a4a';
+        c.lineWidth = 11;
+        c.lineCap = 'round';
+        for (const side of [-1, 1]) {
+          c.beginPath();
+          c.moveTo(ceilingRight - 12 - 17 * side, ceilingBottom - 17);
+          c.lineTo(ceilingRight - 12 + 17 * side, ceilingBottom + 17);
+          c.stroke();
+        }
+        c.restore();
       }
 
       // Draw the character block
