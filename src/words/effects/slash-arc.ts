@@ -411,7 +411,7 @@ export default defineWord({
   ],
   searches:
     'sword slash swipe swoosh swish melee cleave katana blade arc crescent anime combat vfx strike hollow knight hades zelda devil may cry',
-  confusedWith: ['trail', 'smear-frame', 'shockwave'],
+  confusedWith: ['trail', 'smear-frame', 'shockwave', 'quick-draw', 'spin-attack', 'sword-beam'],
   order: 11,
   picture: {
     kind: 'motion',

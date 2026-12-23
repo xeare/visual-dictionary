@@ -18,6 +18,7 @@ export default defineWord({
     'corner-correction',
     'recovery',
     'combo-chain',
+    'feint',
   ],
   order: 70,
   picture: {

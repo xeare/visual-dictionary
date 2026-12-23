@@ -49,7 +49,7 @@ export default defineWord({
   ],
   searches:
     'grappling hook rope swing spider-man web tarzan vine pendulum bionic commando swing across gap hookshot launch',
-  confusedWith: ['ledge-grab', 'double-jump', 'air-control', 'trail'],
+  confusedWith: ['ledge-grab', 'double-jump', 'air-control', 'trail', 'hook-pull'],
   order: 110,
   picture: {
     kind: 'motion',

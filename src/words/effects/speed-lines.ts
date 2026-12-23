@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'anime manga comic action lines focus lines radial streaks rush boost nitro turbo sprint dash racing velocity fast wind zoom needles sonic concentration',
-  confusedWith: ['motion-blur', 'trail', 'impact-frame', 'vignette', 'radial-blur'],
+  confusedWith: ['motion-blur', 'trail', 'impact-frame', 'vignette', 'radial-blur', 'flurry'],
   order: 17,
   picture: {
     kind: 'scene',

@@ -24,6 +24,7 @@ export default defineWord({
     'lock-on-reticle',
     'attack-marker',
     'charge-attack',
+    'feint',
   ],
   order: 10,
   picture: {

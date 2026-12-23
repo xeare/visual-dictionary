@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'floaty jump fall multiplier heavy fast fall weightless moon balloon gravity drop slam weight snappy landing asymmetric jump slow falling',
-  confusedWith: ['apex-hang-time', 'variable-jump-height', 'easing', 'wall-slide'],
+  confusedWith: ['apex-hang-time', 'variable-jump-height', 'easing', 'wall-slide', 'plunging-attack'],
   order: 25,
   picture: {
     kind: 'motion',

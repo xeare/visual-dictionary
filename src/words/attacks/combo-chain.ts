@@ -14,7 +14,14 @@ export default defineWord({
   wrong: ['The same swing over and over', 'Going back to the resting stance between swings, so it stutters'],
   searches:
     'combo string sequence light light heavy attack repeat same swing repetitive stutter flow one two three finisher hack and slash button mashing',
-  confusedWith: ['animation-canceling', 'input-buffering', 'animation-blending'],
+  confusedWith: [
+    'animation-canceling',
+    'input-buffering',
+    'animation-blending',
+    'feint',
+    'flurry',
+    'spin-attack',
+  ],
   order: 40,
   picture: {
     kind: 'motion',

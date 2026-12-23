@@ -88,7 +88,7 @@ export default defineWord({
   ],
   searches:
     'missile follows enemy heat seeking rocket bends curves in the air tracking chasing guided bullet auto aim magic missile',
-  confusedWith: ['leading-the-target', 'trail'],
+  confusedWith: ['leading-the-target', 'trail', 'sword-beam'],
   order: 90,
   picture: {
     kind: 'motion',

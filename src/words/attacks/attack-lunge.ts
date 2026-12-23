@@ -15,7 +15,14 @@ export default defineWord({
   ],
   searches:
     'step in forward thrust stab dash reach too short standing still planted feet weak attacks no weight momentum body behind punch fencing',
-  confusedWith: ['target-magnetism', 'anticipation'],
+  confusedWith: [
+    'target-magnetism',
+    'anticipation',
+    'dive-kick',
+    'leg-sweep',
+    'plunging-attack',
+    'quick-draw',
+  ],
   order: 30,
   picture: {
     kind: 'motion',

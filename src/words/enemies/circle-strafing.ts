@@ -103,7 +103,7 @@ export default defineWord({
   ],
   searches:
     'lock-on lock on orbit around enemy keep facing target sideways walk strafe circling dark souls zelda z-targeting run around shooter move sideways aim',
-  confusedWith: ['kiting', 'attack-tokens'],
+  confusedWith: ['kiting', 'attack-tokens', 'backstab'],
   order: 30,
   picture: {
     kind: 'motion',

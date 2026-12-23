@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'soft lock-on motion warping snap to target homing attack slides toward enemy misses whiff out of range auto aim melee batman arkham sticky',
-  confusedWith: ['attack-lunge', 'generous-hitbox'],
+  confusedWith: ['attack-lunge', 'generous-hitbox', 'hook-pull'],
   order: 35,
   picture: {
     kind: 'motion',

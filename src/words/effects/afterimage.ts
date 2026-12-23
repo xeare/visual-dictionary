@@ -217,7 +217,7 @@ export default defineWord({
   ],
   searches:
     'afterimages ghost ghosts clone clones echo echoes shadow shadows mirage ninja dash blink teleport sandevistan celeste megaman symphony anime speed copies silhouette fading',
-  confusedWith: ['trail', 'motion-blur', 'smear-frame'],
+  confusedWith: ['trail', 'motion-blur', 'smear-frame', 'flurry'],
   order: 12,
   picture: {
     kind: 'motion',

@@ -50,7 +50,7 @@ export default defineWord({
   ],
   searches:
     'zoom burst quick speed boost lunge blink rush air dash sprint fast move celeste hades dart forward afterimage',
-  confusedWith: ['dodge-roll', 'motion-blur', 'trail', 'acceleration', 'air-control'],
+  confusedWith: ['dodge-roll', 'motion-blur', 'trail', 'acceleration', 'air-control', 'quick-draw'],
   order: 90,
   picture: {
     kind: 'motion',
