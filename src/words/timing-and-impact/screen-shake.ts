@@ -9,7 +9,7 @@ export default defineWord({
   right: ['The whole view moves together', 'Strong at first, gone quickly'],
   wrong: ['Only one object shaking', 'Shaking that goes on too long'],
   searches: 'camera shake rumble rattle jolt explosion heavy earthquake impact stomp juice',
-  confusedWith: ['hit-stop'],
+  confusedWith: ['hit-stop', 'impact-frame'],
   order: 30,
   picture: {
     kind: 'motion',

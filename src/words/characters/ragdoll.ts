@@ -79,7 +79,7 @@ export default defineWord({
   wrong: ['Falling stiff like a board', 'Limbs spinning, stretching or jittering forever'],
   searches:
     'death limp body fall physics knocked out tumble stairs floppy collapse same death animation skyrim gta stiff',
-  confusedWith: ['procedural-animation', 'soft-body', 'follow-through'],
+  confusedWith: ['procedural-animation', 'soft-body', 'follow-through', 'knockback', 'hit-reaction'],
   order: 50,
   picture: {
     kind: 'motion',

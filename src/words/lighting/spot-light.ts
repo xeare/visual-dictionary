@@ -11,7 +11,7 @@ export default defineWord({
   wrong: ['Light spilling in every direction (that is a point light)', 'A razor-sharp circle'],
   searches:
     'stage light flashlight torch beam cone theater street lamp headlight focus spotlight pool of light',
-  confusedWith: ['point-light', 'gobo', 'light-profile'],
+  confusedWith: ['point-light', 'gobo', 'light-profile', 'underlighting'],
   order: 150,
   picture: {
     kind: 'painted',

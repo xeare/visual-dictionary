@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Regular rows of dots', 'Bigger dots in darker areas'],
   wrong: ['Random speckles (that is dithering or noise)', 'Smooth shadows'],
   searches: 'comic comics dots dotted print newspaper pop art retro manga spiderverse benday',
-  confusedWith: ['cel-shading', 'hatching', 'dithering'],
+  confusedWith: ['comic-book', 'cel-shading', 'ligne-claire', 'hatching', 'dithering', '1-bit', 'risograph'],
   order: 90,
   picture: {
     kind: 'scene',

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Slow motion', 'A freeze on every tiny touch'],
   searches:
     'impact punchy crunchy heavy weight weak hits freeze satisfying juicy juice power smash fighting game feel weightless floaty',
-  confusedWith: ['on-twos'],
+  confusedWith: ['on-twos', 'slow-motion', 'telegraphing', 'impact-frame', 'knockback'],
   order: 20,
   picture: {
     kind: 'motion',

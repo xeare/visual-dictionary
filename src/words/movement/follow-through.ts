@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Loose parts lag, then swing past', 'Tips move last'],
   wrong: ['Everything stopping at once', 'The whole body wobbling (that is overshoot)'],
   searches: 'cloth hair cape scarf flowing drag lag tail secondary natural stiff loose flowy floaty smooth',
-  confusedWith: ['overshoot'],
+  confusedWith: ['overshoot', 'arcs', 'banking'],
   order: 40,
   picture: {
     kind: 'motion',

@@ -8,7 +8,7 @@ export default defineWord({
   right: ['The whole shape goes one bright color', 'Over in about a tenth of a second'],
   wrong: ['The whole screen flashing', 'A glow around it (that is bloom)'],
   searches: 'white flash blink damage hurt hit feedback enemy impact flicker',
-  confusedWith: ['hit-stop'],
+  confusedWith: ['hit-stop', 'telegraphing', 'impact-frame', 'knockback', 'invincibility-frames', 'hit-reaction'],
   order: 40,
   picture: {
     kind: 'motion',

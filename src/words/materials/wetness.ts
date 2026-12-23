@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Everything equally shiny like plastic', 'Shiny ground that has not turned darker'],
   searches:
     'rain wet floor street puddle puddles after rain night city neon road asphalt damp soaked reflections shiny ground',
-  confusedWith: ['glossy-reflections', 'water-reflections', 'roughness'],
+  confusedWith: ['glossy-reflections', 'water-reflections', 'roughness', 'cyberpunk'],
   order: 220,
   picture: {
     kind: 'painted',

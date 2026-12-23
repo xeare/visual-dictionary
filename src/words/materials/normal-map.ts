@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'bumpy texture flat detail surface scales stone fake depth bump map lifeless flat looking texture normals',
-  confusedWith: ['displacement', 'parallax', 'roughness'],
+  confusedWith: ['displacement', 'parallax', 'roughness', 'hand-painted-3d'],
   order: 140,
   picture: {
     kind: 'painted',

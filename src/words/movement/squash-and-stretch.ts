@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Wider whenever it gets shorter', 'Quick return to normal'],
   wrong: ['Just getting smaller', 'Staying squashed'],
   searches: 'bouncy rubber rubbery jelly squishy cartoon stiff alive elastic soft cute ball',
-  confusedWith: ['overshoot', 'bounce'],
+  confusedWith: ['overshoot', 'bounce', 'smear-frame'],
   order: 20,
   picture: {
     kind: 'motion',

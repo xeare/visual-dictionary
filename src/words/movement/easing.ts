@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The same speed from start to stop (that is linear)', 'Going past the target (that is overshoot)'],
   searches:
     'ease in out curve smooth start stop linear robotic mechanical ui animation tween lerp speed interpolation cubic',
-  confusedWith: ['overshoot', 'anticipation', 'bounce'],
+  confusedWith: ['overshoot', 'anticipation', 'bounce', 'slow-motion', 'arcs'],
   order: 5,
   picture: {
     kind: 'motion',

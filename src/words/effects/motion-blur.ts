@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A sharp shape with a streak behind it (that is a trail)', 'Blur in every direction'],
   searches:
     'smear smeared streaky fast speed blurry blur racing whoosh camera shutter smooth choppy stuttery dash',
-  confusedWith: ['trail', 'depth-of-field'],
+  confusedWith: ['trail', 'depth-of-field', 'smear-frame', 'afterimage', 'speed-lines'],
   order: 15,
   picture: {
     kind: 'motion',

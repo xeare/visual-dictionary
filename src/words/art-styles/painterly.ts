@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A plain blur', 'Crisp fine texture'],
   searches:
     'painting brush strokes oil watercolor watercolor soft artistic ghibli hand painted smudgy dreamy storybook',
-  confusedWith: ['pixel-art'],
+  confusedWith: ['hand-painted-3d', 'pixel-art', 'ink-wash'],
   order: 60,
   picture: {
     kind: 'scene',

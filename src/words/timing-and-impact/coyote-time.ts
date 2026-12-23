@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Falling although you pressed jump at the edge', 'Jumping in midair long after leaving the ledge'],
   searches:
     "platformer ledge edge jump late missed jump unfair fall off didn't jump grace period celeste cartoon forgiving",
-  confusedWith: ['input-buffering'],
+  confusedWith: ['input-buffering', 'invincibility-frames'],
   order: 50,
   picture: {
     kind: 'motion',

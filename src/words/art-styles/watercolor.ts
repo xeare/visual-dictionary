@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Pale, uneven washes', 'Darker pooled edges and paper grain'],
   wrong: ['Thick, solid strokes (that is painterly)', 'Clean flat fills'],
   searches: 'watercolour wash paper bleed pale soft storybook delicate aquarelle paint',
-  confusedWith: ['painterly'],
+  confusedWith: ['painterly', 'hand-painted-3d', 'ink-wash', 'ukiyo-e'],
   order: 70,
   picture: {
     kind: 'scene',

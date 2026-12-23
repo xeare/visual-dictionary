@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A flat tint over everything', 'Whites and skin turning a strange color'],
   searches:
     'lut filter movie look cinematic teal orange mood film instagram tint colors boring raw post processing',
-  confusedWith: ['color-temperature', 'tone-mapping', 'color-script'],
+  confusedWith: ['color-temperature', 'tone-mapping', 'color-script', 'posterization', 'retro-anime', 'synthwave'],
   order: 20,
   picture: {
     kind: 'scene',

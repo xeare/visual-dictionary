@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Different in every frame', 'Hardly visible in the brightest areas'],
   wrong: ['Frozen speckle that looks like a dirty screen', 'Big colored dots'],
   searches: 'noise grainy noisy film movie old horror vintage analog static texture speckle iso gritty',
-  confusedWith: ['dithering', 'vignette'],
+  confusedWith: ['dithering', 'vignette', 'retro-anime'],
   order: 50,
   picture: {
     kind: 'scene',
