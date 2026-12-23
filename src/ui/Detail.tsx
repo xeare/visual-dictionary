@@ -1,7 +1,7 @@
 import { Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { findWord } from '@/dictionary/dictionary';
-import { referenceFile, referencePath, requestFor } from '@/dictionary/request';
+import { referenceFile, referenceAddress, requestFor } from '@/dictionary/request';
 import type { Word } from '@/dictionary/word';
 import { cn } from '@/lib/utils';
 import { drawReferenceSheet } from '@/pictures/reference-sheet';
@@ -29,13 +29,13 @@ function copyImage(word: Word) {
 export function Detail({ word, onOpen }: Props) {
   const lookAlikes = word.confusedWith.map(findWord).filter((other) => other !== undefined);
   return (
-    <article className="@container space-y-4 px-5 py-4">
+    <article className="@container phone:px-3 space-y-4 px-5 py-4">
       <header className="space-y-1.5">
-        <h2 className="text-4xl font-extrabold">{word.name}</h2>
+        <h2 className="phone:text-3xl text-4xl font-extrabold wrap-break-word">{word.name}</h2>
         <p className="text-lg text-pretty">{word.meaning}</p>
       </header>
 
-      <div className="grid gap-2 @min-[860px]:grid-cols-2">
+      <div className="phone:landscape:grid-cols-2 grid gap-2 @min-[860px]:grid-cols-2">
         {[false, true].map((on) => (
           <figure
             key={String(on)}
@@ -45,7 +45,7 @@ export function Detail({ word, onOpen }: Props) {
               word={word}
               on={on}
               plays
-              className="h-[clamp(150px,calc((100vh-400px)/2),440px)] w-full @min-[860px]:h-[clamp(220px,calc(100vh-460px),760px)]"
+              className="phone:landscape:h-[60vh] h-[clamp(150px,calc((100vh-400px)/2),440px)] w-full @min-[860px]:h-[clamp(220px,calc(100vh-460px),760px)]"
             />
             <figcaption
               className={cn(
@@ -61,7 +61,7 @@ export function Detail({ word, onOpen }: Props) {
 
       <section className="bg-card space-y-3 rounded-lg border p-4">
         <p className="text-lg leading-snug font-semibold select-all">{word.ask}</p>
-        {referencePath(word, location.href) && (
+        {referenceAddress(word, location.href) && (
           <a
             href={referenceFile(word)}
             target="_blank"
@@ -125,7 +125,7 @@ export function Detail({ word, onOpen }: Props) {
               <Button
                 key={other.id}
                 variant="outline"
-                className="h-auto min-h-11 text-base whitespace-normal"
+                className="h-auto min-h-11 shrink text-left text-base whitespace-normal"
                 onClick={() => onOpen(other.id)}
               >
                 <span>

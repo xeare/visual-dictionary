@@ -20,7 +20,7 @@ export const Card = memo(function Card({ word, isSelected, onSelect }: Props) {
     <div
       data-word={word.id}
       className={cn(
-        'group bg-background hover:ring-muted-foreground relative overflow-hidden rounded-lg hover:ring-3',
+        'group @container bg-background hover:ring-muted-foreground relative overflow-hidden rounded-lg hover:ring-3',
         isSelected && 'ring-primary hover:ring-primary ring-4',
       )}
     >
@@ -42,7 +42,7 @@ export const Card = memo(function Card({ word, isSelected, onSelect }: Props) {
       </div>
       <div
         className={cn(
-          'flex min-h-9 items-center px-2.5 py-1 text-[17px] leading-tight font-bold',
+          'flex min-h-9 items-center px-1.5 py-1 text-xs leading-tight font-bold wrap-anywhere @min-[100px]:px-2 @min-[100px]:text-[15px] @min-[180px]:px-2.5 @min-[180px]:text-[17px]',
           isSelected && 'bg-primary text-primary-foreground',
         )}
       >
@@ -58,7 +58,7 @@ export const Card = memo(function Card({ word, isSelected, onSelect }: Props) {
         size="sm"
         aria-label={`Copy ${word.name}`}
         copy={() => navigator.clipboard.writeText(requestFor(word, location.href))}
-        className="absolute top-1.5 right-1.5 h-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+        className="absolute top-1.5 right-1.5 h-7 opacity-0 [@media(hover:none)]:hidden group-hover:opacity-100 focus-visible:opacity-100"
       >
         Copy
       </CopyButton>

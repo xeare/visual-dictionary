@@ -3,6 +3,8 @@
 @import '@fontsource-variable/figtree';
 
 @custom-variant dark (@media (prefers-color-scheme: dark));
+/* Set by App, from use-phone.ts. */
+@custom-variant phone (&:where([data-phone] *));
 
 :root {
   color-scheme: light dark;
@@ -50,6 +52,8 @@
   body,
   #root {
     height: 100%;
+    /* Leaves out the part a phone browser's own bars cover. */
+    height: 100dvh;
   }
   body {
     @apply bg-background text-foreground overflow-hidden font-sans text-base;

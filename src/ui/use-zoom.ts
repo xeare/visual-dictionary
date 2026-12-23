@@ -1,22 +1,29 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { isOneOf, useStored } from './use-stored';
 
-export const columnChoices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
-const most = columnChoices.length;
+const columnChoices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+const phoneColumnChoices = [1, 2, 3, 4] as const;
 
 /**
  * Zoom for a scrolling grid, counted in columns. Whatever you were looking at stays put: the card
  * under the pointer for Ctrl + scroll, otherwise the selected card, otherwise the first one in view.
  */
-export function useZoom(scroller: RefObject<HTMLElement | null>, selected: string | undefined) {
-  const [columns, setColumns] = useStored<number>('columns', 5, isOneOf<number>(columnChoices));
+export function useZoom(
+  scroller: RefObject<HTMLElement | null>,
+  selected: string | undefined,
+  phone: boolean,
+) {
+  const wide = useStored<number>('columns', 5, isOneOf<number>(columnChoices));
+  const narrow = useStored<number>('phone-columns', 2, isOneOf<number>(phoneColumnChoices));
+  const [columns, setColumns] = phone ? narrow : wide;
+  const choices = phone ? phoneColumnChoices : columnChoices;
   const anchor = useRef<{ card: Element; top: number }>(null);
   // Scrolling can ask for the next step before the last one is on screen.
   const requested = useRef(columns);
 
   function zoomTo(next: number, under?: Element | null) {
     const area = scroller.current;
-    const wanted = Math.min(most, Math.max(1, next));
+    const wanted = Math.min(choices.length, Math.max(1, next));
     if (!area || wanted === requested.current) return;
     requested.current = wanted;
     const bounds = area.getBoundingClientRect();
@@ -32,6 +39,7 @@ export function useZoom(scroller: RefObject<HTMLElement | null>, selected: strin
   }
 
   useLayoutEffect(() => {
+    requested.current = columns;
     const kept = anchor.current;
     anchor.current = null;
     if (!kept || !scroller.current) return;
@@ -68,5 +76,5 @@ export function useZoom(scroller: RefObject<HTMLElement | null>, selected: strin
     return () => area.removeEventListener('wheel', onWheel);
   }, [scroller]);
 
-  return { columns, zoomTo };
+  return { columns, choices, zoomTo };
 }

@@ -6,6 +6,12 @@ Open `index.html`. Find a picture that looks like what you have in mind, and cop
 
 `cards/` has the small images the page shows. Keep it beside `index.html`.
 
+It also works on a phone. Ending the address in a word, such as `#bloom`, opens that word.
+
+## Putting it on GitHub Pages
+
+Everything the page needs is already in this folder, built. Push it, then in the repository's Settings, under Pages, choose "Deploy from a branch", your branch and `/ (root)`. After changing words, run `npm run build` and push again.
+
 ## Adding and removing words
 
 Open this folder with an agent and ask: "add chromatic aberration", "remove halftone", "add these five". The `dictionary-words` skill tells it how.

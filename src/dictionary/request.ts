@@ -4,11 +4,12 @@ import type { Word } from './word';
 export const referenceFile = (word: Pick<Word, 'id'>) => `refs/${word.id}.png`;
 
 /**
- * The image's path on this computer, or undefined when the page was not opened from a file.
- * An agent can open C:\...\bloom.png but not a link that only works in this browser.
+ * Where an agent can open the image: its path on this computer, or its link once the page is on the
+ * web. Undefined for a page served only to this browser, such as the live preview.
  */
-export function referencePath(word: Pick<Word, 'id'>, page: string): string | undefined {
+export function referenceAddress(word: Pick<Word, 'id'>, page: string): string | undefined {
   const url = new URL(referenceFile(word), page);
+  if (url.protocol === 'https:') return url.href;
   if (url.protocol !== 'file:') return undefined;
   const path = decodeURIComponent(url.pathname);
   if (/^\/[A-Za-z]:/.test(path)) return path.slice(1).replaceAll('/', '\\');
@@ -17,6 +18,6 @@ export function referencePath(word: Pick<Word, 'id'>, page: string): string | un
 
 /** What "Copy with image" puts on the clipboard: the sentence, and where an agent finds the image. */
 export function requestFor(word: Pick<Word, 'id' | 'ask'>, page: string): string {
-  const path = referencePath(word, page);
-  return path ? `${word.ask}\nReference image: ${path}` : word.ask;
+  const address = referenceAddress(word, page);
+  return address ? `${word.ask}\nReference image: ${address}` : word.ask;
 }

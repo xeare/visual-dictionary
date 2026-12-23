@@ -1,4 +1,4 @@
-import { chromium, type Browser, type Page } from 'playwright-core';
+import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright-core';
 
 export const project = new URL('../', import.meta.url);
 
@@ -21,11 +21,14 @@ async function launch(): Promise<Browser> {
 
 /**
  * Opens the built index.html the way a double-click does: from disk, with no network. `problems`
- * collects anything the page reports as an error, including effects that fail to compile.
+ * collects anything the page reports as an error, including effects that fail to compile. `device`
+ * describes the screen, a desktop one unless told otherwise.
  */
-export async function openPage(): Promise<{ page: Page; problems: string[]; close: () => Promise<void> }> {
+export async function openPage(
+  device: BrowserContextOptions = { viewport: { width: 1920, height: 1000 } },
+): Promise<{ page: Page; problems: string[]; close: () => Promise<void> }> {
   const browser = await launch();
-  const context = await browser.newContext({ offline: true, viewport: { width: 1920, height: 1000 } });
+  const context = await browser.newContext({ ...device, offline: true });
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const page = await context.newPage();
   const problems: string[] = [];

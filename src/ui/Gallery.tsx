@@ -39,7 +39,7 @@ export function Gallery({ area, found, query, filter, columns, selected, onSelec
     <div
       ref={area}
       data-testid="gallery"
-      className="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 pb-4 [overflow-anchor:none]"
+      className="min-h-0 flex-1 space-y-2 phone:px-2 overflow-y-auto px-4 pb-4 [overflow-anchor:none]"
     >
       {found ? (
         <section className="bg-card rounded-lg border p-1.5">

@@ -55,7 +55,12 @@ describe('what gets copied', () => {
       'Add bloom.\nReference image: /home/me/dictionary/refs/bloom.png',
     );
   });
-  it('leaves the path out when the page is not a file on this computer', () => {
+  it('includes a link once the page is on the web', () => {
+    expect(requestFor(word, 'https://someone.github.io/dictionary/#trail')).toBe(
+      'Add bloom.\nReference image: https://someone.github.io/dictionary/refs/bloom.png',
+    );
+  });
+  it('leaves the image out when only this browser can open it', () => {
     expect(requestFor(word, 'http://localhost:5173/')).toBe('Add bloom.');
   });
 });
