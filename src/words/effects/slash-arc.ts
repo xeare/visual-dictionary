@@ -47,10 +47,7 @@ function swingStateAt(time: number): SwingState {
     lunge = -0.08 * u;
   } else if (time < swingEnd) {
     const u = clamp01((time - swingStart) / (swingEnd - swingStart));
-    const p =
-      u < 0.44
-        ? (u / 0.44) ** 1.75 * 0.4
-        : 0.4 + (1 - ((1 - u) / 0.56) ** 2.15) * 0.6;
+    const p = u < 0.44 ? (u / 0.44) ** 1.75 * 0.4 : 0.4 + (1 - ((1 - u) / 0.56) ** 2.15) * 0.6;
     angle = lerp(coilAngle, endAngle, p);
     lunge = lerp(-0.08, 1, ease01(Math.min(1, u * 1.15)));
   } else if (time < 1.12) {
@@ -72,28 +69,16 @@ function swingStateAt(time: number): SwingState {
     [lerp(28, 100, lunge), -10],
     [lerp(-48, -64, lunge), -10],
   ];
-  const shoulder: Point = [
-    hip[0] + Math.sin(lean) * 74,
-    hip[1] - Math.cos(lean) * 74,
-  ];
+  const shoulder: Point = [hip[0] + Math.sin(lean) * 74, hip[1] - Math.cos(lean) * 74];
   const dir: Point = [Math.cos(angle), Math.sin(angle)];
-  const swordHandLocal: Point = [
-    shoulder[0] + dir[0] * armR,
-    shoulder[1] + dir[1] * armR,
-  ];
+  const swordHandLocal: Point = [shoulder[0] + dir[0] * armR, shoulder[1] + dir[1] * armR];
   const offHandLocal: Point = [
     shoulder[0] + lerp(44, -58, clamp01(lunge)),
     shoulder[1] + lerp(28, 34, clamp01(lunge)),
   ];
 
-  const hand: Point = [
-    originX + swordHandLocal[0] * figScale,
-    floorY + swordHandLocal[1] * figScale,
-  ];
-  const tip: Point = [
-    hand[0] + dir[0] * bladeWorldLen,
-    hand[1] + dir[1] * bladeWorldLen,
-  ];
+  const hand: Point = [originX + swordHandLocal[0] * figScale, floorY + swordHandLocal[1] * figScale];
+  const tip: Point = [hand[0] + dir[0] * bladeWorldLen, hand[1] + dir[1] * bladeWorldLen];
 
   return {
     pose: { hip, lean, feet, hands: [swordHandLocal, offHandLocal] },
@@ -289,9 +274,7 @@ function drawSlashArc(c: CanvasRenderingContext2D, time: number, layer: 'body' |
   if (tHead - tTail < 0.012) return;
 
   const alpha = swinging ? Math.min(1, swingU * 4.2) : (1 - fade) ** 1.08;
-  const widthScale = swinging
-    ? lerp(0.56, 1, Math.min(1, swingU * 1.35))
-    : lerp(1, 0.44, fade);
+  const widthScale = swinging ? lerp(0.56, 1, Math.min(1, swingU * 1.35)) : lerp(1, 0.44, fade);
   const samples = sampleArc(tTail, tHead, 52);
 
   c.save();

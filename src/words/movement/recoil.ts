@@ -35,7 +35,7 @@ export default defineWord({
   ],
   searches:
     'kickback kick gun shooter cannon blaster muzzle rise climb fire shot shooting punch punchy fps weapon recoil weightless toy laser',
-  confusedWith: ['knockback', 'screen-shake'],
+  confusedWith: ['knockback', 'screen-shake', 'camera-kick', 'muzzle-flash'],
   order: 52,
   picture: {
     kind: 'motion',
@@ -205,7 +205,12 @@ export default defineWord({
 
       // Active shooter block and blaster
       block(shooterX, floorY, { size: blockSize, lean: shooterLean, stretch: shooterStretch });
-      drawBlaster(shooterX + gunPivotDx, floorY + gunPivotDy + (1 - shooterStretch) * 14, kickAngle, barrelSlide);
+      drawBlaster(
+        shooterX + gunPivotDx,
+        floorY + gunPivotDy + (1 - shooterStretch) * 14,
+        kickAngle,
+        barrelSlide,
+      );
 
       // Muzzle flash (100% identical in without and with)
       if (dt >= 0 && dt < 0.2) {

@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'iframes i-frames mercy invulnerability blink blinking flicker flickering ghost pass through dodge roll immune immunity damage cooldown instant death shredded stunlock multi-hit unfair dark souls megaman',
-  confusedWith: ['hit-flash', 'coyote-time', 'animation-canceling'],
+  confusedWith: ['hit-flash', 'coyote-time', 'animation-canceling', 'dodge-roll', 'hyper-armor'],
   order: 42,
   picture: {
     kind: 'motion',

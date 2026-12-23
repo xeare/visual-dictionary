@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'skillshot indicator moba league lol dota hades aim aiming range line arrow projectile hitbox preview cast lane ground guide reticle spell',
-  confusedWith: ['decals', 'leading-lines'],
+  confusedWith: ['decals', 'leading-lines', 'attack-marker'],
   order: 35,
   picture: {
     kind: 'motion',
@@ -41,7 +41,10 @@ export default defineWord({
       const lockedAngle = Math.atan2(246 - cy, ex - cx);
 
       const hitAge = time - hitTime;
-      const recoil = hitAge > 0 && hitAge < 0.45 ? Math.sin(clamp(hitAge / 0.12) * Math.PI * 0.5) * Math.exp(-7 * hitAge) * 18 : 0;
+      const recoil =
+        hitAge > 0 && hitAge < 0.45
+          ? Math.sin(clamp(hitAge / 0.12) * Math.PI * 0.5) * Math.exp(-7 * hitAge) * 18
+          : 0;
       const enemyX = ex + Math.cos(lockedAngle) * recoil;
       const enemyY = baseEy + Math.sin(lockedAngle) * recoil;
 

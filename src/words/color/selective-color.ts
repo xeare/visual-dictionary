@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'sin city color pop splash monochrome accent isolated black white saboteur schindler noir desaturated one color grayscale highlight',
-  confusedWith: ['color-grading', 'color-script'],
+  confusedWith: ['color-grading', 'color-script', 'accent-color'],
   order: 22,
   picture: {
     kind: 'scene',

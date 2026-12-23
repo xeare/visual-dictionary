@@ -9,8 +9,8 @@ export default defineWord({
   right: ['Marks follow the bumps of the wall', 'Each one can be moved or removed'],
   wrong: ['Marks floating slightly above the surface', 'Flickering where two overlap'],
   searches:
-    'bullet holes stickers graffiti blood splatter footprints posters stains cracks scorch signs stamp projected',
-  confusedWith: ['grime', 'edge-wear', 'tiling'],
+    'bullet holes stickers graffiti blood splatter footprints posters stains cracks scorch signs stamp projected mark ground crack',
+  confusedWith: ['grime', 'edge-wear', 'tiling', 'permanence'],
   order: 190,
   picture: {
     kind: 'painted',

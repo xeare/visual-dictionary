@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'parry deflect sekiro block perfect guard clash spark glint star flare counter clang sword blade shield timing metal',
-  confusedWith: ['hit-flash', 'shockwave'],
+  confusedWith: ['hit-flash', 'shockwave', 'parry', 'hit-spark'],
   order: 43,
   picture: {
     kind: 'motion',
@@ -56,8 +56,11 @@ export default defineWord({
               ? -0.1
               : mix(-0.1, 0, ease(recoverT));
 
-      const defX = 238 + (time >= clash && time < recoverEnd ? -6 * Math.sin(clamp((time - clash) / 0.35) * Math.PI) : 0);
-      const atkX = 522 + (time >= clash && time < recoverEnd ? 12 * Math.sin(clamp((time - clash) / 0.4) * Math.PI) : 0);
+      const defX =
+        238 +
+        (time >= clash && time < recoverEnd ? -6 * Math.sin(clamp((time - clash) / 0.35) * Math.PI) : 0);
+      const atkX =
+        522 + (time >= clash && time < recoverEnd ? 12 * Math.sin(clamp((time - clash) / 0.4) * Math.PI) : 0);
 
       // Sword pivot points and angles so both blades cross dead-center at (380, 270) at clash
       const defHandX = defX + 44;
@@ -87,7 +90,14 @@ export default defineWord({
               : mix(atkClashAngle, -1.25, ease(recoverT));
 
       // Helper to draw a crisp stylized sword
-      const drawSword = (hx: number, hy: number, angle: number, bladeColor: string, edgeColor: string, guardColor: string) => {
+      const drawSword = (
+        hx: number,
+        hy: number,
+        angle: number,
+        bladeColor: string,
+        edgeColor: string,
+        guardColor: string,
+      ) => {
         c.save();
         c.translate(hx, hy);
         c.rotate(angle);

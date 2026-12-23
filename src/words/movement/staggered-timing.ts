@@ -2,14 +2,7 @@ import { defineWord } from '../../dictionary/word';
 
 const CARDS = ['#ff6b6b', '#ffbe3d', '#4ce0a0', '#4cc9f0', '#b388ff'];
 
-function roundRect(
-  c: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
+function roundRect(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   c.beginPath();
   c.moveTo(x + r, y);
   c.arcTo(x + w, y, x + w, y + h, r);
@@ -19,13 +12,7 @@ function roundRect(
   c.closePath();
 }
 
-function drawCard(
-  c: CanvasRenderingContext2D,
-  cx: number,
-  bottomY: number,
-  color: string,
-  alpha = 1,
-) {
+function drawCard(c: CanvasRenderingContext2D, cx: number, bottomY: number, color: string, alpha = 1) {
   const w = 94;
   const h = 110;
   const x = cx - w / 2;
@@ -84,7 +71,7 @@ export default defineWord({
     'Changing only one item’s speed curve (that is easing or ease out)',
   ],
   searches:
-    'cascade wave stagger delay offset sequence domino ui cards choreographed unison list menu ripple reveal group items beat',
+    'cascade wave stagger delay offset sequence domino ui cards choreographed unison list menu ripple reveal group items beat one after another',
   confusedWith: ['easing', 'ease-out'],
   order: 8,
   picture: {

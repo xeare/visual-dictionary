@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Player stays in view', 'Camera lags slightly, then settles'],
   wrong: ['The player leaving the frame', 'A camera locked rigidly to the player'],
   searches: 'follow camera chase track tracking smooth third person platformer side scroller lag',
-  confusedWith: ['dolly-zoom', 'ease-out', 'lock-on-reticle'],
+  confusedWith: ['dolly-zoom', 'ease-out', 'lock-on-reticle', 'parallax-scrolling'],
   order: 50,
   picture: {
     kind: 'motion',

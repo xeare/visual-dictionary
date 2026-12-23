@@ -127,13 +127,7 @@ function drawLiveRunner(c: CanvasRenderingContext2D, x: number, pose: Pose, faci
   c.restore();
 }
 
-function drawGhostRunner(
-  c: CanvasRenderingContext2D,
-  x: number,
-  pose: Pose,
-  alpha: number,
-  color: string,
-) {
+function drawGhostRunner(c: CanvasRenderingContext2D, x: number, pose: Pose, alpha: number, color: string) {
   const gc = getGhostBuffer();
   gc.clearRect(0, 0, bufW, bufH);
   gc.save();

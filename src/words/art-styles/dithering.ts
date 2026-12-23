@@ -32,7 +32,15 @@ export default defineWord({
   ],
   searches:
     'retro speckled dotted checkered pattern old computer few colors grainy obra dinn game boy 1 bit noise gif',
-  confusedWith: ['halftone', 'pixel-art', 'posterization', '1-bit', 'ascii-art', 'risograph', 'color-banding'],
+  confusedWith: [
+    'halftone',
+    'pixel-art',
+    'posterization',
+    '1-bit',
+    'ascii-art',
+    'risograph',
+    'color-banding',
+  ],
   order: 95,
   picture: {
     kind: 'scene',

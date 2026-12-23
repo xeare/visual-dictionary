@@ -10,7 +10,14 @@ export default defineWord({
   wrong: ['Every light the same plain white', 'Strong orange or blue like party lights'],
   searches:
     'kelvin warm cool white balance orange blue light bulb daylight cozy cold hospital tint led temperature',
-  confusedWith: ['color-grading', 'golden-hour', 'split-toning', 'thermal-vision'],
+  confusedWith: [
+    'color-grading',
+    'golden-hour',
+    'split-toning',
+    'thermal-vision',
+    'blue-hour',
+    'hue-shifting',
+  ],
   order: 30,
   picture: {
     kind: 'painted',

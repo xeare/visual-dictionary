@@ -66,7 +66,7 @@ export default defineWord({
   ],
   searches:
     'fabric cape dress flag curtain drape fold tablecloth stiff cardboard clothing simulation skirt banner',
-  confusedWith: ['soft-body', 'follow-through', 'wind-sway'],
+  confusedWith: ['soft-body', 'follow-through', 'wind-sway', 'clipping'],
   order: 60,
   picture: {
     kind: 'motion',

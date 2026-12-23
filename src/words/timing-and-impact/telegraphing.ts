@@ -16,8 +16,15 @@ export default defineWord({
     'Only a tiny pull-back with no clear warning (that is anticipation)',
   ],
   searches:
-    'telegraph warning cue boss attack indicator danger zone red circle aoe parry glint flash unfair ambush readable dodge timing enemy windup',
-  confusedWith: ['anticipation', 'hit-flash', 'hit-stop', 'lock-on-reticle'],
+    'telegraph warning cue boss attack indicator danger zone red circle aoe parry glint flash unfair ambush readable dodge timing enemy windup tell wind-up',
+  confusedWith: [
+    'anticipation',
+    'hit-flash',
+    'hit-stop',
+    'lock-on-reticle',
+    'attack-marker',
+    'charge-attack',
+  ],
   order: 45,
   picture: {
     kind: 'motion',
@@ -124,7 +131,8 @@ export default defineWord({
 
         // Inner fill bar growing outward to show exact timing until strike
         const fillW = zoneW * (time >= strikeStart ? 1 : charge);
-        c.fillStyle = time >= strikeStart || charge > 0.75 ? 'rgba(255, 56, 42, 0.9)' : 'rgba(255, 76, 50, 0.68)';
+        c.fillStyle =
+          time >= strikeStart || charge > 0.75 ? 'rgba(255, 56, 42, 0.9)' : 'rgba(255, 76, 50, 0.68)';
         c.fillRect(bx - fillW / 2, padTop, fillW, padH);
         c.restore();
 

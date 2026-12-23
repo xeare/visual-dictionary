@@ -52,10 +52,7 @@ function drawFighter(pen: Pen, pose: FighterPose, alpha = 1) {
   const [near, far] = ['#ffc93c', '#c98a1c'];
   const { hip, feet, hands, torsoLean, headTilt, frontToeLift } = pose;
 
-  const waist: Point = [
-    hip[0] + Math.sin(torsoLean * 0.65) * 38,
-    hip[1] - Math.cos(torsoLean * 0.65) * 38,
-  ];
+  const waist: Point = [hip[0] + Math.sin(torsoLean * 0.65) * 38, hip[1] - Math.cos(torsoLean * 0.65) * 38];
   const shoulder: Point = [
     waist[0] + Math.sin(torsoLean * 1.15) * 38,
     waist[1] - Math.cos(torsoLean * 1.15) * 38,
@@ -115,8 +112,8 @@ export default defineWord({
     'Sliding across the floor (that is knockback) or collapsing limp (that is ragdoll)',
   ],
   searches:
-    'flinch stagger hurt animation pain recoil hitstun wince jolt punch feedback damage animation stiff statue no reaction enemy ignores hits',
-  confusedWith: ['ragdoll', 'knockback', 'hit-flash', 'hitstun'],
+    'flinch stagger hurt animation pain recoil hitstun wince jolt punch feedback damage animation stiff statue no reaction enemy ignores hits directional',
+  confusedWith: ['ragdoll', 'knockback', 'hit-flash', 'hitstun', 'launch'],
   order: 55,
   picture: {
     kind: 'motion',

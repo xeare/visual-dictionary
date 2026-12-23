@@ -170,7 +170,9 @@ function drawHoldBrackets(c: CanvasRenderingContext2D, progress: number, strengt
     const bx = 304 + i * 26;
     const by = y1 + 22;
     const active = i < filled;
-    c.fillStyle = active ? `rgba(255, 246, 196, ${0.95 * strength})` : `rgba(255, 246, 196, ${0.26 * strength})`;
+    c.fillStyle = active
+      ? `rgba(255, 246, 196, ${0.95 * strength})`
+      : `rgba(255, 246, 196, ${0.26 * strength})`;
     c.beginPath();
     c.arc(bx, by, active ? 6.5 : 4.8, 0, Math.PI * 2);
     c.fill();
@@ -196,7 +198,7 @@ export default defineWord({
   ],
   searches:
     'pause pose beat freeze emphasis silhouette keyframe dramatic stasis linger timing anime hero landing flourish stop hold frames readable weight punctuation',
-  confusedWith: ['hit-stop', 'on-twos'],
+  confusedWith: ['hit-stop', 'on-twos', 'moving-hold'],
   order: 27,
   picture: {
     kind: 'motion',

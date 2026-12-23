@@ -9,7 +9,15 @@ export interface Pose {
   hands: [Point, Point];
   /** Forward tilt of the body, in radians. */
   lean?: number;
+  /** Colors of the near side, far side and front arm. Yellow if left out. */
+  colors?: [near: string, far: string, arm: string];
+  /** Eyes squeezed shut, for someone who was just hit. */
+  hurt?: boolean;
+  /** Draws whatever the front hand holds, just before the arm so the hand covers its end. */
+  held?: (hand: Point) => void;
 }
+
+const yellow: [string, string, string] = ['#ffc93c', '#c98a1c', '#f0b428'];
 
 /** Where a knee or elbow goes so two bones of the given lengths join a and b. */
 export function joint([ax, ay]: Point, [bx, by]: Point, first: number, second: number, bend: 1 | -1): Point {
@@ -21,9 +29,13 @@ export function joint([ax, ay]: Point, [bx, by]: Point, first: number, second: n
 }
 
 /** A simple person facing right, about 250 tall with legs of 116. */
-export function drawFigure(pen: Pen, { hip, feet, hands, lean = 0 }: Pose, alpha = 1) {
+export function drawFigure(
+  pen: Pen,
+  { hip, feet, hands, lean = 0, colors = yellow, hurt = false, held }: Pose,
+  alpha = 1,
+) {
   const { c, limb } = pen;
-  const [near, far] = ['#ffc93c', '#c98a1c'];
+  const [near, far, front] = colors;
   const shoulder: Point = [hip[0] + Math.sin(lean) * 74, hip[1] - Math.cos(lean) * 74];
   const head: Point = [shoulder[0] + Math.sin(lean) * 44 + 4, shoulder[1] - Math.cos(lean) * 44];
   c.save();
@@ -42,11 +54,25 @@ export function drawFigure(pen: Pen, { hip, feet, hands, lean = 0 }: Pose, alpha
   c.beginPath();
   c.arc(...head, 34, 0, 7);
   c.fill();
-  c.fillStyle = '#17130f';
-  c.beginPath();
-  c.ellipse(head[0] + 17, head[1] - 3, 5, 8, 0, 0, 7);
-  c.fill();
-  arm(hands[0], '#f0b428');
+  if (hurt) {
+    const [x, y] = [head[0] + 16, head[1] - 3];
+    limb(
+      [
+        [x - 8, y - 8],
+        [x + 5, y],
+        [x - 8, y + 8],
+      ],
+      5,
+      '#17130f',
+    );
+  } else {
+    c.fillStyle = '#17130f';
+    c.beginPath();
+    c.ellipse(head[0] + 17, head[1] - 3, 5, 8, 0, 0, 7);
+    c.fill();
+  }
+  held?.(hands[0]);
+  arm(hands[0], front);
   c.restore();
 }
 

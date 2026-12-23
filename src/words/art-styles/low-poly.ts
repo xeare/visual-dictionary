@@ -8,7 +8,7 @@ export default defineWord({
   right: ['Few, large triangles', 'Simple, chunky shapes'],
   wrong: ['Fine detail or round edges', 'Tiny facets on a smooth shape (that is flat shading)'],
   searches: 'lowpoly polygon simple chunky facets triangles minimal ps1 mobile blocky papercraft',
-  confusedWith: ['flat-shading', 'voxel', 'wireframe'],
+  confusedWith: ['flat-shading', 'voxel', 'wireframe', 'ps1-style'],
   order: 30,
   picture: {
     kind: 'scene',

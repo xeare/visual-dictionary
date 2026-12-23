@@ -37,8 +37,8 @@ export default defineWord({
     'Mushy, floaty reactions from blends that are too long',
   ],
   searches:
-    'transition snap pop between animations idle to run crossfade smooth jerky switch state change robotic lerp poses',
-  confusedWith: ['foot-sliding', 'animation-canceling', 'easing'],
+    'transition snap pop between animations idle to run crossfade smooth jerky switch state change robotic lerp poses popping',
+  confusedWith: ['foot-sliding', 'animation-canceling', 'easing', 'upper-lower-body-split'],
   order: 30,
   picture: {
     kind: 'motion',

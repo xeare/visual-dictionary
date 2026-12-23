@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Turning paper-thin as you walk around it', 'Shadows and light that do not match'],
   searches:
     'flat card sprite tree 2d in 3d impostor paper thin faces camera doom enemies name tag cutout cardboard',
-  confusedWith: ['level-of-detail', 'pixel-art'],
+  confusedWith: ['level-of-detail', 'pixel-art', 'pixel-sprites-in-3d'],
   order: 50,
   picture: {
     kind: 'painted',

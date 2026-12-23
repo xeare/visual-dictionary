@@ -8,7 +8,16 @@ export default defineWord({
   right: ['Clean, even outlines', 'Empty shapes inside'],
   wrong: ['Filled color (that is cel shading)', 'Shading made of many lines (that is hatching)'],
   searches: 'outline outlines ink drawing coloring book sketch blueprint wireframe black white lines contour',
-  confusedWith: ['cel-shading', 'hatching', 'wireframe', 'blueprint', 'woodcut', 'manga'],
+  confusedWith: [
+    'cel-shading',
+    'hatching',
+    'wireframe',
+    'blueprint',
+    'woodcut',
+    'manga',
+    'pencil-sketch',
+    'outline-highlight',
+  ],
   order: 80,
   picture: {
     kind: 'scene',

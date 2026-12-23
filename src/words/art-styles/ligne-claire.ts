@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'tintin moebius sable herge clear line flat franco belgian comic european bande dessinee vector clean ink outlines unshaded solid fills',
-  confusedWith: ['cel-shading', 'comic-book', 'posterization', 'halftone'],
+  confusedWith: ['cel-shading', 'comic-book', 'posterization', 'halftone', 'flat-vector'],
   order: 15,
   picture: {
     kind: 'scene',

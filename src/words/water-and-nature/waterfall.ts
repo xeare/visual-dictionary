@@ -14,8 +14,7 @@ export default defineWord({
     'A uniform opaque white ribbon with no texture or mist',
     'Foam only on a flat shoreline (that is foam) or horizontal streaks (that is a flow map)',
   ],
-  searches:
-    'cascade falls cliff plunge pool spray mist pouring stream rapids tumbling water drop',
+  searches: 'cascade falls cliff plunge pool spray mist pouring stream rapids tumbling water drop',
   confusedWith: ['foam', 'flow-map'],
   order: 65,
   picture: {

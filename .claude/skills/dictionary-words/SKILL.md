@@ -18,7 +18,7 @@ Run `npm install` once if `node_modules` is missing. Drawing the images needs Ch
 1. **Check it is not already there** under another name: search `refs/index.md` for the term and for its synonyms. If it is, add the new name to that word's `searches` instead and tell the user.
 2. **Use the standard term.** Pick the name an agent working in any tool would understand. Put other common names in `searches`. If the user described a look rather than naming it, say which term you chose and why.
 3. **Pick a category** from `src/words/categories.ts`. Only add a category when nothing fits, and tell the user you did.
-4. **Read two existing words** before writing: the closest look-alike, and one with the same kind of picture. Good models: `lighting/hard-shadows.ts` (settings only), `lighting/bloom.ts` (an effect), `camera/isometric.ts` (a viewpoint), `art-styles/voxel.ts` (extra objects), `movement/overshoot.ts` (motion), `materials/roughness.ts` (a material), `lighting/spot-light.ts` (a painted 3D scene), `water-and-nature/foam.ts` (a painted flat scene), `characters/ragdoll.ts` (physics).
+4. **Read two existing words** before writing: the closest look-alike, and one with the same kind of picture. Good models: `lighting/hard-shadows.ts` (settings only), `lighting/bloom.ts` (an effect), `camera/isometric.ts` (a viewpoint), `art-styles/voxel.ts` (extra objects), `movement/overshoot.ts` (motion), `materials/roughness.ts` (a material), `lighting/spot-light.ts` (a painted 3D scene), `water-and-nature/foam.ts` (a painted flat scene), `characters/ragdoll.ts` (physics), `hit-reactions/launch.ts` (two fighters).
 5. **Write the file**, following the two sections below. The types in `src/dictionary/word.ts` and `src/pictures/picture.ts` document every field.
 6. **Link it both ways.** Add the word to `confusedWith` of its look-alikes, and them to its own.
 7. **Build and check:** `npm run build`, then `npx vitest run -t "<id>"`.
@@ -58,7 +58,7 @@ Use `setting` for anything both versions need, such as night for a glow. Use `op
 - Draw from `time` alone. Never keep anything between calls: pictures are paused, slowed and drawn at single moments.
 - It must read when paused. Leave faint traces of where things were or will be, with `alpha`, when `on` is true.
 - When speed is the point, include a rest, so the picture shows both fast and still (see `effects/motion-blur.ts`).
-- People come from `figure.ts`. Falling, draping and pouring come from `simulation.ts`, which works everything out once so any moment can still be drawn. If you can write the movement as a formula instead, do.
+- Anyone who fights, dodges or holds a sword comes from `fight.ts`: named stances, blending between them, and bursts for the moment of contact. Other people come from `figure.ts`. Falling, draping and pouring come from `simulation.ts`, which works everything out once so any moment can still be drawn. If you can write the movement as a formula instead, do.
 - `still` is the one most telling moment. `frames` are the five that tell the story: before, the key moments, after. Put them close together around the thing that matters.
 
 **What the browser cannot show honestly**, such as a realistic face or a crowd: say so, and ask the user before adding a rough version.
@@ -72,6 +72,7 @@ Open `refs/<id>.png` and answer each question honestly:
 - Is anything different besides the one thing? Colors, framing and pose must match.
 - Next to its look-alikes' images, is it clearly not them?
 - For motion: do the five frames tell the story without the animation?
+- Does anything flash more than three times a second? That can trigger seizures. Slow it down.
 
 If any answer is no, change the picture and look again. Exaggerate: a textbook example beats a tasteful one.
 

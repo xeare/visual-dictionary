@@ -10,7 +10,7 @@ export default defineWord({
   right: ['Shadows spread out in a circle', 'Brightest close by, dark far away'],
   wrong: ['Parallel shadows (that is directional light)', 'Lighting the whole level equally'],
   searches: 'bulb lamp torch candle campfire lantern glow radius falloff all directions omni dungeon dark',
-  confusedWith: ['spot-light', 'directional-light', 'practical-lights'],
+  confusedWith: ['spot-light', 'directional-light', 'practical-lights', 'light-falloff'],
   order: 140,
   picture: {
     kind: 'painted',

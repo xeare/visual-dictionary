@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Blue light with visible shadows', 'You can still see where to walk'],
   wrong: ['A night so dark you cannot play', 'A day scene that is only tinted blue'],
   searches: "night blue dark can't see too dark moon midnight stealth day for night nighttime forest spooky",
-  confusedWith: ['golden-hour', 'rim-light', 'starry-sky'],
+  confusedWith: ['golden-hour', 'rim-light', 'starry-sky', 'day-for-night'],
   order: 230,
   picture: {
     kind: 'scene',

@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'uplighting uplight monster lighting horror flashlight under chin campfire spooky eerie villain ominous floor grate upward shadows dramatic scary low light',
-  confusedWith: ['rim-light', 'spot-light', 'silhouette'],
+  confusedWith: ['rim-light', 'spot-light', 'silhouette', 'top-light', 'split-lighting'],
   order: 215,
   picture: {
     kind: 'painted',

@@ -8,7 +8,7 @@ export default defineWord({
   right: ['Many small pieces, varied size and speed', 'They slow down and fade'],
   wrong: ['One solid shape', 'All pieces moving the same way'],
   searches: 'dust sparks debris burst explosion bits confetti splash smoke magic spray',
-  confusedWith: ['trail', 'shockwave', 'fireflies'],
+  confusedWith: ['trail', 'shockwave', 'fireflies', 'embers', 'hit-spark'],
   order: 20,
   picture: {
     kind: 'motion',

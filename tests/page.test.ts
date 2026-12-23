@@ -37,12 +37,15 @@ describe('pictures', () => {
       let most = 0;
       for (const time of times) {
         const [without, withIt] = [pixels(false, time), pixels(true, time)];
-        let different = 0;
+        // A strong change in one spot counts, and so does a slight one across a large part (banding).
+        let [different, slightly] = [0, 0];
         for (let i = 0; i < withIt.length; i += 4) {
           const gap = [0, 1, 2].reduce((sum, c) => sum + Math.abs(withIt[i + c]! - without[i + c]!), 0);
           if (gap > 36) different++;
+          if (gap > 10) slightly++;
         }
-        most = Math.max(most, different / (withIt.length / 4));
+        const all = withIt.length / 4;
+        most = Math.max(most, different / all, slightly / all > 0.25 ? slightly / all : 0);
       }
       const shown = pixels(true, word.picture.still);
       return { spread: new Set(shown).size, changed: most };

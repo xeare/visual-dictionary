@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Starts fast, then slows', 'Ring thins as it grows'],
   wrong: ['A ring growing at a steady speed', 'A filled circle'],
   searches: 'ring blast wave ripple explosion slam ground pound impact circle pulse',
-  confusedWith: ['particles', 'slash-arc', 'parry-flash'],
+  confusedWith: ['particles', 'slash-arc', 'parry-flash', 'dust-puff', 'magic-circle'],
   order: 30,
   picture: {
     kind: 'motion',

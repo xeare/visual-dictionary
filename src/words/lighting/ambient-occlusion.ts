@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Dark halos around objects against the sky', 'Everything looking dirty (that is grime)'],
   searches:
     'ao ssao corners darker creases contact depth flat looking floating grounded cracks soft shadow clay render',
-  confusedWith: ['contact-shadows', 'grime', 'global-illumination'],
+  confusedWith: ['contact-shadows', 'grime', 'global-illumination', 'hemisphere-lighting'],
   order: 240,
   picture: {
     kind: 'painted',

@@ -16,8 +16,8 @@ export default defineWord({
     'Evenly spaced identical wedges that look like a flat sunburst',
   ],
   searches:
-    'anime manga comic action lines focus lines radial streaks rush boost nitro turbo sprint dash racing velocity fast wind zoom needles sonic',
-  confusedWith: ['motion-blur', 'trail', 'impact-frame', 'vignette'],
+    'anime manga comic action lines focus lines radial streaks rush boost nitro turbo sprint dash racing velocity fast wind zoom needles sonic concentration',
+  confusedWith: ['motion-blur', 'trail', 'impact-frame', 'vignette', 'radial-blur'],
   order: 17,
   picture: {
     kind: 'scene',

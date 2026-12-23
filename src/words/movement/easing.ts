@@ -9,8 +9,18 @@ export default defineWord({
   right: ['Marks bunch up at both ends and spread in the middle', 'It settles without a jolt'],
   wrong: ['The same speed from start to stop (that is linear)', 'Going past the target (that is overshoot)'],
   searches:
-    'ease in out curve smooth start stop linear robotic mechanical ui animation tween lerp speed interpolation cubic',
-  confusedWith: ['ease-in', 'overshoot', 'anticipation', 'bounce', 'slow-motion', 'arcs', 'staggered-timing'],
+    'ease in out curve smooth start stop linear robotic mechanical ui animation tween lerp speed interpolation cubic slow slow spacing',
+  confusedWith: [
+    'ease-in',
+    'overshoot',
+    'anticipation',
+    'bounce',
+    'slow-motion',
+    'arcs',
+    'staggered-timing',
+    'acceleration',
+    'smoothing',
+  ],
   order: 5,
   picture: {
     kind: 'motion',

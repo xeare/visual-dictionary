@@ -18,7 +18,7 @@ export default defineWord({
   wrong: ['A frozen face while talking', 'Faces swapped instantly like masks'],
   searches:
     'face expression facial smile blend shapes shape keys talking lip sync emotion mask frozen face angry happy',
-  confusedWith: ['animation-blending', 'squash-and-stretch'],
+  confusedWith: ['animation-blending', 'squash-and-stretch', 'eye-blinking'],
   order: 80,
   picture: {
     kind: 'motion',

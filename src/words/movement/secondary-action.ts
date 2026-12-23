@@ -131,7 +131,7 @@ export default defineWord({
   ],
   searches:
     'supporting gesture personality overlapping lively robotic stiff extra motion disney character alive arms head bob walk cycle mannequin lifeless accent',
-  confusedWith: ['anticipation', 'banking'],
+  confusedWith: ['anticipation', 'banking', 'overlapping-action', 'idle-break'],
   order: 42,
   picture: {
     kind: 'motion',
@@ -191,7 +191,10 @@ export default defineWord({
         const past = poseAt(time - 0.14, true);
         drawBag(
           c,
-          [pose.shoulder[0] + (past.hands[0][0] - past.shoulder[0]), pose.shoulder[1] + (past.hands[0][1] - past.shoulder[1])],
+          [
+            pose.shoulder[0] + (past.hands[0][0] - past.shoulder[0]),
+            pose.shoulder[1] + (past.hands[0][1] - past.shoulder[1]),
+          ],
           past.bagTilt,
           0.28,
         );

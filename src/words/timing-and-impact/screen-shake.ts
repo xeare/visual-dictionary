@@ -8,8 +8,8 @@ export default defineWord({
   ask: 'Add screen shake: jolt the whole camera on impact, strong at first and gone within about a third of a second.',
   right: ['The whole view moves together', 'Strong at first, gone quickly'],
   wrong: ['Only one object shaking', 'Shaking that goes on too long'],
-  searches: 'camera shake rumble rattle jolt explosion heavy earthquake impact stomp juice',
-  confusedWith: ['hit-stop', 'impact-frame', 'recoil', 'hitmarker', 'camera-punch'],
+  searches: 'camera shake rumble rattle jolt explosion heavy earthquake impact stomp juice trauma',
+  confusedWith: ['hit-stop', 'impact-frame', 'recoil', 'hitmarker', 'camera-punch', 'camera-kick'],
   order: 30,
   picture: {
     kind: 'motion',

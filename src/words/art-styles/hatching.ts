@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Outlines with empty shapes (that is line art)', 'Shadows made of dots (that is halftone)'],
   searches:
     'pen ink lines strokes crosshatch cross hatching engraving etching sketch drawn scratchy banknote old book manga',
-  confusedWith: ['line-art', 'halftone', 'ink-wash', 'woodcut', 'manga'],
+  confusedWith: ['line-art', 'halftone', 'ink-wash', 'woodcut', 'manga', 'pencil-sketch'],
   order: 85,
   picture: {
     kind: 'scene',

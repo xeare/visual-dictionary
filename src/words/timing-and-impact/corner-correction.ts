@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'platformer jump ceiling corner bonk ledge edge clip head nudge slip forgiveness celeste hollow knight mario snag overhead',
-  confusedWith: ['input-buffering', 'animation-canceling'],
+  confusedWith: ['input-buffering', 'animation-canceling', 'ledge-grab'],
   order: 65,
   picture: {
     kind: 'motion',

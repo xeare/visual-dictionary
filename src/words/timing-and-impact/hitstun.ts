@@ -16,8 +16,8 @@ export default defineWord({
     'Shoving the target far out of combo range (that is knockback)',
   ],
   searches:
-    'stun stagger combo link fighting blockstun locked helpless interrupt flinch frame advantage true combo hit confirm recovery unable to block',
-  confusedWith: ['hit-reaction', 'knockback'],
+    'stun stagger combo link fighting blockstun locked helpless interrupt flinch frame advantage true combo hit confirm recovery unable to block stumble reel poise',
+  confusedWith: ['hit-reaction', 'knockback', 'crumple'],
   order: 27,
   picture: {
     kind: 'motion',
@@ -277,8 +277,7 @@ export default defineWord({
         const raise = ease((time - (jab1 + 0.1)) / 0.14);
         const drop = 1 - ease((time - 1.52) / 0.2);
         const shieldAlpha = raise * drop;
-        const shieldFlash =
-          time >= strike2 && time < strike2 + 0.22 ? 1 - clamp((time - strike2) / 0.22) : 0;
+        const shieldFlash = time >= strike2 && time < strike2 + 0.22 ? 1 - clamp((time - strike2) / 0.22) : 0;
         const shieldCenterX = defBaseX + 18;
         const shieldR = 104;
         const shieldCy = floorY - defH * 0.54;
@@ -299,7 +298,12 @@ export default defineWord({
         c.fillStyle = shieldFlash > 0 ? 'rgba(170, 250, 255, 0.42)' : 'rgba(78, 242, 255, 0.24)';
         c.beginPath();
         c.arc(shieldCenterX, shieldCy, shieldR, Math.PI * 0.7, Math.PI * 1.3);
-        c.quadraticCurveTo(shieldFrontX + 26, shieldCy, shieldCenterX + Math.cos(Math.PI * 0.7) * shieldR, shieldCy + Math.sin(Math.PI * 0.7) * shieldR);
+        c.quadraticCurveTo(
+          shieldFrontX + 26,
+          shieldCy,
+          shieldCenterX + Math.cos(Math.PI * 0.7) * shieldR,
+          shieldCy + Math.sin(Math.PI * 0.7) * shieldR,
+        );
         c.closePath();
         c.fill();
 

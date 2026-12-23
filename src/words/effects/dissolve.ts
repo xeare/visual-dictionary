@@ -8,7 +8,7 @@ export default defineWord({
   right: ['Uneven patches, not a straight line', 'A bright edge where it is vanishing'],
   wrong: ['The whole thing fading evenly (that is a fade)', 'Popping out in one frame'],
   searches:
-    'vanish vanishes suddenly burn burning disintegrate vanish disappear fade teleport death ash thanos melt evaporate',
+    'vanish vanishes suddenly burn burning disintegrate vanish disappear fade teleport death ash thanos melt evaporate erosion',
   confusedWith: ['particles'],
   order: 40,
   picture: {

@@ -128,8 +128,8 @@ export default defineWord({
     'The whole body stretching instead of the tips (that is squash and stretch)',
   ],
   searches:
-    'lag overlapping action bend flexible hair tail ears cape scarf ribbon stiff rigid wind air resistance aerodynamic secondary trail trailing plume antenna',
-  confusedWith: ['follow-through', 'squash-and-stretch', 'spring-motion'],
+    'lag overlapping action bend flexible hair tail ears cape scarf ribbon stiff rigid wind air resistance aerodynamic secondary trail trailing plume antenna spring bones jiggle motion',
+  confusedWith: ['follow-through', 'squash-and-stretch', 'spring-motion', 'overlapping-action'],
   order: 42,
   picture: {
     kind: 'motion',

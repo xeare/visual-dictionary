@@ -270,8 +270,9 @@ export default defineWord({
     'The entire view rattling on hit (that is screen shake)',
     'The X lingering on the crosshair long after the shot',
   ],
-  searches: 'crosshair reticle fps shooter confirm x mark headshot crit cod hit confirmation tick feedback damage',
-  confusedWith: ['impact-frame', 'screen-shake', 'floating-damage-numbers'],
+  searches:
+    'crosshair reticle fps shooter confirm x mark headshot crit cod hit confirmation tick feedback damage',
+  confusedWith: ['impact-frame', 'screen-shake', 'floating-damage-numbers', 'hit-spark'],
   order: 38,
   picture: {
     kind: 'motion',

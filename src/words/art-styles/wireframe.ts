@@ -138,12 +138,7 @@ function buildScene({ THREE: Three, colors }: PropKit, wireframe: boolean) {
     return made;
   }
 
-  function add(
-    parent: THREE.Object3D,
-    geometry: THREE.BufferGeometry,
-    color: string,
-    place: Placement = {},
-  ) {
+  function add(parent: THREE.Object3D, geometry: THREE.BufferGeometry, color: string, place: Placement = {}) {
     const { at = [0, 0, 0], scale = [1, 1, 1], turn = [0, 0, 0], castsShadow = true } = place;
     if (!wireframe) {
       const mesh = new Three.Mesh(geometry, solidFor(color));

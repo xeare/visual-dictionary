@@ -53,7 +53,7 @@ vec3 effect(vec2 uv) {
       const shiftX = on ? (height * aspect) / 6 : 0;
       return {
         from: [-0.12 + shiftX, on ? 0.52 : 1.35, 0.1 + dist],
-        at: [-0.12 + shiftX, on ? 0.90 : 0.96, 0.1],
+        at: [-0.12 + shiftX, on ? 0.9 : 0.96, 0.1],
         height,
         width: height * 0.9,
       };

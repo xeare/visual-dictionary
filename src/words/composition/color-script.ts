@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Every level using the same green and blue', 'Random colors with no link to the mood'],
   searches:
     'palette mood level colors story emotion scenes same looking areas biome theme pixar planning storyboard',
-  confusedWith: ['color-grading', 'selective-color', 'value-contrast'],
+  confusedWith: ['color-grading', 'selective-color', 'value-contrast', 'limited-palette'],
   order: 40,
   picture: {
     kind: 'painted',

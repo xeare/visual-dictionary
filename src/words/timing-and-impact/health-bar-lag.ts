@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'hp bar chip damage trailing ghost drain delayed health chunk souls fighting ui life meter hud feedback',
-  confusedWith: ['hit-flash', 'hit-stop', 'floating-damage-numbers'],
+  confusedWith: ['hit-flash', 'hit-stop', 'floating-damage-numbers', 'smoothing'],
   order: 41,
   picture: {
     kind: 'motion',
@@ -155,11 +155,8 @@ export default defineWord({
 
       // Yellow attacker lunges in before impact, then recovers back left
       const attackerX =
-        time < impact
-          ? mix(165, 458, (time / impact) ** 2.2)
-          : mix(458, 185, ease(clamp(since / 0.45)));
-      const attackerLean =
-        time < impact ? mix(0, 0.22, time / impact) : mix(-0.1, 0, clamp(since / 0.28));
+        time < impact ? mix(165, 458, (time / impact) ** 2.2) : mix(458, 185, ease(clamp(since / 0.45)));
+      const attackerLean = time < impact ? mix(0, 0.22, time / impact) : mix(-0.1, 0, clamp(since / 0.28));
       block(attackerX, floorY, { size: 94, lean: attackerLean });
 
       // Target block recoils slightly on hit (no flash, no freeze)

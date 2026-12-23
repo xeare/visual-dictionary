@@ -10,7 +10,15 @@ export default defineWord({
   wrong: ['Everything the same middle gray', 'Relying on color alone to stand out'],
   searches:
     'muddy hard to see blends in background stand out squint black and white grayscale brightness focus hierarchy busy',
-  confusedWith: ['rule-of-thirds', 'readable-silhouette', 'leading-lines', 'rim-light', 'figure-ground'],
+  confusedWith: [
+    'rule-of-thirds',
+    'readable-silhouette',
+    'leading-lines',
+    'rim-light',
+    'figure-ground',
+    'accent-color',
+    'complementary-colors',
+  ],
   order: 20,
   picture: {
     kind: 'painted',

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Weapon or hands hidden in front of the body', 'One lump with no gaps'],
   searches:
     'pose unclear blob outline shape character design black shape clear action recognizable tf2 overlapping arms',
-  confusedWith: ['silhouette', 'value-contrast', 'figure-ground'],
+  confusedWith: ['silhouette', 'value-contrast', 'figure-ground', 'shape-language', 'rest-areas'],
   order: 30,
   picture: {
     kind: 'painted',

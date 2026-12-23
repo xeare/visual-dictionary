@@ -9,7 +9,14 @@ export default defineWord({
   right: ['Hard edges between light and shadow', 'Even ink outline'],
   wrong: ['Smooth gradients', 'Visible triangles (that is flat shading)'],
   searches: 'cartoon anime comic toon outline ink borderlands zelda bold graphic steps bands clean',
-  confusedWith: ['comic-book', 'ligne-claire', 'flat-shading', 'posterization', 'stained-glass'],
+  confusedWith: [
+    'comic-book',
+    'ligne-claire',
+    'flat-shading',
+    'posterization',
+    'stained-glass',
+    'half-lambert',
+  ],
   order: 10,
   picture: {
     kind: 'scene',

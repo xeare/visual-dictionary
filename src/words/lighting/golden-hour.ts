@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['An orange tint over everything, shadows included', 'Short shadows from a high sun'],
   searches:
     'sunset sunrise warm orange evening morning time of day long shadows romantic cinematic dusk dawn low sun',
-  confusedWith: ['moonlight', 'color-temperature', 'directional-light'],
+  confusedWith: ['moonlight', 'color-temperature', 'directional-light', 'blue-hour'],
   order: 220,
   picture: {
     kind: 'scene',

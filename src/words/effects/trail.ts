@@ -9,7 +9,16 @@ export default defineWord({
   right: ['Fades and thins toward the tail', 'Follows the exact path'],
   wrong: ['Separate bits flying off (that is particles)', 'A trail that never fades'],
   searches: 'ribbon streak sword slash swoosh swish dash speed tail light trail smear fast',
-  confusedWith: ['slash-arc', 'particles', 'motion-blur', 'smear-frame', 'afterimage', 'speed-lines'],
+  confusedWith: [
+    'slash-arc',
+    'particles',
+    'motion-blur',
+    'smear-frame',
+    'afterimage',
+    'speed-lines',
+    'bullet-tracer',
+    'ghosting',
+  ],
   order: 10,
   picture: {
     kind: 'motion',

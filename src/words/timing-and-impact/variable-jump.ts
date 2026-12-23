@@ -40,7 +40,7 @@ export default defineWord({
   ],
   searches:
     'short hop tap hold jump height mario celeste hollow knight platformer release cut control responsive fixed low high',
-  confusedWith: ['coyote-time', 'apex-hang-time'],
+  confusedWith: ['coyote-time', 'apex-hang-time', 'double-jump', 'fall-gravity'],
   order: 55,
   picture: {
     kind: 'motion',

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Presses that are ignored for being a moment early', 'Old presses firing long after you let go'],
   searches:
     "button ignored unresponsive jump didn't register early press queue remember input combo landing eaten inputs",
-  confusedWith: ['coyote-time', 'animation-canceling', 'corner-correction'],
+  confusedWith: ['coyote-time', 'animation-canceling', 'corner-correction', 'combo-chain'],
   order: 60,
   picture: {
     kind: 'motion',

@@ -10,7 +10,16 @@ export default defineWord({
   right: ['Soft halo around bright things only', 'Halo stays outside the shape'],
   wrong: ['The whole picture going blurry', 'A bright color with no halo (that is emissive)'],
   searches: 'glow glowing halo neon bright haze dreamy shine shiny lightsaber magic laser',
-  confusedWith: ['emissive', 'god-rays', 'retro-anime', 'synthwave', 'halation'],
+  confusedWith: [
+    'emissive',
+    'god-rays',
+    'retro-anime',
+    'synthwave',
+    'halation',
+    'lens-dirt',
+    'high-key-lighting',
+    'light-beam',
+  ],
   order: 30,
   picture: {
     kind: 'scene',

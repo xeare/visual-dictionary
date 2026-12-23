@@ -188,7 +188,7 @@ export default defineWord({
   ],
   searches:
     'screen flash flashbang whiteout explosion lightning thunder blinding crit finisher ko burst additive bright white wash full screen blast nuke glare',
-  confusedWith: ['impact-frame', 'eye-adaptation'],
+  confusedWith: ['impact-frame', 'eye-adaptation', 'damage-flash'],
   order: 36,
   picture: {
     kind: 'motion',

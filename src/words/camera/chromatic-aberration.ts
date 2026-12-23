@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The whole picture tinted one color', 'Everything blurry (that is depth of field)'],
   searches:
     'rgb split color fringe fringing glitch glitchy vhs lens broken 3d glasses anaglyph cyberpunk distorted',
-  confusedWith: ['vignette', 'depth-of-field', 'glitch'],
+  confusedWith: ['vignette', 'depth-of-field', 'glitch', 'radial-blur'],
   order: 45,
   picture: {
     kind: 'scene',

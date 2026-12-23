@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Smoke melts into the floor and walls', 'No straight edges anywhere in it'],
   wrong: ['Sharp straight lines across the smoke', 'Smoke that is too faint everywhere'],
   searches: 'smoke cut line hard edge fog clipping ground intersection dust mist seam depth fade puff plane',
-  confusedWith: ['particles', 'smoke-and-fire', 'height-fog'],
+  confusedWith: ['particles', 'smoke-and-fire', 'height-fog', 'clipping'],
   order: 70,
   picture: {
     kind: 'painted',

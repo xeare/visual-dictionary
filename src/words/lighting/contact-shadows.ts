@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Darkest exactly at the touching line', 'Objects look firmly planted'],
   wrong: ['A gap between object and shadow', 'A wide dark blob around the object'],
   searches: 'floating hovering feet ground objects touch grounded peter panning small shadow under planted',
-  confusedWith: ['ambient-occlusion', 'hard-shadows', 'foot-placement'],
+  confusedWith: ['ambient-occlusion', 'hard-shadows', 'foot-placement', 'blob-shadow', 'peter-panning'],
   order: 250,
   picture: {
     kind: 'painted',

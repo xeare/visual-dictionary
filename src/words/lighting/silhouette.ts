@@ -8,7 +8,7 @@ export default defineWord({
   right: ['No detail inside the shape', 'A bright background behind it'],
   wrong: ['Details visible inside', 'Only the edges lit (that is rim light)'],
   searches: 'shadow shape outline black dark sunset limbo backlit dramatic shape contrast',
-  confusedWith: ['rim-light', 'underlighting', 'negative-space'],
+  confusedWith: ['rim-light', 'underlighting', 'negative-space', 'low-key-lighting', 'x-ray-silhouette'],
   order: 20,
   picture: {
     kind: 'scene',

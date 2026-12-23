@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Things shrinking with distance', 'A straight top-down view'],
   searches:
     'isometric top down board game strategy tactics diorama rts orthographic diablo city builder angle',
-  confusedWith: ['tilted-camera'],
+  confusedWith: ['tilted-camera', 'miniature-look'],
   order: 10,
   picture: {
     kind: 'scene',

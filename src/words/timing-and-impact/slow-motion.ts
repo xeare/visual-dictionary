@@ -17,7 +17,7 @@ export default defineWord({
     'Only one object slows while the rest runs at full speed',
   ],
   searches:
-    'bullet time slomo slo-mo slowmo time dilation matrix max payne dramatic dodge parry finisher speed ramp timescale time scale crawl dramatic moment',
+    'bullet time slomo slo-mo slowmo time dilation matrix max payne dramatic dodge parry finisher speed ramp timescale time scale crawl dramatic moment final hit kill cam',
   confusedWith: ['hit-stop', 'on-twos', 'easing'],
   order: 22,
   picture: {

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Rings that stop suddenly', 'Rings that look painted on top'],
   searches:
     'rings circles drop pond rain puddle water touch disturbance spreading concentric interaction stone skipping',
-  confusedWith: ['ocean-waves', 'water-reflections', 'shockwave', 'shoreline-waves'],
+  confusedWith: ['ocean-waves', 'water-reflections', 'shockwave', 'shoreline-waves', 'splash'],
   order: 20,
   picture: {
     kind: 'painted',

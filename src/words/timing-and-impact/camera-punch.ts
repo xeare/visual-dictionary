@@ -33,7 +33,7 @@ export default defineWord({
   ],
   searches:
     'zoom punch camera kick fov pulse impact jolt snap hit slam directional push zoom-in closeup heavy beat juice',
-  confusedWith: ['screen-shake', 'dolly-zoom'],
+  confusedWith: ['screen-shake', 'dolly-zoom', 'camera-kick'],
   order: 32,
   picture: {
     kind: 'motion',

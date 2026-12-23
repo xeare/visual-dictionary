@@ -15,7 +15,8 @@ export default defineWord({
     'Fine flickering speckle across the whole frame (that is film grain)',
     'A red tint over the whole picture',
   ],
-  searches: 'film analog red orange fringe glow emulsion 35mm cinematic vintage bleed halo kodak cinestill highlight',
+  searches:
+    'film analog red orange fringe glow emulsion 35mm cinematic vintage bleed halo kodak cinestill highlight',
   confusedWith: ['bloom', 'film-grain'],
   order: 52,
   picture: {

@@ -9,7 +9,15 @@ export default defineWord({
   right: ['Hard square pixels, all one size', 'A small fixed palette'],
   wrong: ['Blurry upscaling', 'Squares of mixed sizes'],
   searches: 'retro 8bit 16bit chunky blocky squares old school arcade snes gameboy pixelated low res',
-  confusedWith: ['painterly', 'dithering', '1-bit', 'ascii-art', 'scanlines'],
+  confusedWith: [
+    'painterly',
+    'dithering',
+    '1-bit',
+    'ascii-art',
+    'scanlines',
+    'pixel-sprites-in-3d',
+    'ps1-style',
+  ],
   order: 50,
   picture: {
     kind: 'scene',

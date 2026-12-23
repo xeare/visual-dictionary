@@ -16,12 +16,7 @@ interface PopupSpec {
   crit: boolean;
 }
 
-function drawArcTrace(
-  c: CanvasRenderingContext2D,
-  spec: PopupSpec,
-  u: number,
-  alpha: number,
-) {
+function drawArcTrace(c: CanvasRenderingContext2D, spec: PopupSpec, u: number, alpha: number) {
   const steps = 6;
   const maxU = Math.min(u, 0.85);
   if (maxU < 0.05) return;
@@ -33,9 +28,7 @@ function drawArcTrace(
     const py = spec.originY + spec.dy * s + spec.gravity * s * s;
     const dotAlpha = alpha * (0.22 + 0.34 * (i / steps));
     const radius = spec.crit ? 5 + i * 0.55 : 3.5 + i * 0.3;
-    c.fillStyle = spec.crit
-      ? `rgba(255, 212, 82, ${dotAlpha})`
-      : `rgba(255, 255, 255, ${dotAlpha})`;
+    c.fillStyle = spec.crit ? `rgba(255, 212, 82, ${dotAlpha})` : `rgba(255, 255, 255, ${dotAlpha})`;
     c.beginPath();
     c.arc(px, py, radius, 0, Math.PI * 2);
     c.fill();
@@ -43,12 +36,7 @@ function drawArcTrace(
   c.restore();
 }
 
-function drawDamageNumber(
-  c: CanvasRenderingContext2D,
-  spec: PopupSpec,
-  elapsed: number,
-  duration: number,
-) {
+function drawDamageNumber(c: CanvasRenderingContext2D, spec: PopupSpec, elapsed: number, duration: number) {
   if (elapsed < 0 || elapsed >= duration) return;
   const u = elapsed / duration;
 
@@ -65,8 +53,7 @@ function drawDamageNumber(
 
   // Hold full opacity near peak, then fade smoothly away
   const fadeStart = spec.crit ? 0.42 : 0.4;
-  const alpha =
-    u < fadeStart ? 1 : Math.max(0, (1 - (u - fadeStart) / (1 - fadeStart)) ** 1.25);
+  const alpha = u < fadeStart ? 1 : Math.max(0, (1 - (u - fadeStart) / (1 - fadeStart)) ** 1.25);
   if (alpha <= 0.01) return;
 
   const x = spec.originX + spec.dx * u;
@@ -147,7 +134,7 @@ export default defineWord({
     'Only a small X flashes on the crosshair (that is hitmarker)',
   ],
   searches:
-    'damage numbers popups crit critical rpg combat text floating hit hades borderlands dfo mmo dps counter hit points',
+    'damage numbers popups crit critical rpg combat text floating hit hades borderlands dfo mmo dps counter hit points popup',
   confusedWith: ['health-bar-lag', 'hitmarker'],
   order: 39,
   picture: {

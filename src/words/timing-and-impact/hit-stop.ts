@@ -9,8 +9,17 @@ export default defineWord({
   right: ['A very short full freeze', 'Lands exactly on contact'],
   wrong: ['Slow motion', 'A freeze on every tiny touch'],
   searches:
-    'impact punchy crunchy heavy weight weak hits freeze satisfying juicy juice power smash fighting game feel weightless floaty',
-  confusedWith: ['on-twos', 'slow-motion', 'telegraphing', 'impact-frame', 'knockback', 'hold-frame', 'health-bar-lag'],
+    'impact punchy crunchy heavy weight weak hits freeze satisfying juicy juice power smash fighting game feel weightless floaty frame hitlag',
+  confusedWith: [
+    'on-twos',
+    'slow-motion',
+    'telegraphing',
+    'impact-frame',
+    'knockback',
+    'hold-frame',
+    'health-bar-lag',
+    'moving-hold',
+  ],
   order: 20,
   picture: {
     kind: 'motion',

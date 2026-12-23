@@ -12,5 +12,10 @@ export const categories = [
   { id: 'characters', name: 'Characters' },
   { id: 'movement', name: 'Movement' },
   { id: 'timing-and-impact', name: 'Timing and response' },
+  { id: 'player-control', name: 'Player control' },
+  { id: 'attacks', name: 'Attacks' },
+  { id: 'hit-reactions', name: 'Hit reactions' },
+  { id: 'shooting', name: 'Shooting' },
+  { id: 'enemies', name: 'Enemies' },
   { id: 'effects', name: 'Effects' },
 ] as const;

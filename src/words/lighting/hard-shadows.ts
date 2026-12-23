@@ -8,7 +8,7 @@ export default defineWord({
   right: ['Sharp edge all the way along', 'Strong contrast'],
   wrong: ['Edges that blur with distance (that is soft shadows)'],
   searches: 'sharp crisp harsh sun noon shadow shadows strong contrast desert',
-  confusedWith: ['soft-shadows'],
+  confusedWith: ['soft-shadows', 'blocky-shadows'],
   order: 70,
   picture: {
     kind: 'scene',

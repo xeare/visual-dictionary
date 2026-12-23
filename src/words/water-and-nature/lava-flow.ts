@@ -14,8 +14,7 @@ export default defineWord({
     'Uniform bright orange liquid with no dark cooling crust',
     'Fast water-like ripples (that is flow map) or rising flames (that is smoke and fire)',
   ],
-  searches:
-    'lava magma volcano molten crust basalt glowing cracks heat fire river viscous fissures volcanic',
+  searches: 'lava magma volcano molten crust basalt glowing cracks heat fire river viscous fissures volcanic',
   confusedWith: ['smoke-and-fire', 'flow-map'],
   order: 65,
   picture: {

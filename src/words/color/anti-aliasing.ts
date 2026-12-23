@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The whole picture going soft', 'Ghost trails behind moving things'],
   searches:
     'jagged edges jaggies stairs pixelated lines shimmer shimmering flicker taa msaa fxaa smooth crawling aliasing',
-  confusedWith: ['sharpening', 'pixel-art'],
+  confusedWith: ['sharpening', 'pixel-art', 'blocky-shadows', 'ghosting'],
   order: 70,
   picture: {
     kind: 'painted',

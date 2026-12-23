@@ -18,6 +18,8 @@ export default defineWord({
     'selective-color',
     'retro-anime',
     'synthwave',
+    'day-for-night',
+    'palette-swap',
   ],
   order: 20,
   picture: {
