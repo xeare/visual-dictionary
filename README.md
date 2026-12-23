@@ -1,0 +1,27 @@
+# Visual dictionary
+
+Open `index.html`. Find a picture that looks like what you have in mind, and copy it for your agent.
+
+`refs/` has one image per word that any agent can read, and `refs/index.md` lists them all.
+
+## Adding and removing words
+
+Open this folder with an agent and ask: "add chromatic aberration", "remove halftone", "add these five". The `dictionary-words` skill tells it how.
+
+## Working on it
+
+Needs Node 22 or later, and Chrome or Edge.
+
+| Command | What it does |
+| --- | --- |
+| `npm install` | Once, before anything else |
+| `npm run dev` | Live preview while you change things |
+| `npm run build` | Rebuilds `index.html` and the images of changed words |
+| `npm run check` | Builds, then checks every word, picture and control |
+
+- `src/words/` has one file per word, in a folder per category.
+- `src/pictures/` draws them. `picture.ts` describes everything a word can ask for.
+- `src/dictionary/` loads and searches them, and writes what gets copied.
+- `src/ui/` is the page, built with React and shadcn/ui.
+
+`mockup/` is the original prototype. Nothing here uses it.

@@ -1,0 +1,212 @@
+import { existsSync } from 'node:fs';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { openPage } from '../scripts/open-page';
+import { fingerprints, refs, savedFingerprints } from '../scripts/reference-files';
+import { words } from '../src/dictionary/dictionary';
+
+// Everything here runs the built index.html, so run "npm run build" first ("npm run check" does).
+let opened: Awaited<ReturnType<typeof openPage>>;
+beforeAll(async () => {
+  opened = await openPage();
+}, 60_000);
+afterAll(() => opened?.close());
+
+it('was built from the current words', async () => {
+  const built = await opened.page.evaluate(() => window.visualDictionary.words.map(({ id }) => id));
+  expect(built).toEqual(words.map(({ id }) => id));
+});
+
+it('has an up-to-date agent image for every word', async () => {
+  expect(await savedFingerprints()).toEqual(await fingerprints());
+  expect(words.filter(({ id }) => !existsSync(new URL(`${id}.png`, refs))).map(({ id }) => id)).toEqual([]);
+});
+
+describe('pictures', () => {
+  it.each(words.map(({ id }) => id))('%s draws, and "with" is visibly different', async (id) => {
+    const before = opened.problems.length;
+    const { spread, changed } = await opened.page.evaluate((wanted) => {
+      const { words, drawPicture } = window.visualDictionary;
+      const word = words.find((candidate) => candidate.id === wanted)!;
+      const pixels = (on: boolean, time: number) => {
+        const canvas = document.createElement('canvas');
+        [canvas.width, canvas.height] = [240, 180];
+        drawPicture(canvas, word, { time, on });
+        return canvas.getContext('2d')!.getImageData(0, 0, 240, 180).data;
+      };
+      const times = word.picture.frames ?? [word.picture.still];
+      let most = 0;
+      for (const time of times) {
+        const [without, withIt] = [pixels(false, time), pixels(true, time)];
+        let different = 0;
+        for (let i = 0; i < withIt.length; i += 4) {
+          const gap = [0, 1, 2].reduce((sum, c) => sum + Math.abs(withIt[i + c]! - without[i + c]!), 0);
+          if (gap > 36) different++;
+        }
+        most = Math.max(most, different / (withIt.length / 4));
+      }
+      const shown = pixels(true, word.picture.still);
+      return { spread: new Set(shown).size, changed: most };
+    }, id);
+    expect(opened.problems.slice(before)).toEqual([]);
+    expect(spread, 'the picture is blank').toBeGreaterThan(4);
+    expect(changed, 'with and without look the same').toBeGreaterThan(0.01);
+  });
+});
+
+describe('using it', () => {
+  const card = (id: string) => opened.page.locator(`[data-testid=gallery] [data-word="${id}"]`);
+  const pick = (id: string) => card(id).locator('button[aria-pressed]').click();
+  const picked = () =>
+    opened.page.locator('[data-testid=gallery] button[aria-pressed=true][aria-label*=":"]').count();
+  const title = () => opened.page.locator('article h2').textContent();
+  const clipboard = () => opened.page.evaluate(() => navigator.clipboard.readText());
+
+  beforeEach(async () => {
+    await opened.page.evaluate(() => localStorage.clear());
+    await opened.page.reload();
+    await card('cel-shading').waitFor();
+  });
+
+  it('selects one picture at a time, and clears it on a second click', async () => {
+    await pick('bloom');
+    expect([await title(), await picked()]).toEqual(['Bloom', 1]);
+    await pick('trail');
+    expect([await title(), await picked()]).toEqual(['Trail', 1]);
+    await pick('trail');
+    expect([await opened.page.locator('article').count(), await picked()]).toEqual([0, 0]);
+  });
+
+  it('copies the request with the path of an image that exists', async () => {
+    await card('overshoot').hover();
+    await card('overshoot').getByRole('button', { name: 'Copy Overshoot' }).click();
+    const [ask, image] = (await clipboard()).split('\nReference image: ');
+    expect(ask).toBe(words.find(({ id }) => id === 'overshoot')!.ask);
+    expect(existsSync(image!)).toBe(true);
+  });
+
+  it('copies the image itself', async () => {
+    await opened.page.getByRole('button', { name: 'Copy image' }).click();
+    await opened.page.getByRole('button', { name: 'Copied' }).waitFor();
+    const types = await opened.page.evaluate(async () => (await navigator.clipboard.read())[0]!.types);
+    expect(types).toContain('image/png');
+  });
+
+  it('collapses a category on both sides and remembers it', async () => {
+    const { page } = opened;
+    await page.locator('nav').getByRole('button', { name: 'Lighting', exact: true }).click();
+    expect(await card('bloom').count()).toBe(0);
+    await page.reload();
+    await card('cel-shading').waitFor();
+    expect(await card('bloom').count()).toBe(0);
+    await page.locator('[data-category=camera]').getByRole('button', { name: 'Show only Camera' }).click();
+    expect(await page.locator('[data-testid=gallery] [data-word]').count()).toBe(
+      words.filter((w) => w.category === 'camera').length,
+    );
+    await page.getByRole('button', { name: 'Show everything' }).click();
+    expect(await page.locator('[data-testid=gallery] [data-word]').count()).toBe(words.length);
+  });
+
+  it('searches with "/" and copies the best match with Enter', async () => {
+    await opened.page.keyboard.press('/');
+    await opened.page.keyboard.type('lightsaber');
+    expect(await title()).toBe('Bloom');
+    await opened.page.keyboard.press('Enter');
+    await expect.poll(clipboard).toContain('Add bloom');
+    await opened.page.keyboard.press('Escape');
+    expect(await opened.page.locator('[data-testid=gallery] [data-word]').count()).toBe(words.length);
+  });
+
+  const isMoving = (id: string) =>
+    card(id)
+      .locator('canvas')
+      .evaluate(async (canvas: HTMLCanvasElement) => {
+        const look = () => canvas.toDataURL();
+        const first = look();
+        for (let i = 0; i < 15; i++) {
+          await new Promise((done) => setTimeout(done, 150));
+          if (look() !== first) return true;
+        }
+        return false;
+      });
+  const settle = () => opened.page.waitForTimeout(2500);
+
+  it('plays only the selected picture', async () => {
+    const { page } = opened;
+    await pick('overshoot');
+    await settle();
+    expect([await isMoving('overshoot'), await isMoving('anticipation')]).toEqual([true, false]);
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await settle();
+    expect(await isMoving('overshoot')).toBe(false);
+  }, 60_000);
+
+  it('shows the telling moment of a picture chosen while paused', async () => {
+    const { page } = opened;
+    const look = () =>
+      card('overshoot')
+        .locator('canvas')
+        .evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+    await card('overshoot').scrollIntoViewIfNeeded();
+    await settle();
+    const before = await look();
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await pick('overshoot');
+    await settle();
+    expect(await look()).toBe(before);
+  }, 60_000);
+
+  it('draws a picture at full sharpness again once it stops playing', async () => {
+    const { page } = opened;
+    const sharp = () =>
+      card('ambient-occlusion')
+        .locator('canvas')
+        .evaluate((canvas: HTMLCanvasElement) => canvas.width / canvas.clientWidth);
+    await pick('ambient-occlusion');
+    await page.waitForTimeout(12_000);
+    await pick('fill-light');
+    await expect.poll(sharp).toBeGreaterThan(0.98);
+  }, 60_000);
+
+  it('brings a category into view when it is shown alone', async () => {
+    const { page } = opened;
+    await page.locator('nav').getByRole('button', { name: 'Show only Effects' }).click();
+    const [section, gallery] = [
+      await page.locator('[data-category=effects]').boundingBox(),
+      await page.locator('.overflow-y-auto[data-testid=gallery]').boundingBox(),
+    ];
+    expect(section!.y - gallery!.y).toBeLessThan(gallery!.height / 2);
+  });
+
+  it('zooms the gallery with Ctrl and scroll, keeping the card under the pointer in view', async () => {
+    const { page } = opened;
+    const width = async () => (await card('hard-shadows').boundingBox())!.width;
+    await card('hard-shadows').scrollIntoViewIfNeeded();
+    const [detail, before] = [await page.locator('article').boundingBox(), await width()];
+    await card('hard-shadows').hover();
+    await page.keyboard.down('Control');
+    for (let i = 0; i < 3; i++) await page.mouse.wheel(0, -120);
+    await page.keyboard.up('Control');
+    await expect.poll(width).toBeGreaterThan(before * 2);
+    const [hard, soft] = [await card('hard-shadows').boundingBox(), await card('soft-shadows').boundingBox()];
+    expect(hard!.y).toBeCloseTo(soft!.y, 0);
+    expect(hard!.y).toBeGreaterThanOrEqual(0);
+    expect(hard!.y + 100).toBeLessThan(1000);
+    expect((await page.locator('article').boundingBox())!.width).toBeCloseTo(detail!.width, 0);
+  }, 90_000);
+
+  it('resizes the right pane and remembers it', async () => {
+    const { page } = opened;
+    const width = async () => (await page.locator('article').boundingBox())!.width;
+    const before = await width();
+    const handle = (await page.getByRole('separator', { name: 'Resize the right pane' }).boundingBox())!;
+    await page.mouse.move(handle.x + handle.width / 2, 500);
+    await page.mouse.down();
+    await page.mouse.move(handle.x - 250, 500, { steps: 5 });
+    await page.mouse.up();
+    const after = await width();
+    expect(after).toBeGreaterThan(before + 200);
+    await page.reload();
+    await page.locator('article').waitFor();
+    expect(await width()).toBeCloseTo(after, 0);
+  });
+});

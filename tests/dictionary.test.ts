@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { words } from '../src/dictionary/dictionary';
+import { requestFor } from '../src/dictionary/request';
+import { search } from '../src/dictionary/search';
+
+describe('searching by a loose description', () => {
+  it.each([
+    ['glowing edges', 'rim-light'],
+    ['lightsaber', 'bloom'],
+    ['minecraft', 'voxel'],
+    ['vertigo', 'dolly-zoom'],
+    ['thanos', 'dissolve'],
+    ['blurry background', 'depth-of-field'],
+    ['cel', 'cel-shading'],
+    ['floor looks wet', 'wetness'],
+    ['hair looks like a helmet', 'strand-hair'],
+    ['feet skate', 'foot-sliding'],
+    ['button ignored', 'input-buffering'],
+    ['too dark at night', 'moonlight'],
+    ['big statue looks small', 'scale-reference'],
+  ])('"%s" leads with %s', (query, id) => {
+    expect(search(words, query)[0]?.id).toBe(id);
+  });
+
+  it.each([
+    ['water too flat', 'ocean-waves'],
+    ['everything vanishes suddenly', 'dissolve'],
+  ])('"%s" has %s near the top', (query, id) => {
+    expect(
+      search(words, query)
+        .slice(0, 4)
+        .map((word) => word.id),
+    ).toContain(id);
+  });
+
+  it('puts every likely cause of a vague complaint first', () => {
+    const found = search(words, 'too floaty').map(({ id }) => id);
+    expect(found.slice(0, 3).toSorted()).toEqual(['anticipation', 'follow-through', 'hit-stop']);
+  });
+
+  it.each(['', '   ', 'the', 'qqqq'])('"%s" matches nothing', (query) => {
+    expect(search(words, query)).toEqual([]);
+  });
+});
+
+describe('what gets copied', () => {
+  const word = { id: 'bloom', ask: 'Add bloom.' };
+  it('includes a Windows path when opened from a Windows folder', () => {
+    expect(requestFor(word, 'file:///C:/Users/HT/my%20games/dictionary/index.html')).toBe(
+      'Add bloom.\nReference image: C:\\Users\\HT\\my games\\dictionary\\refs\\bloom.png',
+    );
+  });
+  it('includes a plain path on other systems', () => {
+    expect(requestFor(word, 'file:///home/me/dictionary/index.html')).toBe(
+      'Add bloom.\nReference image: /home/me/dictionary/refs/bloom.png',
+    );
+  });
+  it('leaves the path out when the page is not a file on this computer', () => {
+    expect(requestFor(word, 'http://localhost:5173/')).toBe('Add bloom.');
+  });
+});

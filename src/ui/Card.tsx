@@ -1,0 +1,49 @@
+import { memo } from 'react';
+import { requestFor } from '@/dictionary/request';
+import type { Word } from '@/dictionary/word';
+import { cn } from '@/lib/utils';
+import { CopyButton } from './CopyButton';
+import { Picture } from './Picture';
+
+interface Props {
+  word: Word;
+  isSelected: boolean;
+  onSelect: (id: string) => void;
+}
+
+/** A picture with its word. The button that selects it covers the card; Copy sits on top of that. */
+export const Card = memo(function Card({ word, isSelected, onSelect }: Props) {
+  return (
+    <div
+      data-word={word.id}
+      className={cn(
+        'group bg-background hover:ring-muted-foreground relative overflow-hidden rounded-lg hover:ring-3',
+        isSelected && 'ring-primary hover:ring-primary ring-4',
+      )}
+    >
+      <Picture word={word} plays={isSelected} asCard className="aspect-[4/3] w-full" />
+      <div
+        className={cn(
+          'flex min-h-9 items-center px-2.5 py-1 text-[17px] leading-tight font-bold',
+          isSelected && 'bg-primary text-primary-foreground',
+        )}
+      >
+        {word.name}
+      </div>
+      <button
+        aria-label={`${word.name}: ${word.summary}`}
+        aria-pressed={isSelected}
+        onClick={() => onSelect(word.id)}
+        className="focus-visible:ring-ring absolute inset-0 rounded-lg outline-none focus-visible:ring-4 focus-visible:ring-inset"
+      />
+      <CopyButton
+        size="sm"
+        aria-label={`Copy ${word.name}`}
+        copy={() => navigator.clipboard.writeText(requestFor(word, location.href))}
+        className="absolute top-1.5 right-1.5 h-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+      >
+        Copy
+      </CopyButton>
+    </div>
+  );
+});
