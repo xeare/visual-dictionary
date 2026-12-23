@@ -20,7 +20,7 @@ export default defineWord({
   ],
   searches:
     'jump twice air jump second jump midair extra jump higher reach platform puff cloud kick off air two jumps',
-  confusedWith: ['variable-jump', 'wall-jump', 'air-control', 'input-buffering', 'grapple-swing'],
+  confusedWith: ['variable-jump-height', 'wall-jump', 'air-control', 'input-buffering', 'grapple-swing'],
   order: 65,
   picture: {
     kind: 'motion',

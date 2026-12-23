@@ -273,7 +273,7 @@ export default defineWord({
   searches:
     'crosshair reticle fps shooter confirm x mark headshot crit cod hit confirmation tick feedback damage',
   confusedWith: ['impact-frame', 'screen-shake', 'floating-damage-numbers', 'hit-spark'],
-  order: 38,
+  order: 60,
   picture: {
     kind: 'motion',
     background: '#485231',

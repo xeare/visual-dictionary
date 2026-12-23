@@ -182,11 +182,11 @@ function drawHoldBrackets(c: CanvasRenderingContext2D, progress: number, strengt
 }
 
 export default defineWord({
-  name: 'Hold frame',
+  name: 'Held pose',
   summary: 'Pauses on one bold key pose',
   meaning:
     'The character snaps into a strong key pose and stays completely still for several beats before moving on. That deliberate pause gives your eye time to read the silhouette and feel the weight instead of rushing right past it.',
-  ask: 'Add a hold frame on the peak key pose: hold the character still for 4 to 8 frames (150 to 300 ms) before recovery, instead of rushing smoothly past or freezing the whole world.',
+  ask: 'Add a held pose at the peak of the move: keep the character still for 4 to 8 frames (150 to 300 ms) before recovery, instead of rushing smoothly past or freezing the whole world.',
   right: [
     'One strong, readable pose locked rock-steady for several beats',
     'Crisp entry into the pose and clean release into recovery',
@@ -197,7 +197,7 @@ export default defineWord({
     'Drifting through the peak so the hero silhouette never registers',
   ],
   searches:
-    'pause pose beat freeze emphasis silhouette keyframe dramatic stasis linger timing anime hero landing flourish stop hold frames readable weight punctuation',
+    'pause pose beat freeze emphasis silhouette keyframe dramatic stasis linger timing anime hero landing flourish stop hold frames readable weight punctuation hold frame',
   confusedWith: ['hit-stop', 'on-twos', 'moving-hold'],
   order: 27,
   picture: {

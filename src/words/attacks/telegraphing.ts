@@ -25,7 +25,7 @@ export default defineWord({
     'attack-marker',
     'charge-attack',
   ],
-  order: 45,
+  order: 10,
   picture: {
     kind: 'motion',
     background: '#22293a',

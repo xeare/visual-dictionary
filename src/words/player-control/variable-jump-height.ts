@@ -24,7 +24,7 @@ function posAt(t: number, variable: boolean): [number, number] {
 }
 
 export default defineWord({
-  name: 'Variable jump',
+  name: 'Variable jump height',
   summary: 'Tap for low, hold for high',
   meaning:
     'How long you hold the jump button controls how high you rise. Releasing early cuts upward speed for a crisp low hop, while holding carries you to full height.',
@@ -39,9 +39,9 @@ export default defineWord({
     'Hovering at the top of a jump (that is apex hang time)',
   ],
   searches:
-    'short hop tap hold jump height mario celeste hollow knight platformer release cut control responsive fixed low high',
+    'short hop tap hold jump height mario celeste hollow knight platformer release cut control responsive fixed low high variable jump',
   confusedWith: ['coyote-time', 'apex-hang-time', 'double-jump', 'fall-gravity'],
-  order: 55,
+  order: 20,
   picture: {
     kind: 'motion',
     background: '#2a4d69',

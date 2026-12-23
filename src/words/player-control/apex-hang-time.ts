@@ -21,8 +21,8 @@ export default defineWord({
   ],
   searches:
     'apex hang time jump peak gravity platformer celeste hollow knight mario air control crest hover top parabola stiff jump feel forgiving',
-  confusedWith: ['arcs', 'coyote-time', 'variable-jump', 'fall-gravity'],
-  order: 47,
+  confusedWith: ['arcs', 'coyote-time', 'variable-jump-height', 'fall-gravity'],
+  order: 30,
   picture: {
     kind: 'motion',
     background: '#942b33',

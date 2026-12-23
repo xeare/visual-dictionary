@@ -1,11 +1,11 @@
 import { defineWord } from '../../dictionary/word';
 
 export default defineWord({
-  name: 'Dappled canopy',
+  name: 'Dappled light',
   summary: 'Soft sunspots filtering through forest leaves',
   meaning:
     'Soft pools of warm sunlight slip through gaps in overhead tree leaves, dappling the forest floor and gently swaying in the breeze. It makes shaded woods feel alive instead of flat and overcast.',
-  ask: 'Add dappled canopy lighting: project soft-edged pools of warm sunlight covering 25 to 45 percent of the forest floor, drifting gently with the breeze, instead of crisp geometric slats or flat even shade.',
+  ask: 'Add dappled light: project soft-edged pools of warm sunlight covering 25 to 45 percent of the forest floor, drifting gently with the breeze, instead of crisp geometric slats or flat even shade.',
   right: [
     'Warm, soft-edged sun pools follow the curves of rocks, roots, and ground',
     'Overlapping spots of varied size drift gently as if leaves sway overhead',
@@ -16,7 +16,7 @@ export default defineWord({
     'Uniform flat shade with no warm sunlight breaking through',
   ],
   searches:
-    'komorebi dappled light forest sunlight leaves shade woodland filtering spots sunbeams canopy patches glade trees moss',
+    'komorebi dappled light forest sunlight leaves shade woodland filtering spots sunbeams canopy patches glade trees moss dappled canopy',
   confusedWith: ['gobo', 'cloud-shadows'],
   order: 120,
   picture: {
@@ -170,7 +170,7 @@ vec3 picture(vec2 p) {
   vec3 coolAmbient = mix(vec3(.22, .31, .29), vec3(.39, .50, .46), .5 + .5 * n.y);
   vec3 c = albedo * coolAmbient * (.42 + .58 * ao);
 
-  // Dappled canopy sunlight — the single added element when on == 1
+  // Dappled sunlight — the single added element when on == 1
   if (on > .5) {
     float nl = max(dot(n, lightDir), 0.);
     float sh = shadow(at + n * .02, lightDir, .18);

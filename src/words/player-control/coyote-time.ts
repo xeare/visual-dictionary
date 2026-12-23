@@ -14,7 +14,7 @@ export default defineWord({
     'input-buffering',
     'invincibility-frames',
     'apex-hang-time',
-    'variable-jump',
+    'variable-jump-height',
     'generous-hitbox',
   ],
   order: 50,

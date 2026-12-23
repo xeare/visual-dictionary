@@ -1,11 +1,11 @@
 import { defineWord } from '../../dictionary/word';
 
 export default defineWord({
-  name: 'Health bar lag',
+  name: 'Delayed health bar',
   summary: 'Trailing bar drains after a hit',
   meaning:
     'When a hit lands, the main health bar drops at once while a bright trailing bar pauses briefly at the old level, then drains down to show how much damage you dealt.',
-  ask: 'Add health bar lag: drop the main bar immediately on hit, hold a bright trailing damage bar for 200 to 300 ms, then drain it smoothly over 0.5 seconds instead of snapping.',
+  ask: 'Add a delayed health bar: drop the main bar immediately on hit, hold a bright trailing damage bar for 200 to 300 ms, then drain it smoothly over 0.5 seconds instead of snapping.',
   right: [
     'Main bar snaps down at once while a bright trailing chunk holds briefly',
     'Trailing chunk drains smoothly down to the new level',
@@ -16,7 +16,7 @@ export default defineWord({
     'The whole game freezes on impact (that is hit stop)',
   ],
   searches:
-    'hp bar chip damage trailing ghost drain delayed health chunk souls fighting ui life meter hud feedback',
+    'hp bar chip damage trailing ghost drain delayed health chunk souls fighting ui life meter hud feedback health bar lag',
   confusedWith: ['hit-flash', 'hit-stop', 'floating-damage-numbers', 'smoothing'],
   order: 41,
   picture: {

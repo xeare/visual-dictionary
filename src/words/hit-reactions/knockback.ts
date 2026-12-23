@@ -24,7 +24,7 @@ export default defineWord({
     'launch',
     'block-pushback',
   ],
-  order: 25,
+  order: 20,
   picture: {
     kind: 'motion',
     background: '#26539e',

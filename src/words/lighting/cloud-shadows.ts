@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Small or fast-moving spots', 'Sharp edges on the shade'],
   searches:
     'open world landscape hills moving shade sky big shadows drifting patches fields flat boring terrain',
-  confusedWith: ['volumetric-clouds', 'aerial-perspective', 'dappled-canopy'],
+  confusedWith: ['volumetric-clouds', 'aerial-perspective', 'dappled-light'],
   order: 260,
   picture: {
     kind: 'painted',

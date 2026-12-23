@@ -18,7 +18,7 @@ export default defineWord({
   searches:
     'parry deflect sekiro block perfect guard clash spark glint star flare counter clang sword blade shield timing metal',
   confusedWith: ['hit-flash', 'shockwave', 'parry', 'hit-spark'],
-  order: 43,
+  order: 82,
   picture: {
     kind: 'motion',
     background: '#25262b',

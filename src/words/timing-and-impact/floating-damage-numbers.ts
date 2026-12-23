@@ -130,12 +130,12 @@ export default defineWord({
   ],
   wrong: [
     'Hits land with no numbers to show normal versus critical damage',
-    'Only a trailing health bar drains down (that is health bar lag)',
+    'Only a trailing health bar drains down (that is a delayed health bar)',
     'Only a small X flashes on the crosshair (that is hitmarker)',
   ],
   searches:
     'damage numbers popups crit critical rpg combat text floating hit hades borderlands dfo mmo dps counter hit points popup',
-  confusedWith: ['health-bar-lag', 'hitmarker'],
+  confusedWith: ['delayed-health-bar', 'hitmarker'],
   order: 39,
   picture: {
     kind: 'motion',

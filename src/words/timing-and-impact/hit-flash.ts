@@ -15,7 +15,7 @@ export default defineWord({
     'knockback',
     'invincibility-frames',
     'hit-reaction',
-    'health-bar-lag',
+    'delayed-health-bar',
     'parry-flash',
     'hit-spark',
     'damage-flash',
