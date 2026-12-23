@@ -58,7 +58,7 @@ export default defineWord({
   wrong: ['The object vanishing in a puff', 'Equal, regular pieces like a cut cake'],
   searches:
     'break breaking shatter destruction glass smash explode debris chunks rubble destroy wall crumble voronoi',
-  confusedWith: ['ragdoll', 'dissolve', 'particles', 'hit-stop', 'debris-burst'],
+  confusedWith: ['ragdoll', 'dissolve', 'particles', 'hit-stop', 'debris-burst', 'kintsugi'],
   order: 100,
   picture: {
     kind: 'motion',

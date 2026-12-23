@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Backlit leaves turning black', 'Seeing clearly through them (that is transmission)'],
   searches:
     'leaf leaves backlit glow through paper lampshade curtain foliage sun behind black dark leaves two sided thin',
-  confusedWith: ['subsurface-scattering', 'transmission', 'rim-light'],
+  confusedWith: ['subsurface-scattering', 'transmission', 'rim-light', 'frosted-glass'],
   order: 100,
   picture: {
     kind: 'painted',

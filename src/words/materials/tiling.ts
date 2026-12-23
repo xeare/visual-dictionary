@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A grid of identical spots seen from far away', 'Blurring the texture to hide it'],
   searches:
     'repeating pattern repetition repeat obvious grid terrain texture wallpaper copy paste anti tiling same patch',
-  confusedWith: ['material-blending', 'scattering'],
+  confusedWith: ['material-blending', 'scattering', 'texture-stretching', 'wood-grain'],
   order: 180,
   picture: {
     kind: 'painted',

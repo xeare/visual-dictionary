@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'skin wax candle soft flesh ears glow milk jelly jade marble plastic skin fake skin sss translucent waxy',
-  confusedWith: ['translucency', 'transmission', 'emissive'],
+  confusedWith: ['translucency', 'transmission', 'emissive', 'marble-veining'],
   order: 90,
   picture: {
     kind: 'painted',

@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'wool fuzzy fabric soft plush craft handmade sewn stitched applique stuffed toy button eyes cozy kids nursery yoshi woolly fluffy',
-  confusedWith: ['paper-cutout', 'knitted-look', 'embroidery', 'claymation'],
+  confusedWith: ['paper-cutout', 'knitted-look', 'embroidery', 'claymation', 'fur'],
   order: 44.5,
   picture: {
     kind: 'painted',

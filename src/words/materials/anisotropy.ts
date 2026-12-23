@@ -11,7 +11,7 @@ export default defineWord({
   wrong: ['A round highlight on brushed metal', 'Scratches painted on with no stretched shine'],
   searches:
     'brushed metal pan bottom steel streak streaky shine hair vinyl record cd fan shaped highlight radial satin anisotropic',
-  confusedWith: ['roughness', 'metallic', 'specular-highlight'],
+  confusedWith: ['roughness', 'metallic', 'specular-highlight', 'wood-grain'],
   order: 60,
   picture: {
     kind: 'painted',

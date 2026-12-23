@@ -12,7 +12,15 @@ export default defineWord({
     'A glow with no view through it (that is translucency)',
   ],
   searches: 'glass clear see through transparent window bottle gem crystal ice jewel diamond lens plastic',
-  confusedWith: ['refraction', 'translucency', 'subsurface-scattering', 'stained-glass', 'ice-and-frost'],
+  confusedWith: [
+    'refraction',
+    'translucency',
+    'subsurface-scattering',
+    'stained-glass',
+    'ice-and-frost',
+    'dispersion',
+    'frosted-glass',
+  ],
   order: 110,
   picture: {
     kind: 'painted',

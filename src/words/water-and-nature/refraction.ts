@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Seeing straight through as if nothing were there', 'Things in front being distorted too'],
   searches:
     'bent straw glass water distortion lens magnify see through bend pencil broken aquarium shifted ior',
-  confusedWith: ['transmission', 'heat-shimmer', 'water-reflections', 'water-droplets'],
+  confusedWith: ['transmission', 'heat-shimmer', 'water-reflections', 'water-droplets', 'dispersion'],
   order: 70,
   picture: {
     kind: 'painted',

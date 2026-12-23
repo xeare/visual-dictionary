@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A flat green tint over the whole stone', 'Moss hanging on clean vertical faces'],
   searches:
     'overgrown ruins old ancient stone green plants forest damp abandoned temple rock nature reclaimed aged',
-  confusedWith: ['grime', 'snow-cover', 'material-blending'],
+  confusedWith: ['grime', 'snow-cover', 'material-blending', 'patina'],
   order: 240,
   picture: {
     kind: 'painted',

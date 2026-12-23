@@ -10,7 +10,7 @@ export default defineWord({
   right: ['A sharp highlight sitting on a soft one', 'The base color stays rich'],
   wrong: ['The whole thing turning into a mirror', 'Only one soft highlight'],
   searches: 'car paint varnish lacquer candy glossy nail polish wax polished toy layered shiny carbon fiber',
-  confusedWith: ['roughness', 'specular-highlight', 'metallic'],
+  confusedWith: ['roughness', 'specular-highlight', 'metallic', 'metal-flakes'],
   order: 50,
   picture: {
     kind: 'painted',

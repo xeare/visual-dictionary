@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Marks floating slightly above the surface', 'Flickering where two overlap'],
   searches:
     'bullet holes stickers graffiti blood splatter footprints posters stains cracks scorch signs stamp projected mark ground crack',
-  confusedWith: ['grime', 'edge-wear', 'tiling', 'permanence'],
+  confusedWith: ['grime', 'edge-wear', 'tiling', 'permanence', 'kintsugi'],
   order: 190,
   picture: {
     kind: 'painted',

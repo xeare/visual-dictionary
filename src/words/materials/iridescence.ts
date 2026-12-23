@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A fixed rainbow painted on', 'One flat tint'],
   searches:
     'rainbow soap bubble oil slick beetle pearl hologram holographic shifting colors pearlescent cd color changing',
-  confusedWith: ['fresnel', 'clear-coat', 'chromatic-aberration'],
+  confusedWith: ['fresnel', 'clear-coat', 'chromatic-aberration', 'dispersion', 'metal-flakes'],
   order: 80,
   picture: {
     kind: 'painted',

@@ -10,7 +10,7 @@ export default defineWord({
   right: ['Folds and edges look pale and dusty', 'The middle stays deep in color'],
   wrong: ['Hard shiny highlights on cloth', 'A bright neon edge (that is Fresnel)'],
   searches: 'velvet fabric cloth fuzzy peach fuzz felt soft material suede moss dusty edges cushion',
-  confusedWith: ['fresnel', 'roughness', 'subsurface-scattering'],
+  confusedWith: ['fresnel', 'roughness', 'subsurface-scattering', 'fur'],
   order: 70,
   picture: {
     kind: 'painted',

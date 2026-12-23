@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'frozen glacier crystalline cracks winter cold rime freeze icy frostbite chill hoarfrost crystals iceberg pond fracture',
-  confusedWith: ['snow-cover', 'transmission'],
+  confusedWith: ['snow-cover', 'transmission', 'frosted-glass'],
   order: 85,
   picture: {
     kind: 'painted',
