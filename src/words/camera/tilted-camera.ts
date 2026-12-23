@@ -9,7 +9,7 @@ export default defineWord({
   right: ['A slanted horizon', 'Everything leaning the same way'],
   wrong: ['Only the character leaning', 'A camera looking up or down'],
   searches: 'dutch angle canted slanted crooked uneasy tense tilt lean dramatic villain',
-  confusedWith: ['isometric'],
+  confusedWith: ['isometric', 'diagonal-composition'],
   order: 40,
   picture: {
     kind: 'scene',

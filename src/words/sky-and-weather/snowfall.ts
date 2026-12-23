@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Every flake follows its own wobbly path', 'Clear difference between near and far flakes'],
   wrong: ['Flakes dropping straight down like rain', 'Flakes of one size'],
   searches: 'snowing snow flakes winter blizzard christmas falling white dots snowflakes cold gentle flurry',
-  confusedWith: ['rain', 'snow-cover', 'particles'],
+  confusedWith: ['rain', 'snow-cover', 'particles', 'falling-leaves'],
   order: 70,
   picture: {
     kind: 'painted',

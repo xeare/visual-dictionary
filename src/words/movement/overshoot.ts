@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Rebounding off the target (that is bounce)', 'Endless wobble'],
   searches:
     'snappy springy spring pop poppy elastic bouncy wobble settle ui menu lively satisfying boing stiff',
-  confusedWith: ['follow-through', 'anticipation', 'bounce', 'banking'],
+  confusedWith: ['ease-in', 'follow-through', 'anticipation', 'bounce', 'banking'],
   order: 30,
   picture: {
     kind: 'motion',

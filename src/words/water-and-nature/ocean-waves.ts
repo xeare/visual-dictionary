@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Smooth, even bumps like a bedsheet', 'A pattern that clearly repeats'],
   searches:
     'sea water surface swell gerstner fft storm boat waves rolling choppy rough sea flat water pirate ship',
-  confusedWith: ['ripples', 'foam'],
+  confusedWith: ['ripples', 'foam', 'shoreline-waves'],
   order: 10,
   picture: {
     kind: 'painted',

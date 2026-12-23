@@ -316,7 +316,7 @@ export default defineWord({
   ],
   searches:
     'impact frame sakuga anime manga black and white monochrome invert flash punchy heavy strike crunch finisher smash critical hit fighting comic burst lines silhouette',
-  confusedWith: ['hit-flash', 'hit-stop', 'screen-shake', 'speed-lines'],
+  confusedWith: ['hit-flash', 'hit-stop', 'screen-shake', 'screen-flash', 'speed-lines', 'color-inversion', 'hitmarker'],
   order: 35,
   picture: {
     kind: 'motion',

@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'telegraph warning cue boss attack indicator danger zone red circle aoe parry glint flash unfair ambush readable dodge timing enemy windup',
-  confusedWith: ['anticipation', 'hit-flash', 'hit-stop'],
+  confusedWith: ['anticipation', 'hit-flash', 'hit-stop', 'lock-on-reticle'],
   order: 45,
   picture: {
     kind: 'motion',

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['An empty room that looks unfinished', 'So much clutter you lose the way'],
   searches:
     'empty room bare boring props clutter details decoration furniture lived in level looks unfinished objects environment',
-  confusedWith: ['kitbashing', 'scattering', 'practical-lights'],
+  confusedWith: ['kitbashing', 'scattering', 'practical-lights', 'symmetry', 'visual-hierarchy'],
   order: 60,
   picture: {
     kind: 'painted',

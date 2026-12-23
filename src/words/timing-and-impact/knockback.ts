@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'pushback push back shove launch recoil stagger skid slide knocked back spongey damage sponge hit reaction impact force punchy smash fighting game',
-  confusedWith: ['hit-stop', 'hit-flash', 'ragdoll', 'hit-reaction'],
+  confusedWith: ['hit-stop', 'hit-flash', 'ragdoll', 'hit-reaction', 'recoil', 'hitstun'],
   order: 25,
   picture: {
     kind: 'motion',

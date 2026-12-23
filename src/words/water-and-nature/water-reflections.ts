@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A perfect mirror with no movement', 'Only sky reflected, with the shore missing'],
   searches:
     'lake mirror water surface reflection shore mountains calm water river upside down planar flat blue water',
-  confusedWith: ['mirror-reflections', 'ripples', 'glossy-reflections'],
+  confusedWith: ['mirror-reflections', 'ripples', 'glossy-reflections', 'puddles'],
   order: 30,
   picture: {
     kind: 'painted',

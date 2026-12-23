@@ -8,7 +8,7 @@ export default defineWord({
   right: ['Smooth darkening from the corners inward', 'The middle stays at full brightness'],
   wrong: ['A visible hard edge or ring', 'Corners going blurry instead of dark (that is depth of field)'],
   searches: 'dark corners edges border frame focus center old photo tunnel spotlight moody low health',
-  confusedWith: ['chromatic-aberration', 'depth-of-field', 'speed-lines'],
+  confusedWith: ['chromatic-aberration', 'depth-of-field', 'speed-lines', 'frame-within-a-frame'],
   order: 47,
   picture: {
     kind: 'scene',

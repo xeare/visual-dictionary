@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A giant that looks like a toy', 'Doors or people at the wrong size'],
   searches:
     'big huge giant statue looks small toy size massive epic colossal person for scale banana shadow of the colossus',
-  confusedWith: ['leading-lines', 'aerial-perspective'],
+  confusedWith: ['leading-lines', 'aerial-perspective', 'negative-space', 'visual-hierarchy'],
   order: 50,
   picture: {
     kind: 'painted',

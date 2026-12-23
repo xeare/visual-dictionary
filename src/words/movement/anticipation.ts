@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A pause with no pull-back', 'A wind-up so long it feels laggy'],
   searches:
     'wind up windup weightless no weight weak telegraph prepare crouch charge comes from nowhere power robotic floaty',
-  confusedWith: ['overshoot', 'telegraphing', 'banking'],
+  confusedWith: ['overshoot', 'telegraphing', 'banking', 'secondary-action'],
   order: 10,
   picture: {
     kind: 'motion',

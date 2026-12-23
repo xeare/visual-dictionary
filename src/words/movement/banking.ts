@@ -39,7 +39,7 @@ export default defineWord({
   ],
   searches:
     'bank lean leaning tilt tilting roll carves carving turn turns corner cornering strafe pivot weight inertia centrifugal stiff upright rails bike ship airplane racing rigid robotic',
-  confusedWith: ['anticipation', 'overshoot', 'follow-through'],
+  confusedWith: ['anticipation', 'overshoot', 'follow-through', 'secondary-action', 'weight-shift'],
   order: 50,
   picture: {
     kind: 'motion',

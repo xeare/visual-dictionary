@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Large flat white areas', 'Everything turning gray and washed out'],
   searches:
     'hdr blown out overexposed white sky clipping aces filmic agx highlights too bright burnt washed exposure sunset',
-  confusedWith: ['eye-adaptation', 'color-grading', 'bloom'],
+  confusedWith: ['eye-adaptation', 'color-grading', 'bloom', 'color-banding', 'split-toning'],
   order: 10,
   picture: {
     kind: 'painted',

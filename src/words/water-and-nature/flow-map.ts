@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The whole surface sliding in one straight direction', 'Water flowing straight through rocks'],
   searches:
     'river current stream direction around rocks lava flowing texture scrolling moving water swirl eddy flow',
-  confusedWith: ['foam', 'ripples'],
+  confusedWith: ['foam', 'ripples', 'waterfall', 'lava-flow'],
   order: 60,
   picture: {
     kind: 'painted',

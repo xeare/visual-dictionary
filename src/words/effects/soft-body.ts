@@ -30,7 +30,7 @@ export default defineWord({
   wrong: ['Staying perfectly rigid', 'Collapsing flat or trembling forever'],
   searches:
     'jelly jello wobble squishy slime bouncy gelatin squash deform rubber blob gummy marshmallow stiff physics',
-  confusedWith: ['squash-and-stretch', 'cloth', 'ragdoll'],
+  confusedWith: ['squash-and-stretch', 'cloth', 'ragdoll', 'spring-motion'],
   order: 110,
   picture: {
     kind: 'motion',

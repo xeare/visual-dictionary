@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Being stuck until the swing finishes', 'Canceling before the hit, so attacks do nothing'],
   searches:
     "stuck in animation can't move after attack recovery dodge roll cancel responsive combat clunky committed sluggish frames",
-  confusedWith: ['input-buffering', 'animation-blending', 'hit-stop', 'invincibility-frames'],
+  confusedWith: ['input-buffering', 'animation-blending', 'hit-stop', 'invincibility-frames', 'corner-correction'],
   order: 70,
   picture: {
     kind: 'motion',

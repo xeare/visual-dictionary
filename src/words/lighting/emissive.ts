@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Stays bright in shadow', 'Even color with no shading on it'],
   wrong: ['A halo around it (that is bloom)', 'Bright only where light hits it'],
   searches: 'glow glowing neon self lit lava screen magic lamp glow in the dark material luminous',
-  confusedWith: ['bloom', 'cyberpunk'],
+  confusedWith: ['bloom', 'cyberpunk', 'thermal-vision'],
   order: 40,
   picture: {
     kind: 'scene',

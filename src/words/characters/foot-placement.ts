@@ -11,7 +11,7 @@ export default defineWord({
   wrong: ['Feet floating above or sinking into stairs', 'Knees snapping as the ground changes'],
   searches:
     'ik inverse kinematics feet floating stairs clipping through ground uneven terrain slope legs sink standing on rocks',
-  confusedWith: ['foot-sliding', 'contact-shadows', 'procedural-animation'],
+  confusedWith: ['foot-sliding', 'contact-shadows', 'procedural-animation', 'weight-shift'],
   order: 10,
   picture: {
     kind: 'motion',

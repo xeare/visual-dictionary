@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Near things clear, far things pale', 'Fog color matches the sky'],
   wrong: ['Everything equally hazy', 'Visible beams (that is god rays)'],
   searches: 'mist misty haze hazy atmosphere depth silent hill foggy distance fade clouds spooky',
-  confusedWith: ['god-rays', 'depth-of-field'],
+  confusedWith: ['god-rays', 'depth-of-field', 'depth-layering'],
   order: 60,
   picture: {
     kind: 'scene',

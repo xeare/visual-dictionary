@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A pattern painted flat on the wall', 'Pattern visible in areas the light does not reach'],
   searches:
     'blinds window shadow leaves shadow film noir detective pattern light cookie prison bars palm mood venetian',
-  confusedWith: ['spot-light', 'hard-shadows', 'light-profile'],
+  confusedWith: ['spot-light', 'hard-shadows', 'light-profile', 'dappled-canopy'],
   order: 180,
   picture: {
     kind: 'painted',

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Lines crossing the view and leading out of it', 'An arrow or marker doing the job'],
   searches:
     'path road points toward guide eye composition level design where to go player lost fence direction landmark attention',
-  confusedWith: ['value-contrast', 'scale-reference'],
+  confusedWith: ['rule-of-thirds', 'value-contrast', 'scale-reference', 'diagonal-composition'],
   order: 10,
   picture: {
     kind: 'painted',

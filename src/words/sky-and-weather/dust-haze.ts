@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Specks spread evenly everywhere, even in shadow', 'Particles all falling like snow'],
   searches:
     'dusty attic floating particles motes air sunbeam abandoned old desert sand haze barn library particles in light',
-  confusedWith: ['god-rays', 'particles', 'volumetric-fog'],
+  confusedWith: ['god-rays', 'particles', 'volumetric-fog', 'fireflies'],
   order: 80,
   picture: {
     kind: 'painted',

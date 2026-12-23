@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['One flat blue everywhere', 'A hard line where water meets sand'],
   searches:
     'tropical beach turquoise shallow deep ocean color transparent shoreline island clear water gradient blue lagoon',
-  confusedWith: ['foam', 'underwater-fog'],
+  confusedWith: ['foam', 'underwater-fog', 'wet-shoreline'],
   order: 40,
   picture: {
     kind: 'painted',

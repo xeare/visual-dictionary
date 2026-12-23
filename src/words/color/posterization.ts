@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'banding color banding poster screen print silkscreen limited palette quantize quantization low bit depth 8 bit gif contours stepped gradient flat bands retro graphic',
-  confusedWith: ['cel-shading', 'ligne-claire', 'dithering', 'color-grading', 'stained-glass', 'risograph'],
+  confusedWith: ['cel-shading', 'ligne-claire', 'dithering', 'color-grading', 'stained-glass', 'risograph', 'duotone', 'color-inversion'],
   order: 25,
   picture: {
     kind: 'scene',

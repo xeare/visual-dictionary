@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'arc curved path curve trajectory parabola parabolic jump leap swing robotic mechanical stiff straight line linear rigid organic natural animation principles',
-  confusedWith: ['easing', 'bounce', 'follow-through'],
+  confusedWith: ['easing', 'bounce', 'follow-through', 'apex-hang-time'],
   order: 45,
   picture: {
     kind: 'motion',

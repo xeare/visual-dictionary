@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Subject stays the same size', 'Background grows or shrinks'],
   wrong: ['Subject getting bigger (that is a plain push in)'],
   searches: 'vertigo zoom stretch dread realization warp background jaws horror shock',
-  confusedWith: ['follow-camera'],
+  confusedWith: ['follow-camera', 'camera-punch'],
   order: 30,
   picture: {
     kind: 'scene',
