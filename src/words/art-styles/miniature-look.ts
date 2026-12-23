@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'diorama tilt-shift tiltshift toy tiny model train tabletop small cute handcrafted set doll house links awakening city builder',
-  confusedWith: ['depth-of-field', 'isometric', 'voxel', 'claymation'],
+  confusedWith: ['depth-of-field', 'isometric', 'voxel', 'claymation', 'toy-bricks'],
   order: 46,
   picture: {
     kind: 'scene',

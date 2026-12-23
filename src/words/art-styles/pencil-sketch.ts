@@ -4,7 +4,7 @@ export default defineWord({
   name: 'Pencil sketch',
   summary: 'Grainy gray strokes on paper',
   meaning:
-    'It looks drawn by hand with a soft pencil: grainy gray strokes, outlines gone over twice, scribbled shading that misses the edges, and paper showing through. Crayon and chalk are the same idea in color.',
+    'It looks drawn by hand with a soft pencil: grainy gray strokes, outlines gone over twice, scribbled shading that misses the edges, and paper showing through.',
   ask: 'Make it a pencil sketch: grainy graphite strokes, loose doubled outlines, quick scribbled shading and visible paper, left unfinished at the edges. Not clean ink lines and not a gray photo filter.',
   right: ['Paper grain breaks up every stroke', 'Outlines wobble and overlap', 'Shading misses the edges'],
   wrong: [
@@ -13,8 +13,8 @@ export default defineWord({
     'A photo turned gray',
   ],
   searches:
-    'crayon chalk charcoal graphite hand drawn sketchbook doodle scribble rough drawing notebook unfinished concept',
-  confusedWith: ['hatching', 'line-art', 'watercolor'],
+    'charcoal graphite hand drawn sketchbook doodle scribble rough drawing notebook unfinished concept',
+  confusedWith: ['hatching', 'line-art', 'watercolor', 'chalkboard', 'crayon'],
   order: 87,
   picture: {
     kind: 'scene',

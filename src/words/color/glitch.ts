@@ -19,7 +19,7 @@ export default defineWord({
   ],
   searches:
     'corrupt corrupted data tear tearing static signal broken cyber cyberpunk hack hacking vhs artifact error distortion datamosh rgb split malfunction',
-  confusedWith: ['chromatic-aberration', 'scanlines'],
+  confusedWith: ['chromatic-aberration', 'scanlines', 'cubism', 'vaporwave'],
   order: 57,
   picture: {
     kind: 'scene',

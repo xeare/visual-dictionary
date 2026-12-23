@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'yarn wool felt crochet knit sweater fabric plush stuffed toy craft yoshi kirby woolly unravel cozy stitched handmade fuzzy',
-  confusedWith: ['claymation', 'cloth', 'sheen'],
+  confusedWith: ['claymation', 'cloth', 'sheen', 'embroidery', 'felt'],
   order: 44,
   picture: {
     kind: 'painted',

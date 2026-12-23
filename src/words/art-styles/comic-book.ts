@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'spider-verse spiderverse borderlands graphic novel ben-day benday pop art superhero ink panel comics marvel dc inked cmyk print newsprint noir bold shadows',
-  confusedWith: ['cel-shading', 'halftone', 'ligne-claire'],
+  confusedWith: ['cel-shading', 'halftone', 'ligne-claire', 'pop-art'],
   order: 12,
   picture: {
     kind: 'scene',

@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'riso zine screenprint overprint misregistration fluorescent printmaking spot indie grainy offset stencil duotone poster paper ink',
-  confusedWith: ['halftone', 'dithering', 'posterization', 'duotone'],
+  confusedWith: ['halftone', 'dithering', 'posterization', 'duotone', 'pop-art'],
   order: 92,
   picture: {
     kind: 'scene',

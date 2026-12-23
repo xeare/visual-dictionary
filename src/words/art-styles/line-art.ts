@@ -17,6 +17,8 @@ export default defineWord({
     'manga',
     'pencil-sketch',
     'outline-highlight',
+    'chalkboard',
+    'vector-arcade',
   ],
   order: 80,
   picture: {

@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'linocut woodblock relief print printmaking pentiment medieval folklore carved chisel gouge ink stamp storybook tarot blockprint stark monochrome parchment',
-  confusedWith: ['hatching', '1-bit', 'line-art', 'ukiyo-e'],
+  confusedWith: ['hatching', '1-bit', 'line-art', 'ukiyo-e', 'greek-vase-painting'],
   order: 87,
   picture: {
     kind: 'scene',

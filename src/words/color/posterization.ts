@@ -25,6 +25,7 @@ export default defineWord({
     'risograph',
     'duotone',
     'color-inversion',
+    'pop-art',
   ],
   order: 25,
   picture: {

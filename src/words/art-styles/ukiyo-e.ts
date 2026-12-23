@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'japanese woodblock hokusai hiroshige edo print bokashi washi traditional okami mineral flat ukiyoe nishiki-e sumi indigo scroll eastern folk',
-  confusedWith: ['watercolor', 'ink-wash', 'woodcut'],
+  confusedWith: ['watercolor', 'ink-wash', 'woodcut', 'art-nouveau', 'illuminated-manuscript'],
   order: 76,
   picture: {
     kind: 'scene',

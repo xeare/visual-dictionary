@@ -40,6 +40,8 @@ export default defineWord({
     'ascii-art',
     'risograph',
     'color-banding',
+    'game-boy-style',
+    'pointillism',
   ],
   order: 95,
   picture: {

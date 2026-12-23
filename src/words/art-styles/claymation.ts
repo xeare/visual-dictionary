@@ -25,6 +25,9 @@ export default defineWord({
     'miniature-look',
     'subsurface-scattering',
     'knitted-look',
+    'felt',
+    'papercraft',
+    'toy-bricks',
   ],
   order: 42,
   picture: {

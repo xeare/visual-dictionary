@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'outrun 80s retrowave vaporwave neon grid laser horizon chrome arcade retrofuturism miami sunset magenta cyan synth futuristic nostalgic',
-  confusedWith: ['wireframe', 'bloom', 'color-grading'],
+  confusedWith: ['wireframe', 'bloom', 'color-grading', 'vaporwave', 'vector-arcade'],
   order: 112,
   picture: {
     kind: 'painted',

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The whole picture darker', 'Greyish, faded shadows (that is lifted blacks)'],
   searches:
     'too dark shadows no detail pure black contrast harsh gritty noir cant see in shadows black blobs inky deep blacks',
-  confusedWith: ['lifted-blacks', 'silhouette', 'tone-mapping'],
+  confusedWith: ['lifted-blacks', 'silhouette', 'tone-mapping', 'film-noir'],
   order: 12,
   picture: {
     kind: 'scene',

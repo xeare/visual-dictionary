@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'blade runner akira edgerunners ghost shell 2077 neon dystopia scifi sci-fi cyber rain megacity tech noir futuristic hologram magenta cyan puddles alley',
-  confusedWith: ['practical-lights', 'wetness', 'emissive'],
+  confusedWith: ['practical-lights', 'wetness', 'emissive', 'steampunk', 'vaporwave'],
   order: 110,
   picture: {
     kind: 'painted',

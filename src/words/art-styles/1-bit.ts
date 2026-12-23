@@ -18,7 +18,16 @@ export default defineWord({
   ],
   searches:
     'one bit 1bit monochrome two tone black and white obra dinn playdate macintosh mac classic world of horror bayer stipple binary stark retro',
-  confusedWith: ['dithering', 'pixel-art', 'halftone', 'ascii-art', 'woodcut', 'manga'],
+  confusedWith: [
+    'dithering',
+    'pixel-art',
+    'halftone',
+    'ascii-art',
+    'woodcut',
+    'manga',
+    'film-noir',
+    'game-boy-style',
+  ],
   order: 98,
   picture: {
     kind: 'scene',

@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'screentone japanese comic berserk akira jujutsu kaisen black white ink shonen seinen tones monochrome g-pen panel bw graphic novel',
-  confusedWith: ['hatching', '1-bit', 'line-art'],
+  confusedWith: ['hatching', '1-bit', 'line-art', 'film-noir'],
   order: 88,
   picture: {
     kind: 'scene',

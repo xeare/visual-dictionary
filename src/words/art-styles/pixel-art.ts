@@ -17,6 +17,8 @@ export default defineWord({
     'scanlines',
     'pixel-sprites-in-3d',
     'ps1-style',
+    'game-boy-style',
+    'mosaic',
   ],
   order: 50,
   picture: {

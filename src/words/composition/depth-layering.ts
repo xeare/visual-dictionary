@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'flat scene no depth foreground midground background planes parallax layers 2d vista silhouette framing cardboard cutout stage',
-  confusedWith: ['aerial-perspective', 'distance-fog'],
+  confusedWith: ['aerial-perspective', 'distance-fog', 'silhouette-art'],
   order: 25,
   picture: {
     kind: 'painted',

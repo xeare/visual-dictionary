@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'cathedral church window mosaic leaded glass came cames voronoi shards jewel tones backlit glass masquerade gris decorative gothic panes',
-  confusedWith: ['cel-shading', 'posterization', 'transmission'],
+  confusedWith: ['cel-shading', 'posterization', 'transmission', 'art-nouveau', 'cubism', 'mosaic'],
   order: 75,
   picture: {
     kind: 'scene',

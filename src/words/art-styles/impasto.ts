@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'oil painting thick paint van gogh brushstrokes palette knife textured canvas disco elysium heavy ridges glossy acrylic sculpted relief chunky dabs',
-  confusedWith: ['painterly', 'hand-painted-3d', 'normal-map'],
+  confusedWith: ['painterly', 'hand-painted-3d', 'normal-map', 'gouache'],
   order: 67,
   picture: {
     kind: 'scene',

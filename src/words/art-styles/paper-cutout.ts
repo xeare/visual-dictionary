@@ -18,7 +18,16 @@ export default defineWord({
   ],
   searches:
     'papercraft paper craft cut out construction paper collage layered scissors cardboard diorama pop-up book tearaway paper mario south park handmade shadow box',
-  confusedWith: ['flat-vector', 'claymation', 'parallax', 'ligne-claire', 'parallax-scrolling'],
+  confusedWith: [
+    'flat-vector',
+    'claymation',
+    'parallax',
+    'ligne-claire',
+    'parallax-scrolling',
+    'felt',
+    'papercraft',
+    'shadow-puppets',
+  ],
   order: 18,
   picture: {
     kind: 'painted',

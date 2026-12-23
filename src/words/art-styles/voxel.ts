@@ -104,12 +104,12 @@ function cubes({ THREE, colors }: PropKit) {
 export default defineWord({
   name: 'Voxel',
   summary: 'Made of little cubes',
-  meaning: 'The whole world is built from small 3D cubes, like a model made of toy bricks.',
+  meaning: 'The whole world is built from small 3D cubes, like a model made of sugar cubes.',
   ask: 'Make it voxel art: build everything from same-size 3D cubes, with real depth and shadows.',
   right: ['Real cubes with depth and shadow', 'All cubes the same size'],
   wrong: ['Flat squares (that is pixel art)', 'Smooth or slanted surfaces'],
   searches: 'cubes cube blocks blocky bricks minecraft 3d pixels lego chunky',
-  confusedWith: ['pixel-art', 'low-poly', 'claymation', 'miniature-look'],
+  confusedWith: ['pixel-art', 'low-poly', 'claymation', 'miniature-look', 'toy-bricks'],
   order: 40,
   picture: {
     kind: 'scene',

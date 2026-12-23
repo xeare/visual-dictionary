@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'flat design flat 2d minimalist minimal simple shapes app illustration infographic poster svg illustrator kurzgesagt no shading no outline solid colors clean geometric',
-  confusedWith: ['flat-shading', 'ligne-claire', 'paper-cutout', 'posterization'],
+  confusedWith: ['flat-shading', 'ligne-claire', 'paper-cutout', 'posterization', 'crayon', 'gouache'],
   order: 17,
   picture: {
     kind: 'painted',

@@ -288,7 +288,7 @@ export default defineWord({
   ],
   searches:
     'wire frame mesh grid triangles polygons skeleton cage hollow vector tron hologram cad blueprint topology lines',
-  confusedWith: ['line-art', 'flat-shading', 'low-poly', 'blueprint', 'synthwave'],
+  confusedWith: ['line-art', 'flat-shading', 'low-poly', 'blueprint', 'synthwave', 'vector-arcade'],
   order: 82,
   picture: {
     kind: 'scene',

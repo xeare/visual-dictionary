@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'schematic architectural engineering draft drafting technical drawing cad cyanotype grid white lines blue paper plan diagram elevation',
-  confusedWith: ['line-art', 'wireframe', 'flat-shading'],
+  confusedWith: ['line-art', 'wireframe', 'flat-shading', 'chalkboard'],
   order: 83,
   picture: {
     kind: 'scene',
