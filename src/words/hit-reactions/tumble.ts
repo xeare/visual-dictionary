@@ -32,7 +32,7 @@ export default defineWord({
   ],
   searches:
     'spinning in the air spin cartwheel somersault head over heels rolling through the air smash bros tumbling out of control flying stiff rotate body',
-  confusedWith: ['launch', 'knockback', 'ragdoll', 'juggle'],
+  confusedWith: ['launch', 'knockback', 'ragdoll', 'juggle', 'air-recovery', 'spin-out', 'star-ko'],
   order: 55,
   picture: {
     kind: 'motion',

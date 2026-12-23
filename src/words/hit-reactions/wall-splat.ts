@@ -47,7 +47,7 @@ export default defineWord({
   ],
   searches:
     'wall slam wallstick stuck to the wall pancake flattened like a bug on a windshield cracks slides down wall corner cartoon street fighter drive impact',
-  confusedWith: ['wall-bounce', 'knockback', 'decals', 'squash-and-stretch'],
+  confusedWith: ['wall-bounce', 'knockback', 'decals', 'squash-and-stretch', 'flattening'],
   order: 85,
   picture: {
     kind: 'motion',

@@ -38,7 +38,16 @@ export default defineWord({
   ],
   searches:
     'floored fall over on the back lying on the ground knocked over sweep off feet hard knockdown takedown wipe out toppled KO',
-  confusedWith: ['get-up', 'crumple', 'ragdoll', 'hitstun', 'ground-bounce', 'leg-sweep', 'throw'],
+  confusedWith: [
+    'get-up',
+    'crumple',
+    'ragdoll',
+    'hitstun',
+    'ground-bounce',
+    'leg-sweep',
+    'throw',
+    'air-recovery',
+  ],
   order: 60,
   picture: {
     kind: 'motion',

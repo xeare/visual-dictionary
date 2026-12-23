@@ -23,6 +23,7 @@ export default defineWord({
     'hitstun',
     'launch',
     'block-pushback',
+    'collision-knockback',
   ],
   order: 20,
   picture: {

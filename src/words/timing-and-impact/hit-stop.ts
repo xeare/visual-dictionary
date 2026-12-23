@@ -19,6 +19,7 @@ export default defineWord({
     'held-pose',
     'delayed-health-bar',
     'moving-hold',
+    'frozen-solid',
   ],
   order: 20,
   picture: {

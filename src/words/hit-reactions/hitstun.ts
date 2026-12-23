@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'stun stagger combo link fighting blockstun locked helpless interrupt flinch frame advantage true combo hit confirm recovery unable to block stumble reel poise',
-  confusedWith: ['hit-reaction', 'knockback', 'crumple'],
+  confusedWith: ['hit-reaction', 'knockback', 'crumple', 'dizzy', 'electrocution'],
   order: 30,
   picture: {
     kind: 'motion',

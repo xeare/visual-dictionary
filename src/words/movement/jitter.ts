@@ -19,7 +19,7 @@ export default defineWord({
   ],
   searches:
     'stutter judder choppy not smooth hitching laggy shaky trembling micro-stutter frame pacing vibrates shakes while moving uneven physics tick interpolation',
-  confusedWith: ['on-twos', 'screen-shake', 'wander'],
+  confusedWith: ['on-twos', 'screen-shake', 'wander', 'electrocution'],
   order: 95,
   picture: {
     kind: 'motion',

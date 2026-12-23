@@ -51,7 +51,7 @@ export default defineWord({
   ],
   searches:
     'launcher uppercut knock up pop-up into the air airborne lift throw upward devil may cry bayonetta shoryuken fly up toss hit upwards',
-  confusedWith: ['juggle', 'knockback', 'ground-bounce', 'tumble', 'throw'],
+  confusedWith: ['juggle', 'knockback', 'ground-bounce', 'tumble', 'throw', 'star-ko'],
   order: 40,
   picture: {
     kind: 'motion',

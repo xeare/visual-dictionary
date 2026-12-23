@@ -23,7 +23,7 @@ export default defineWord({
   ],
   searches:
     'super armor poise unstoppable uninterruptible tank through hits keeps attacking interrupted flinch giant boss heavy swing gets stopped shrug off',
-  confusedWith: ['hit-flash', 'charge-attack'],
+  confusedWith: ['hit-flash', 'charge-attack', 'armor-break'],
   order: 60,
   picture: {
     kind: 'motion',

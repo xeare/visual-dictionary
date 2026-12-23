@@ -23,7 +23,7 @@ export default defineWord({
   ],
   searches:
     'guard crush shield broken block break posture break stance break turtle blocking forever opening stunned knock shield away smash through defense',
-  confusedWith: ['parry', 'recovery', 'backstab', 'throw'],
+  confusedWith: ['parry', 'recovery', 'backstab', 'throw', 'armor-break', 'disarm'],
   order: 85,
   picture: {
     kind: 'motion',

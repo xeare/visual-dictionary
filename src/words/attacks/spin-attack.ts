@@ -31,13 +31,13 @@ export default defineWord({
   ],
   searches:
     'whirlwind spinning slash 360 circle tornado zelda link surrounded crowd around area aoe garen barbarian whirl cyclone',
-  confusedWith: ['slash-arc', 'combo-chain'],
+  confusedWith: ['slash-arc', 'combo-chain', 'spin-out'],
   order: 46,
   picture: {
     kind: 'motion',
     background: '#0f5f66',
     loop: 2.8,
-    still: 0.88,
+    still: 0.97,
     frames: [0.2, 0.5, 0.72, 0.95, 1.4],
     draw(pen, time, on) {
       const { c, floor, clamp, ease } = pen;

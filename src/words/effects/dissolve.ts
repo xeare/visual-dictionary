@@ -9,7 +9,7 @@ export default defineWord({
   wrong: ['The whole thing fading evenly (that is a fade)', 'Popping out in one frame'],
   searches:
     'vanish vanishes suddenly burn burning disintegrate vanish disappear fade teleport death ash thanos melt evaporate erosion',
-  confusedWith: ['particles'],
+  confusedWith: ['particles', 'star-ko'],
   order: 40,
   picture: {
     kind: 'motion',

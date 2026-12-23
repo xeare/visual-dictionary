@@ -61,7 +61,7 @@ export default defineWord({
   ],
   searches:
     'bullet shells brass casings cartridges fall out of gun drop on floor bounce gold tubes empty shell clink reload matrix',
-  confusedWith: ['permanence', 'particles'],
+  confusedWith: ['permanence', 'particles', 'disarm'],
   order: 40,
   picture: {
     kind: 'motion',

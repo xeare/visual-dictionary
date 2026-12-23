@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'electric electricity bolt zap shock tesla coil chain lightning thunder zigzag jagged spark static current power line',
-  confusedWith: ['energy-beam', 'trail'],
+  confusedWith: ['energy-beam', 'trail', 'electrocution'],
   order: 126,
   picture: {
     kind: 'motion',

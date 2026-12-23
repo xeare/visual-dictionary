@@ -21,7 +21,7 @@ export default defineWord({
   wrong: ['The whole screen flashes red and you cannot tell from where', 'The arc points somewhere random'],
   searches:
     'red arc who shot me where am I being hit from which direction damage red curve around crosshair pointing behind screen edge fps',
-  confusedWith: ['hitmarker', 'hit-flash'],
+  confusedWith: ['hitmarker', 'hit-flash', 'directional-flinch'],
   order: 70,
   picture: {
     kind: 'motion',

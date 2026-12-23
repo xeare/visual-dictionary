@@ -113,7 +113,7 @@ export default defineWord({
   ],
   searches:
     'flinch stagger hurt animation pain recoil hitstun wince jolt punch feedback damage animation stiff statue no reaction enemy ignores hits directional',
-  confusedWith: ['ragdoll', 'knockback', 'hit-flash', 'hitstun', 'launch'],
+  confusedWith: ['ragdoll', 'knockback', 'hit-flash', 'hitstun', 'launch', 'directional-flinch', 'dizzy'],
   order: 10,
   picture: {
     kind: 'motion',

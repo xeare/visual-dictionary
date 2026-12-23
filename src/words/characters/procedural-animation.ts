@@ -11,7 +11,14 @@ export default defineWord({
   wrong: ['Legs frozen while the body glides', 'All legs stepping at the same moment'],
   searches:
     'spider legs crawling creature robot insect ik automatic code driven adapts terrain tentacles walking mech',
-  confusedWith: ['foot-placement', 'ragdoll', 'follow-through', 'active-ragdoll', 'head-tracking'],
+  confusedWith: [
+    'foot-placement',
+    'ragdoll',
+    'follow-through',
+    'active-ragdoll',
+    'head-tracking',
+    'directional-flinch',
+  ],
   order: 40,
   picture: {
     kind: 'motion',

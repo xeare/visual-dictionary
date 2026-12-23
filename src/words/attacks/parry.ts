@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'deflect perfect block counter riposte clash sparks sword bounce off timing sekiro reflect knocked away blocking feels boring just defend',
-  confusedWith: ['guard-break', 'hit-stop'],
+  confusedWith: ['guard-break', 'hit-stop', 'disarm'],
   order: 80,
   picture: {
     kind: 'motion',

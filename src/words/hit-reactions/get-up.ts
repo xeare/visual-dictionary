@@ -44,7 +44,7 @@ export default defineWord({
   ],
   searches:
     'wake-up wakeup rise okizeme stand up again stand back up from the ground recover after falling snaps upright teleports to standing getting up',
-  confusedWith: ['knockdown', 'crumple', 'ragdoll'],
+  confusedWith: ['knockdown', 'crumple', 'ragdoll', 'air-recovery'],
   order: 65,
   picture: {
     kind: 'motion',

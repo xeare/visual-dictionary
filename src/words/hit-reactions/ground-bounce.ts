@@ -48,7 +48,7 @@ export default defineWord({
   ],
   searches:
     'spike slam into the floor bounces off the ground smash down meteor basketball dribble pops up again otg combo extend rebound from floor',
-  confusedWith: ['launch', 'wall-bounce', 'knockdown', 'bounce', 'juggle'],
+  confusedWith: ['launch', 'wall-bounce', 'knockdown', 'bounce', 'juggle', 'flattening'],
   order: 90,
   picture: {
     kind: 'motion',

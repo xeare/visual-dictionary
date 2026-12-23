@@ -59,7 +59,7 @@ export default defineWord({
   ],
   searches:
     'collapse slowly fall to knees sink down gut punch wind knocked out folds buckle legs give way slow fall helpless stun street fighter',
-  confusedWith: ['knockdown', 'hitstun', 'ragdoll', 'get-up'],
+  confusedWith: ['knockdown', 'hitstun', 'ragdoll', 'get-up', 'dizzy', 'flattening'],
   order: 70,
   picture: {
     kind: 'motion',
