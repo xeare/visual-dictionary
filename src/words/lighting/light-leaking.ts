@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Bright lines where walls meet the floor', 'Hiding it by making the whole room darker'],
   searches:
     'light leak bleeding through walls gaps corner glow line bright seam shadow bias peter panning thin wall bug glitch',
-  confusedWith: ['global-illumination', 'contact-shadows', 'ambient-occlusion'],
+  confusedWith: ['global-illumination', 'contact-shadows', 'ambient-occlusion', 'film-burn'],
   order: 110,
   picture: {
     kind: 'painted',

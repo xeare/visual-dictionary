@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'crt arcade retro tv monitor television phosphor lines horizontal old screen vhs scanline stripes tube display',
-  confusedWith: ['pixel-art', 'film-grain', 'glitch'],
+  confusedWith: ['pixel-art', 'film-grain', 'glitch', 'night-vision'],
   order: 55,
   picture: {
     kind: 'scene',

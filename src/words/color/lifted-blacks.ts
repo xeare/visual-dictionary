@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'faded washed out matte milky old photo vintage low contrast grey blacks haze film look dreamy flat retro filter',
-  confusedWith: ['crushed-blacks', 'distance-fog', 'desaturation'],
+  confusedWith: ['crushed-blacks', 'distance-fog', 'desaturation', 'overexposure'],
   order: 14,
   picture: {
     kind: 'scene',

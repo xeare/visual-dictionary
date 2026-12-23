@@ -19,6 +19,7 @@ export default defineWord({
     'ps1-style',
     'game-boy-style',
     'mosaic',
+    'compression-artifacts',
   ],
   order: 50,
   picture: {

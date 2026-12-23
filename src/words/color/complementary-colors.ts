@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'teal and orange opposite colors color wheel blue orange pop stand out vibrant blends into background hero contrast movie poster',
-  confusedWith: ['value-contrast', 'accent-color', 'color-grading'],
+  confusedWith: ['value-contrast', 'accent-color', 'color-grading', 'analogous-colors'],
   order: 34,
   picture: {
     kind: 'painted',

@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'bright happy cheerful clean white background product photo advert commercial comedy airy no shadows soft low contrast app store',
-  confusedWith: ['low-key-lighting', 'fill-light', 'bloom'],
+  confusedWith: ['low-key-lighting', 'fill-light', 'bloom', 'overexposure', 'pastel-palette'],
   order: 214,
   picture: {
     kind: 'painted',

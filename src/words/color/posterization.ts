@@ -26,6 +26,7 @@ export default defineWord({
     'duotone',
     'color-inversion',
     'pop-art',
+    'compression-artifacts',
   ],
   order: 25,
   picture: {

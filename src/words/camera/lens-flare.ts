@@ -12,7 +12,7 @@ export default defineWord({
   ],
   wrong: ['The flare staying when the light is hidden', 'So strong you cannot see the game'],
   searches: 'sun rings circles lens glare flare jj abrams rainbow spots camera bright light ghosts starburst',
-  confusedWith: ['anamorphic-flare', 'bloom', 'god-rays'],
+  confusedWith: ['anamorphic-flare', 'bloom', 'god-rays', 'film-burn'],
   order: 60,
   picture: {
     kind: 'painted',

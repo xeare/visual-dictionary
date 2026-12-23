@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'banding contouring false contouring stripes rings 8-bit gradient staircase compression sky ugly steps bit depth low precision artifact',
-  confusedWith: ['dithering', 'tone-mapping'],
+  confusedWith: ['dithering', 'tone-mapping', 'compression-artifacts'],
   order: 28,
   picture: {
     kind: 'painted',

@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'limbo inside badland shadow world black foreground foggy forest gloomy eerie dark platformer monochrome misty spooky boy glowing eyes atmosphere',
-  confusedWith: ['silhouette', 'depth-layering', 'shadow-puppets', 'film-noir'],
+  confusedWith: ['silhouette', 'depth-layering', 'shadow-puppets', 'film-noir', 'double-exposure'],
   order: 102,
   picture: {
     kind: 'painted',

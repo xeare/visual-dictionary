@@ -20,6 +20,9 @@ export default defineWord({
     'synthwave',
     'day-for-night',
     'palette-swap',
+    'infrared-film',
+    'monochromatic-palette',
+    'sepia',
   ],
   order: 20,
   picture: {

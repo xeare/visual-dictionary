@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'muted washed out bleak gritty faded dull gray grey drained moody flashback lifeless pale low health somber monochrome colorless',
-  confusedWith: ['duotone', 'film-grain', 'lifted-blacks'],
+  confusedWith: ['duotone', 'film-grain', 'lifted-blacks', 'pastel-palette', 'sepia'],
   order: 28,
   picture: {
     kind: 'scene',

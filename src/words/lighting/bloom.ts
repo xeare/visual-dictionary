@@ -19,6 +19,7 @@ export default defineWord({
     'lens-dirt',
     'high-key-lighting',
     'light-beam',
+    'overexposure',
   ],
   order: 30,
   picture: {

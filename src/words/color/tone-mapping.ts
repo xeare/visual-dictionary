@@ -17,6 +17,7 @@ export default defineWord({
     'color-banding',
     'split-toning',
     'crushed-blacks',
+    'overexposure',
   ],
   order: 10,
   picture: {

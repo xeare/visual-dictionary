@@ -17,7 +17,15 @@ export default defineWord({
   ],
   searches:
     'two color bicolor spotify graphic gradient map monochrome tint bold poster duality split tone ink indigo coral album cover stylized',
-  confusedWith: ['posterization', 'risograph', 'desaturation', 'limited-palette'],
+  confusedWith: [
+    'posterization',
+    'risograph',
+    'desaturation',
+    'limited-palette',
+    'anaglyph-3d',
+    'monochromatic-palette',
+    'sepia',
+  ],
   order: 27,
   picture: {
     kind: 'scene',

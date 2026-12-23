@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'archway doorway window border foreground framing natural frame focus composition depth tunnel peephole portal threshold branches',
-  confusedWith: ['vignette', 'depth-of-field', 'symmetry'],
+  confusedWith: ['vignette', 'depth-of-field', 'symmetry', 'double-exposure'],
   order: 15,
   picture: {
     kind: 'painted',

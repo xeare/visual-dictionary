@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'film analog red orange fringe glow emulsion 35mm cinematic vintage bleed halo kodak cinestill highlight',
-  confusedWith: ['bloom', 'film-grain'],
+  confusedWith: ['bloom', 'film-grain', 'film-burn'],
   order: 52,
   picture: {
     kind: 'scene',

@@ -10,7 +10,16 @@ export default defineWord({
   wrong: ['Every object in a new color', 'Only one hue, with nothing to look at'],
   searches:
     'colors clash messy chaotic random asset store mismatch cohesive restricted palette few colors harmony too many colors rainbow consistent',
-  confusedWith: ['color-script', 'accent-color', 'hue-shifting', 'dithering', 'game-boy-style'],
+  confusedWith: [
+    'color-script',
+    'accent-color',
+    'hue-shifting',
+    'dithering',
+    'game-boy-style',
+    'analogous-colors',
+    'monochromatic-palette',
+    'pastel-palette',
+  ],
   order: 38,
   picture: {
     kind: 'painted',

@@ -65,7 +65,7 @@ export default defineWord({
   ],
   searches:
     'ghost trail double image smearing behind character taa upscaling dlss artifact afterimage monitor smeary faint copies lag',
-  confusedWith: ['motion-blur', 'trail', 'anti-aliasing'],
+  confusedWith: ['motion-blur', 'trail', 'anti-aliasing', 'double-exposure'],
   order: 72,
   picture: {
     kind: 'motion',

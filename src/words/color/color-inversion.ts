@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'negative invert inverted opposite film photo complement jojo za warudo time stop psychedelic reversed xray flash psychic shock super move surreal flip',
-  confusedWith: ['impact-frame', 'posterization'],
+  confusedWith: ['impact-frame', 'posterization', 'infrared-film'],
   order: 28,
   picture: {
     kind: 'scene',
