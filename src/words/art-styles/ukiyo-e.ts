@@ -21,239 +21,112 @@ export default defineWord({
   confusedWith: ['watercolor', 'ink-wash', 'woodcut', 'art-nouveau', 'illuminated-manuscript'],
   order: 76,
   picture: {
-    kind: 'scene',
+    kind: 'painted',
     still: 0.5,
-    camera: { from: [0.58, 1.52, 7.6], at: [-0.72, 1.72, -0.4], height: 3.55, width: 4.78 },
-    setting: {
-      sky: [0x58b3cf, 0xf6ecc9],
-      fog: [60, 140],
-      sunFrom: [5.4, 5.2, 4.4],
-      sunColor: 0xfff3de,
-      sun: 3.3,
-      ambientColor: 0xdceeff,
-      ambient: 0.9,
-      ground: 1.0,
-    },
-    look: {
-      // Uniform shadowless light lets the shader remap pure surface albedos into flat woodblock pigment plates.
-      sun: 0,
-      ambientColor: 0x9a8460,
-      ambient: 3.2,
-      effect: {
-        depth: true,
-        glsl: /* glsl */ `
-const vec3 HEMI = vec3(0.323143, 0.230740, 0.116971) * (3.2 / 3.14159265);
-
-float fbm(vec2 p) {
-  return noise(p) * .56 + noise(p * 2.13 + 11.7) * .28 + noise(p * 4.57 + 29.3) * .16;
+    glsl: /* glsl */ `
+float oval(vec2 p, vec2 r) { return (length(p / r) - 1.) * min(r.x, r.y); }
+// Flat plate of color with an even inked edge; without the style, just the color.
+vec3 plate(vec3 under, vec3 color, float d, float line) {
+  float px = .003;
+  under = mix(under, color, smoothstep(px, -px, d));
+  return on > .5 ? mix(under, vec3(.012, .028, .075), smoothstep(line + px, line - px, abs(d))) : under;
 }
-
-vec3 flatAlbedo(vec2 uv) {
-  if (solid(uv) < 0.5) return vec3(0.94, 0.90, 0.80);
-  vec3 alb = bright(uv) / HEMI;
-  float peak = max(alb.r, max(alb.g, alb.b));
-  if (peak > 1.0) alb /= peak;
-  return clamp(screen(alb), 0.0, 1.0);
+// Foam: a row of round lobes with small hooked fingers. a runs along the edge, d away from it.
+float foamEdge(float a, float d, float size) {
+  float lobes = abs(fract(a) - .5) * 2., small = abs(fract(a * 2.7 + .3) - .5) * 2.;
+  return d - size * (sqrt(max(1. - lobes * lobes, 0.)) * .8 + .35 * sqrt(max(1. - small * small, 0.)));
 }
-
-// Smoothly projects scene albedos into a traditional Edo mineral-pigment (nishiki-e) palette.
-vec3 mineralPigment(vec3 alb, float dist, vec2 uv, vec2 p) {
-  vec3 washiCream = vec3(0.942, 0.896, 0.790);
-
-  // Subtle hand-wiped pigment unevenness from the baren rubbing pad.
-  float baren = fbm(p * 5.2 + vec2(2.1, 7.3));
-
-  // Gently mute and warm raw RGB toward handmade mineral pigments on aged paper.
-  float lum = dot(alb, vec3(0.299, 0.587, 0.114));
-  vec3 base = mix(vec3(lum), alb, 0.78);
-  base = mix(base, base * vec3(1.02, 0.97, 0.88), 0.45);
-
-  // Smooth material-plate weights by color proximity so each shape receives an authentic Edo mineral ink.
-  float wCoat  = smoothstep(0.26, 0.06, length(alb - vec3(0.184, 0.333, 0.592)));
-  float wLeaf1 = smoothstep(0.24, 0.05, length(alb - vec3(0.824, 0.314, 0.173)));
-  float wLeaf2 = smoothstep(0.24, 0.05, length(alb - vec3(0.906, 0.498, 0.208)));
-  float wLeaf3 = smoothstep(0.24, 0.05, length(alb - vec3(0.941, 0.659, 0.227)));
-  float wScarf = smoothstep(0.26, 0.06, length(alb - vec3(1.000, 0.741, 0.180)));
-  float wGrass = smoothstep(0.22, 0.05, length(alb - vec3(0.525, 0.663, 0.361)));
-  float wHill1 = smoothstep(0.22, 0.05, length(alb - vec3(0.498, 0.682, 0.525)));
-  float wHill2 = smoothstep(0.22, 0.05, length(alb - vec3(0.612, 0.765, 0.627)));
-  float wPath  = smoothstep(0.22, 0.05, length(alb - vec3(0.851, 0.741, 0.525)));
-  float wSkin  = smoothstep(0.20, 0.05, length(alb - vec3(0.965, 0.827, 0.651)));
-  float wCap   = smoothstep(0.20, 0.05, length(alb - vec3(0.482, 0.282, 0.161)));
-  float wCloud = smoothstep(0.14, 0.03, length(alb - vec3(1.000, 0.980, 0.941))) * step(10.0, dist);
-  float wSteel = smoothstep(0.16, 0.04, length(alb - vec3(0.953, 0.973, 0.984))) * step(dist, 10.0);
-
-  // Foreground mineral color plates: Prussian indigo, vermilion cinnabar, rust-ochre, sage moss, warm buff.
-  vec3 cCoat  = vec3(0.165, 0.305, 0.468); // Ai-iro Prussian indigo tunic
-  vec3 cLeaf1 = vec3(0.775, 0.255, 0.180); // Shu-iro vermilion autumn canopy
-  vec3 cLeaf2 = vec3(0.835, 0.455, 0.215); // Persimmon rust-orange
-  vec3 cLeaf3 = vec3(0.855, 0.625, 0.265); // Mineral yellow-ochre
-  vec3 cScarf = vec3(0.865, 0.575, 0.210); // Warm gamboge-ochre scarf
-  vec3 cGrass = vec3(0.465, 0.575, 0.385); // Flat muted moss-sage meadow
-  vec3 cPath  = vec3(0.845, 0.762, 0.582); // Warm raw-washi ochre path
-  vec3 cSkin  = vec3(0.922, 0.838, 0.702); // Warm gofun ivory
-  vec3 cCap   = vec3(0.470, 0.292, 0.196); // Chestnut woodblock sepia
-  vec3 cSteel = vec3(0.875, 0.872, 0.828); // Pale mica silver-ivory
-
-  // Classic Hiroshige bokashi wipe on distant hills: rich mineral color at crests fading downward into cream mist.
-  float ridgeWave = (fbm(vec2(p.x * 2.8 + 1.4, p.y * 4.5)) - 0.5) * 0.032;
-  float h1Band = smoothstep(0.32, 0.52, uv.y + ridgeWave);
-  vec3 cHill1 = mix(vec3(0.770, 0.798, 0.675), vec3(0.305, 0.488, 0.415), h1Band);
-
-  float h2Band = smoothstep(0.38, 0.62, uv.y + ridgeWave);
-  vec3 cHill2 = mix(vec3(0.875, 0.852, 0.752), vec3(0.245, 0.405, 0.530), h2Band);
-
-  // Stylized warm cream clouds with a faint underside buff tint.
-  float cloudUnder = smoothstep(0.90, 0.78, uv.y + ridgeWave * 0.5);
-  vec3 cCloud = mix(vec3(0.968, 0.938, 0.855), vec3(0.892, 0.848, 0.748), cloudUnder * 0.42);
-
-  vec3 col = base;
-  col = mix(col, cCoat,  wCoat);
-  col = mix(col, cLeaf1, wLeaf1);
-  col = mix(col, cLeaf2, wLeaf2);
-  col = mix(col, cLeaf3, wLeaf3);
-  col = mix(col, cScarf, wScarf);
-  col = mix(col, cGrass, wGrass);
-  col = mix(col, cHill1, wHill1);
-  col = mix(col, cHill2, wHill2);
-  col = mix(col, cPath,  wPath);
-  col = mix(col, cSkin,  wSkin);
-  col = mix(col, cCap,   wCap);
-  col = mix(col, cCloud, wCloud);
-  col = mix(col, cSteel, wSteel);
-
-  // Gentle grass-to-horizon bokashi lightening so ground recedes decoratively with zero 3D shadows.
-  float groundMist = wGrass * smoothstep(7.2, 16.5, dist) * 0.24;
-  col = mix(col, washiCream, groundMist);
-
-  // Faint hand-rubbed baren ink density modulation.
-  col = mix(col, washiCream, (1.0 - baren) * 0.052);
-  return col;
-}
-
-// Hand-wiped Edo bokashi sky: deep Prussian indigo top -> warm cream washi -> soft vermilion horizon glow.
-vec3 bokashiSky(vec2 uv, vec2 p) {
-  float wipeNoise = (fbm(vec2(p.x * 2.1 + 0.7, p.y * 5.0)) - 0.5) * 0.034;
-  float streak = (noise(vec2(p.x * 4.5, p.y * 44.0 + noise(p * 3.0) * 1.4)) - 0.5) * 0.016;
-  float y = uv.y + wipeNoise + streak;
-
-  vec3 prussianDeep  = vec3(0.110, 0.240, 0.440); // Bero-ai Prussian indigo top
-  vec3 prussianMid   = vec3(0.285, 0.465, 0.620); // Wiped indigo transition
-  vec3 washiPaper    = vec3(0.946, 0.902, 0.798); // Warm aged washi sky center
-  vec3 vermilionGlow = vec3(0.895, 0.545, 0.385); // Warm shu-iro sunset horizon bokashi
-
-  // Upper Prussian indigo bokashi band descending smoothly into warm bare paper.
-  float topWipe  = smoothstep(0.69, 0.94, y);
-  float deepBand = smoothstep(0.81, 0.98, y);
-  vec3 sky = mix(washiPaper, prussianMid, topWipe);
-  sky = mix(sky, prussianDeep, deepBand);
-
-  // Warm vermilion-apricot horizon bokashi glowing right behind the distant hills.
-  float horWipe = (1.0 - smoothstep(0.50, 0.73, y)) * smoothstep(0.32, 0.52, y);
-  sky = mix(sky, vermilionGlow, horWipe * 0.62);
-
-  return sky;
-}
-
-vec3 effect(vec2 uv) {
-  vec2 p = even(uv);
-  vec2 halfSize = vec2(aspect * 0.5, 0.5);
-  vec2 gp = p - halfSize;
-
-  // Delicate organic woodblock carving wobble so contours feel hand-cut rather than rigid vectors.
-  vec2 jitter = (vec2(fbm(p * 14.0 + 1.9), fbm(p * 14.0 + 23.4)) - 0.5) * 0.0013;
-  vec2 cuv = clamp(uv + jitter, vec2(0.001), vec2(0.999));
-
-  float s0 = solid(cuv);
-  float d0 = distanceAt(cuv);
-  vec3 alb0 = flatAlbedo(cuv);
-
-  // Fill color: hand-wiped bokashi sky or flat mineral-pigment woodblock plate.
-  vec3 fillCol = s0 > 0.5 ? mineralPigment(alb0, d0, cuv, p) : bokashiSky(cuv, p);
-
-  // Flowing, hand-tapered calligraphic sumi-ink key block (omohan):
-  // Stronger on foreground fighter & autumn tree, more delicate on distant hills & clouds.
-  float isCloud = step(10.0, d0) * smoothstep(0.14, 0.04, length(alb0 - vec3(1.000, 0.980, 0.941)));
-  float fgWeight = smoothstep(13.5, 8.8, d0) * (1.0 - isCloud);
-
-  // First probe edge direction so brush nib swells subtly on undersides and sweeps thinner on top edges.
-  vec2 probeR = vec2(0.0032 / aspect, 0.0032);
-  float dL = distanceAt(clamp(cuv - vec2(probeR.x, 0.0), vec2(0.001), vec2(0.999)));
-  float dR = distanceAt(clamp(cuv + vec2(probeR.x, 0.0), vec2(0.001), vec2(0.999)));
-  float dD = distanceAt(clamp(cuv - vec2(0.0, probeR.y), vec2(0.001), vec2(0.999)));
-  float dU = distanceAt(clamp(cuv + vec2(0.0, probeR.y), vec2(0.001), vec2(0.999)));
-  vec2 grad = vec2(log(max(dR, 0.5)) - log(max(dL, 0.5)), log(max(dU, 0.5)) - log(max(dD, 0.5)));
-  vec2 edgeDir = length(grad) > 0.004 ? normalize(grad) : vec2(0.0, 1.0);
-  float nibBias = 0.78 + 0.44 * abs(dot(edgeDir, normalize(vec2(0.55, 0.83))));
-  float flowTaper = 0.76 + 0.48 * fbm(p * 6.2 + vec2(4.2, 9.1));
-
-  // Resolution-adaptive crisp ink width: confident foreground lines, graceful slender distant lines.
-  float px = max(0.0020, texel.y * 1.15);
-  float lineScale = mix(0.76, 1.28, fgWeight) * mix(1.0, 0.72, isCloud);
-  float r = px * lineScale * nibBias * flowTaper;
-  vec2 rad = vec2(r / aspect, r);
-
-  float inv0 = 1.0 / max(d0, 0.5);
-  float edgeSum = 0.0;
-  for (int i = 0; i < 8; i++) {
-    float a = float(i) * 0.392699;
-    vec2 o = vec2(cos(a), sin(a)) * rad;
-    vec2 u1 = clamp(cuv + o, vec2(0.001), vec2(0.999));
-    vec2 u2 = clamp(cuv - o, vec2(0.001), vec2(0.999));
-
-    float s1 = solid(u1);
-    float s2 = solid(u2);
-    float sil = max(abs(s1 - s2), max(abs(s0 - s1), abs(s0 - s2)));
-
-    vec3 c1 = flatAlbedo(u1);
-    vec3 c2 = flatAlbedo(u2);
-    float colDiff = max(length(c1 - c2), max(length(alb0 - c1), length(alb0 - c2)));
-    float colEdge = smoothstep(0.075, 0.165, colDiff) * step(0.5, min(s1, s2));
-
-    // Depth occlusion & fold crease (1/depth is linear on receding flat ground so grass stays clean).
-    float d1 = distanceAt(u1);
-    float d2 = distanceAt(u2);
-    float lap = d0 * abs((1.0 / max(d1, 0.5)) + (1.0 / max(d2, 0.5)) - 2.0 * inv0);
-    float depthEdge = smoothstep(0.012, 0.036, lap) * step(0.5, s0) * step(0.5, min(s1, s2));
-
-    edgeSum += max(max(sil, colEdge), depthEdge);
+vec3 picture(vec2 p) {
+  bool print = on > .5;
+  float bob = .02 * sin(time * .9);
+  float grain = noise(vec2(p.x * 7. + 3. * noise(p * 2.), p.y * 95.)), fiber = noise(p * 120.);
+  // Sky, wiped darker along the top and the horizon
+  vec3 c = print ? vec3(.8, .69, .47) : mix(vec3(.75, .88, .95), vec3(.25, .52, .85), smoothstep(-.3, 1., p.y));
+  if (print) {
+    c = mix(c, vec3(.075, .15, .27), smoothstep(.68, 1.02, p.y + .04 * noise(vec2(p.x * 3., 1.))));
+    c = mix(c, vec3(.62, .42, .27), .75 * smoothstep(.25, -.35, p.y));
   }
-
-  float contour = smoothstep(0.10, 0.52, edgeSum / 8.0);
-  // Keep fighter's black eyes solid sumi ink.
-  float eyeInk = step(0.5, s0) * smoothstep(0.16, 0.09, length(alb0));
-
-  float lineStrength = mix(0.84, 1.0, fgWeight) * mix(1.0, 0.78, isCloud);
-  float inkMask = clamp(max(contour * lineStrength, eyeInk), 0.0, 1.0);
-
-  // Warm charcoal sumi ink (#1a1614), sitting naturally inside the paper grain.
-  vec3 sumiInk = vec3(0.105, 0.090, 0.080) * (0.94 + 0.12 * noise(p * 110.0));
-  vec3 printCol = mix(fillCol, sumiInk, inkMask);
-
-  // Subtle organic cherrywood plank grain + fibrous kozo washi paper tooth pressed across the flat ink blocks.
-  float woodGrain = noise(vec2(p.x * 13.0, p.y * 155.0 + noise(p * 5.5) * 2.4));
-  float woodFine  = noise(vec2(p.x * 32.0, p.y * 290.0 + noise(p * 9.0) * 1.4));
-  float kozoFiber = noise(p * 215.0) * 0.55 + noise(vec2(p.x * 180.0, p.y * 28.0 + noise(p * 12.0) * 2.0)) * 0.45;
-
-  float grainMod = (woodGrain * 0.65 + woodFine * 0.35 - 0.5) * 0.082 + (kozoFiber - 0.5) * 0.048;
-  printCol *= (1.0 + grainMod);
-
-  vec3 washiBase = vec3(0.946, 0.900, 0.794) * (0.965 + 0.045 * fbm(p * 4.2) + (kozoFiber - 0.5) * 0.04);
-  printCol = mix(printCol, washiBase, smoothstep(0.73, 0.96, woodGrain) * 0.068);
-
-  // Delicate Edo woodblock print margin border (crisp thin sumi frame inside narrow aged washi edge).
-  vec2 edgeDist = halfSize - abs(gp);
-  float borderWave = (fbm(p * 20.0 + 3.7) - 0.5) * 0.0020;
-  float minEdge = min(edgeDist.x, edgeDist.y) + borderWave;
-  float insidePrint = smoothstep(0.015, 0.0175, minEdge);
-  float thinFrame = smoothstep(0.015, 0.0175, minEdge) * (1.0 - smoothstep(0.0205, 0.0230, minEdge));
-
-  vec3 finalCol = mix(washiBase, printCol, insidePrint);
-  finalCol = mix(finalCol, sumiInk, thinFrame * 0.92);
-  return clamp(finalCol, 0.0, 1.0);
+  // The mountain far behind
+  vec2 m = p - vec2(.62, -.4);
+  float side = abs(m.x) - .4 * pow(clamp(1. - m.y / .47, 0., 2.), 1.45) - .035;
+  float fuji = max(side * .75, m.y - .43);
+  float snow = m.y - .25 - .05 * abs(fract(m.x * 9.) - .5) * 2. - .03 * abs(fract(m.x * 21.) - .5);
+  vec3 slope = print ? mix(vec3(.17, .25, .33), vec3(.045, .1, .2), smoothstep(0., .3, m.y)) : mix(vec3(.4, .52, .62), vec3(.2, .3, .42), smoothstep(0., .3, m.y));
+  c = plate(c, snow > 0. ? vec3(.86, .82, .7) : slope, fuji, .005);
+  // The great wave: a hill of water with a round hollow scooped out of its front
+  vec2 w = p - vec2(0., bob);
+  vec2 back = w - vec2(-.32, -.42), scoop = w - vec2(.56, -.13);
+  float hill = oval(back, vec2(1.02, 1.2)), hollow = oval(scoop, vec2(.72, .56));
+  float sea = p.y + .66 - .1 * sin(p.x * 3.2 + .8 + .15 * sin(time * .8)) - .3 * smoothstep(.75, 1.5, p.x);
+  float body = max(hill, -hollow);
+  float along = atan(scoop.y / .56, scoop.x / .72);
+  float bands = length(scoop / vec2(.72, .56));
+  vec3 deep = vec3(.018, .07, .2), mid = vec3(.07, .24, .43), pale = vec3(.42, .58, .6);
+  float band = fract((bands - 1.) * 5.2 + .25 * sin(along * 3.));
+  vec3 water = print ? (band < .42 ? deep : band < .72 ? mid : pale) : mix(vec3(.05, .3, .5), vec3(.35, .68, .78), smoothstep(-.8, .8, w.y));
+  c = plate(c, water, body, .006);
+  if (print && body < 0.) c = mix(c, deep, smoothstep(.028, .01, abs(band - .42)) + smoothstep(.028, .01, abs(band - .72)));
+  // Foam along the back of the wave
+  float run = atan(back.x / 1.02, back.y / 1.2);
+  float crest = foamEdge(run * 9., -hill, .085 + .05 * smoothstep(-.5, .7, run));
+  vec3 white = print ? vec3(.88, .85, .74) : vec3(.93, .97, 1.);
+  float white1 = max(max(-hill * -1., crest), -hollow);
+  c = plate(c, white, white1, .005);
+  // Claws of foam reaching over the hollow
+  float claws = 9.;
+  for (int i = 0; i < 15; i++) {
+    float k = float(i) / 14., a = mix(2.7, 1.66, k), big = mix(.03, .088, k) * (.85 + .3 * hash(vec2(i, 4.)));
+    vec2 at = vec2(.56, -.13) + vec2(.72 * cos(a), .56 * sin(a));
+    vec2 q = w - at;
+    claws = min(claws, length(q) - big);
+    // Three hooked fingers on each
+    for (int f = 0; f < 3; f++) {
+      float lean = -2.3 + .6 * float(f) + .3 * hash(vec2(i, f));
+      vec2 root = q - big * .8 * vec2(cos(lean), sin(lean));
+      root *= turn(-lean);
+      float t = clamp(root.x / (big * 1.7), 0., 1.);
+      root.y += big * .9 * t * t;
+      claws = min(claws, (length(vec2(root.x - t * big * 1.7, root.y)) - big * .4 * (1. - .8 * t)) * .8);
+    }
+  }
+  c = plate(c, white, claws, .005);
+  if (print) c = mix(c, vec3(.4, .56, .6), .8 * smoothstep(-.03, -.045, claws) * step(.55, noise(w * 15.)));
+  // Spray
+  for (int i = 0; i < 26; i++) {
+    float k = float(i), t = fract(hash(vec2(k, 2.)) + time * .06);
+    vec2 at = vec2(.42 + .62 * hash(vec2(k, 5.)) , .62 - .75 * t) + vec2(.12 * hash(vec2(k, 9.)), 0.);
+    float d = length(p - at) - .007 - .011 * hash(vec2(k, 7.));
+    if (at.x > .3) c = plate(c, white, d, .0022);
+  }
+  // A long boat riding the trough
+  vec2 b = (p - vec2(.62, -.6 + bob)) * turn(.13);
+  float keel = -.035 + .55 * b.x * b.x, hull = max(max(b.y - keel - .055, keel - b.y), abs(b.x) - .38);
+  for (int i = 0; i < 5; i++) {
+    vec2 q = b - vec2(-.2 + .095 * float(i), .045);
+    c = plate(c, print ? vec3(.06, .13, .25) : vec3(.12, .25, .45), oval(q, vec2(.036, .045)), .004);
+    c = plate(c, vec3(.72, .5, .32), length(q - vec2(.016, .055)) - .022, .004);
+  }
+  c = plate(c, print ? vec3(.66, .45, .2) : vec3(.6, .38, .18), hull, .005);
+  // The near sea
+  float swell = fract((p.y + .1 * sin(p.x * 3.2 + .8)) * 6.5 + .35 * sin(p.x * 5.));
+  c = plate(c, print ? (swell < .5 ? deep : swell < .75 ? mid : pale) : mix(vec3(.03, .2, .38), vec3(.12, .42, .58), smoothstep(-1., -.5, p.y)), sea, .006);
+  float cap = foamEdge(p.x * 6.5, -sea, .055);
+  c = plate(c, white, max(sea, cap), .005);
+  if (!print) return c;
+  // Title box
+  vec2 t = p - vec2(-1.0, .66);
+  c = plate(c, vec3(.74, .6, .36), box(t, vec2(.075, .2), .004), .004);
+  vec2 cell = vec2(t.x / .1, t.y * 11.);
+  float mark = min(abs(fract(cell.y * 2.) - .5), abs(t.x + .02 * sin(floor(cell.y) * 5.)) * 9.);
+  c = mix(c, vec3(.03, .025, .03), smoothstep(.17, .1, mark) * step(abs(t.x), .038) * step(abs(t.y), .165) * step(.18, fract(cell.y)));
+  // Wood grain and paper show through the ink
+  c *= .9 + .16 * grain;
+  c = mix(c, vec3(.8, .69, .47), .1 * fiber + .1 * smoothstep(.7, .95, grain));
+  vec2 edge = vec2(aspect, 1.) - abs(p);
+  float margin = min(edge.x, edge.y);
+  c = mix(c, vec3(.02, .025, .05), smoothstep(.045, .042, margin));
+  return mix(c, vec3(.83, .74, .55) * (.96 + .06 * fiber), smoothstep(.036, .033, margin));
 }
 `,
-      },
-    },
   },
 });

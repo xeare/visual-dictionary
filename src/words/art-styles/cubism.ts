@@ -57,10 +57,10 @@ vec3 picture(vec2 p) {
       middle += vec2(cos(angle), sin(angle)) * sign(d) * (i < 2 ? .5 : .3);
       cell = cell * 2. + step(0., d);
     }
-    view = (hash(vec2(cell, 4.4)) - .5) * 1.25;
+    view = (hash(vec2(cell, 4.4)) - .5) * .95;
     tall = hash(vec2(cell, 7.1)) * 1.1 - .2;
-    q += (vec2(hash(vec2(cell, 2.9)), hash(vec2(cell, 6.3))) - .5) * .16;
-    q *= turn((hash(vec2(cell, 8.8)) - .5) * .3);
+    q += (vec2(hash(vec2(cell, 2.9)), hash(vec2(cell, 6.3))) - .5) * .1;
+    q *= turn((hash(vec2(cell, 8.8)) - .5) * .24);
     zoom *= .92 + .2 * hash(vec2(cell, 5.5));
   }
   vec3 from = vec3(5.4 * sin(view), 1.75 + tall, 5.4 * cos(view));
@@ -76,12 +76,12 @@ vec3 picture(vec2 p) {
   if (on < .5) return c + shine(n, way, light, color, 0., .3) * lit * .25;
   // Strings and newsprint lines run across some of the planes
   float kind = hash(vec2(cell, 3.3));
-  c = mix(vec3(luma(c)) * vec3(1.12, 1., .82), c, .6) * 1.05;
+  c = mix(vec3(luma(c)) * vec3(1.08, 1., .88), c, .84) * 1.25;
   if (kind > .88) c = mix(c, vec3(.55, .47, .34) * (.45 + .55 * step(.35, fract(p.y * 24.))), .55);
-  if (kind < .14) c = mix(c, vec3(.42, .25, .12) * (.7 + .5 * noise(vec2(p.x * 6., p.y * 70.))), .5);
+  if (kind < .1) c = mix(c, vec3(.42, .25, .12) * (.7 + .5 * noise(vec2(p.x * 6., p.y * 70.))), .5);
   // Each plane is dark along one edge and fades to light
-  c *= side > 0. ? mix(.3, 1.2, smoothstep(0., .22, crease)) : mix(1.6, .8, smoothstep(0., .2, crease));
-  c *= .82 + .36 * noise(p * vec2(46., 18.) * turn(view));
+  c *= side > 0. ? mix(.42, 1.2, smoothstep(0., .22, crease)) : mix(1.5, .9, smoothstep(0., .2, crease));
+  c *= .9 + .2 * noise(p * 34.);
   return mix(c, vec3(.03, .022, .018), .85 * smoothstep(.008, .004, crease));
 }
 `,

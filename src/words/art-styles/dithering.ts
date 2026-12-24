@@ -47,6 +47,9 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
+    // Dusk, so the bright sword stands out from what is behind it
+    setting: { sky: [0x1d1836, 0xb0645a], ground: 0.42, sun: 4, fog: [9, 40] },
+    camera: { from: [1.5, 1.5, 6.5], at: [0.12, 1.2, 0], height: 1.95, width: 2.3 },
     look: fourColors('dithered'),
     opposite: fourColors('.5'),
   },

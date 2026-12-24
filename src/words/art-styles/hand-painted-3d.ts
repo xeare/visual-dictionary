@@ -34,7 +34,7 @@ export default defineWord({
       ambient: 0.78,
       ground: 0.72,
     },
-    camera: { from: [1.35, 1.08, 5.65], at: [0.06, 1.26, 0], height: 1.56, width: 1.8 },
+    camera: { from: [2.1, 1.45, 5.45], at: [-0.12, 1.3, 0], height: 2.35, width: 2.9 },
     look: {
       effect: {
         depth: true,

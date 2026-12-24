@@ -64,10 +64,10 @@ vec3 picture(vec2 p) {
   float lit = max(dot(n, light), 0.) * shadow(at + n * .02, light, .02);
   // Follow the light back to the window it came through
   vec2 window = (at + light * (2.6 - at.z) / light.z).xy - vec2(-3.6, 2.75);
-  float slat = abs(fract(window.y * 3.6) - .5);
-  float blinds = smoothstep(.2, .24, slat) * smoothstep(1.55, 1.5, abs(window.x)) * smoothstep(1.35, 1.3, abs(window.y)) * smoothstep(.03, .045, abs(window.x + .3));
+  float slat = abs(fract(window.y * 3.1) - .5);
+  float blinds = smoothstep(.13, .17, slat) * smoothstep(1.55, 1.5, abs(window.x)) * smoothstep(1.35, 1.3, abs(window.y)) * smoothstep(.03, .045, abs(window.x + .3));
   float gray = luma(color) * 1.5 + .12;
-  float c = gray * lit * blinds * 3.4 + gray * .018 * open;
+  float c = gray * lit * blinds * 3.4 + gray * .05 * open * (.4 + .6 * max(dot(n, normalize(vec3(.7, .3, .6))), 0.));
   // A thin edge of light from behind keeps the hat readable
   c += id > 1.5 ? .3 * pow(1. - max(dot(n, -way), 0.), 4.) * max(n.x * .7 + n.y * .4, 0.) : 0.;
   vec2 s = p - vec2(.75 + .1 * sin(p.y * 3. - time * .8) * (p.y + 1.), 0.);

@@ -22,5 +22,6 @@ export default defineWord({
     kind: 'scene',
     still: 0.5,
     look: { surface: 'toon', outline: 0.034, sun: 3.2, cardSky: [0x2fb4ee, 0xb9ecff] },
+    camera: { from: [2.4, 0.75, 6.9], at: [-0.28, 1.62, 0], height: 2.95, width: 3.6 },
   },
 });

@@ -13,7 +13,8 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
-    look: { surface: 'faceted', lowPoly: true, ambient: 0.7, sun: 3.9, cardSky: [0xf08a78, 0xffd9b0] },
-    camera: { from: [1.7, 2.2, 7.2], at: [0.75, 1.35, 0], height: 3.2, width: 4.2 },
+    setting: { fog: [18, 60] },
+    look: { surface: 'faceted', lowPoly: true, ambient: 0.7, sun: 3.9, cardSky: [0xff9d7a, 0xffe0a8] },
+    camera: { from: [2.6, 2.7, 8.2], at: [-0.35, 1.5, -0.4], height: 3.5, width: 4.6 },
   },
 });

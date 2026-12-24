@@ -23,16 +23,17 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
+    camera: { from: [3.7, 1.7, 5.6], at: [0.0, 1.22, 0], height: 1.5, width: 1.75 },
     setting: { sky: [0x1d6fa8, 0xe9d9a8], sun: 2.6, ambient: 1.7, sunFrom: [3.4, 4, 6.5] },
     look: {
-      outline: 0.03,
+      outline: 0.036,
       effect: {
         glsl: /* glsl */ `
 vec3 effect(vec2 uv) {
   // Rows are rings around the fighter's head
-  vec2 heart = vec2(.43 * aspect, .5), p = even(uv) - heart;
+  vec2 heart = vec2(.45 * aspect, .66), p = even(uv) - heart;
   p += (vec2(noise(p * 4.), noise(p * 4. + 30.)) - .5) * .035;
-  const float size = .0145;
+  const float size = .0165;
   float out_ = length(p) / size, row = floor(out_);
   float count = max(1., floor(2. * PI_ * (row + .5)));
   float around = (atan(p.y, p.x) / (2. * PI_) + .5) * count + hash(vec2(row, 5.));

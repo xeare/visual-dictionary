@@ -5,7 +5,7 @@ export default defineWord({
   summary: 'Pictures drawn from text characters',
   meaning:
     'The whole image is built from a fixed grid of typed letters and symbols like periods, plus signs and hashes. Denser characters stand in for brighter tones, turning a scene into classic terminal text.',
-  ask: 'Render it as ASCII art: replace the frame with a uniform monospace grid of 50 to 80 text columns using denser characters (.:-=+*#@) for brighter tones, not solid blocks or smooth shading.',
+  ask: 'Render it as ASCII art: replace the frame with a uniform monospace grid of 60 to 80 text columns using denser characters (.:-=+*#@) for brighter tones, not solid blocks or smooth shading.',
   right: [
     'Every cell holds one readable monospace character',
     'Character density tracks brightness cleanly from empty space to dense symbols',
@@ -23,11 +23,11 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
-    camera: { from: [1.1, 1.92, 6.2], at: [0.08, 1.12, 0], height: 1.66, width: 1.92 },
+    camera: { from: [1.7, 1.9, 6.1], at: [0.12, 1.14, 0], height: 1.72, width: 2 },
     setting: {
       sky: [0x040b08, 0x0b1913],
       fog: [4.8, 13.5],
-      ground: 0.2,
+      ground: 0.06,
       ambient: 0.95,
       ambientColor: 0xd4efe0,
       sun: 4.1,
@@ -74,7 +74,7 @@ float sampleGlyph(int idx, vec2 local) {
 }
 
 vec3 effect(vec2 uv) {
-  float rows = 27.;
+  float rows = 36.;
   float cols = floor(rows * aspect / (6. / 9.) + .5);
   vec2 grid = vec2(cols, rows);
   vec2 cell = floor(uv * grid);

@@ -19,47 +19,68 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
+    camera: { from: [2.6, 1.7, 6.9], at: [-0.2, 1.3, 0], height: 2.75, width: 3.4 },
     look: {
-      outline: 0.034,
-      ambient: 0.9,
+      ambient: 0.85,
       sun: 3.6,
+      sunFrom: [5, 4.6, 3.4],
       effect: {
+        depth: true,
         glsl: /* glsl */ `
 float gray(vec2 uv) { return dot(screen(scene(uv)), vec3(.3, .59, .11)); }
-// Outlines, found where the frame holds nearly pure black, gone over by an unsteady hand.
-float drawn(vec2 uv, float seed) {
+// Where one thing stops and another starts, by distance first and color second.
+float edgeAt(vec2 uv, float reach) {
+  float here = 1. / distanceAt(uv), sum = 0.;
+  vec3 c = screen(scene(uv));
+  for (int i = 0; i < 6; i++) {
+    float a = float(i) * .5236;
+    vec2 o = vec2(cos(a) / aspect, sin(a)) * reach, u = uv + o, v = uv - o;
+    float bump = abs(1. / distanceAt(u) + 1. / distanceAt(v) - 2. * here) / here;
+    vec3 c1 = screen(scene(u)), c2 = screen(scene(v));
+    vec3 h = abs(c1 / (dot(c1, vec3(1.)) + .1) - c2 / (dot(c2, vec3(1.)) + .1));
+    sum += max(max(smoothstep(.012, .045, bump), smoothstep(.12, .3, h.r + h.g + h.b)), abs(solid(u) - solid(v)));
+  }
+  return smoothstep(.1, .55, sum / 6.);
+}
+// The same line drawn by an unsteady hand.
+float drawn(vec2 uv, float seed, float slip) {
   vec2 p = even(uv);
-  vec2 slip = (vec2(noise(p * 5. + seed), noise(p * 5. + seed + 31.)) - .5) * .03;
-  float ink = 0.;
-  for (int i = 0; i < 5; i++) ink += smoothstep(.24, .1, gray(uv + slip + vec2(float(i) - 2., float(i * 2 % 5) - 2.) * .0011));
-  return ink / 5.;
+  uv += (vec2(noise(p * 6. + seed), noise(p * 6. + seed + 31.)) - .5) * slip;
+  float press = .35 + .75 * noise(p * 5. + seed + 50.);
+  return edgeAt(uv, .0021) * press;
 }
 float stroke(vec2 p, float angle, float count) {
-  p += (vec2(noise(p * 5.), noise(p * 5. + 20.)) - .5) * .06;
+  p += (vec2(noise(p * 4.), noise(p * 4. + 20.)) - .5) * .05;
   vec2 q = vec2(p.x * cos(angle) + p.y * sin(angle), p.y * cos(angle) - p.x * sin(angle));
   float row = floor(q.y * count);
-  float press = .55 + .45 * hash(vec2(row, floor(q.x * 5. + hash(vec2(row, 3.)) * 5.)));
-  return press * smoothstep(1., .25, abs(fract(q.y * count) - .5) * 2.);
+  float press = .45 + .55 * hash(vec2(row, floor(q.x * 6. + hash(vec2(row, 3.)) * 5.)));
+  return press * smoothstep(.95, .3, abs(fract(q.y * count) - .5) * 2.);
 }
 vec3 effect(vec2 uv) {
   vec2 p = even(uv);
-  float tooth = noise(p * 210.) * .6 + noise(p * 95. + 4.) * .4;
-  float dark = 1. - gray(uv + (vec2(noise(p * 6.), noise(p * 6. + 9.)) - .5) * .05);
-  float tone = smoothstep(.34, .95, dark);
-  float lead = stroke(p, .75, 30.) * tone * 1.5;
-  lead = max(lead, stroke(p, .45, 26.) * smoothstep(.6, .9, dark) * 1.5);
-  // Left unfinished toward the edges of the paper
-  vec2 from = (p - vec2(.47 * aspect, .5)) / vec2(.62, .56);
-  lead *= smoothstep(1.02, .72, length(from) + (noise(p * 6.) - .5) * .4 + (stroke(p, .75, 16.) - .5) * .12);
-  lead = max(lead, max(drawn(uv, 0.) * .95, drawn(uv, 50.) * .7));
-  // Light guide lines from before the real drawing: a circle for the head and the axes through it
-  vec2 h = p - vec2(.5 * aspect - .005, .535);
+  float tooth = noise(p * 260.) * .55 + noise(p * 120. + 4.) * .45;
+  vec2 loose = uv + (vec2(noise(p * 7.), noise(p * 7. + 9.)) - .5) * .018;
+  float dark = 1. - gray(loose), away = distanceAt(uv);
+  // The page fades out before the scene does
+  vec2 from = (p - vec2(.5 * aspect, .5)) / vec2(.66, .58);
+  float kept = smoothstep(1.05, .7, length(from) + (noise(p * 5.) - .5) * .45);
+  float near = smoothstep(9.5, 7.5, away) * solid(uv);
+  float lead = stroke(p, .85, 62.) * smoothstep(.36, .9, dark) * .62;
+  lead += stroke(p, .55, 55.) * smoothstep(.6, .88, dark) * .5;
+  lead *= kept * mix(.3, 1., near);
+  // Every outline is gone over again, not quite in the same place
+  float lines = max(max(drawn(uv, 0., .006), drawn(uv, 50., .016) * .75), drawn(uv, 90., .026) * .4);
+  lead = max(lead, lines * mix(.5, 1., near) * mix(.35, 1., kept));
+  lead = max(lead, smoothstep(.12, .07, gray(uv)) * near * .85);
+  // Light guide lines from before the real drawing
+  vec2 h = p - vec2(.5 * aspect, .49);
   h += (vec2(noise(p * 4.), noise(p * 4. + 8.)) - .5) * .02;
-  float guide = smoothstep(.006, .002, abs(length(h * vec2(1., .97)) - .235)) + smoothstep(.005, .002, abs(h.x - .3 * h.y)) * step(abs(h.y), .4);
-  guide += smoothstep(.005, .002, abs(h.y + .15 * h.x + .03)) * step(abs(h.x), .33);
-  lead = max(lead, guide * .42);
-  lead = smoothstep(tooth * .72, tooth * .72 + .4, lead);
-  return mix(vec3(.93, .91, .86) - .05 * tooth, vec3(.15, .15, .18), lead * .92);
+  float guide = smoothstep(.0035, .001, abs(length(h) - .165)) + smoothstep(.003, .001, abs(h.x + .1 * h.y)) * step(abs(h.y + .12), .42);
+  guide += smoothstep(.003, .001, abs(h.y + .05)) * step(abs(h.x), .25) + smoothstep(.003, .001, abs(p.y - .175)) * step(abs(h.x), .42);
+  lead = max(lead, guide * .34);
+  // Graphite only touches the high spots of the paper
+  lead *= .45 + .85 * smoothstep(.25, .62, tooth + lead * .35);
+  return mix(vec3(.965, .955, .93) - .035 * tooth, vec3(.2, .2, .225), clamp(lead, 0., .94));
 }`,
       },
     },

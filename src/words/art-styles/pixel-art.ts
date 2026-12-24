@@ -25,10 +25,20 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
+    // Light from the front, so the arm throws no shadow over the face
+    setting: {
+      sky: [0x4f9fd0, 0xbfe3e6],
+      sunFrom: [5.5, 5, 4.2],
+      sunColor: 0xffffff,
+      ambientColor: 0xf4f6ff,
+      ambient: 1,
+      sun: 2.3,
+    },
+    camera: { from: [2.2, 1.5, 6.5], at: [0.05, 1.16, 0], height: 1.95, width: 2.3 },
     look: {
       surface: 'toon',
-      outline: 0.045,
-      pixelRows: 46,
+      outline: 0.036,
+      pixelRows: 60,
       cardSky: [0x5f8fc4, 0x9ec9d6],
       effect: {
         glsl: /* glsl */ `

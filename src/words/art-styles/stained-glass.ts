@@ -33,131 +33,66 @@ export default defineWord({
       ground: 0.95,
     },
     look: {
+      // Even light, so every shape is one color and can be cut from one sheet of glass
+      sun: 0,
+      ambientColor: 0x9a8460,
+      ambient: 2.6,
       effect: {
         depth: true,
         glsl: /* glsl */ `
-vec2 hash2(vec2 p) {
-  return vec2(hash(p), hash(p + vec2(37.2, 17.9)));
+vec3 sheet(vec2 uv) {
+  vec3 c = bright(uv);
+  if (solid(uv) < .5) return screen(c);
+  c /= vec3(.323, .231, .117) * 2.6 / 3.1416;
+  return screen(c / max(1., max(c.r, max(c.g, c.b))));
 }
-
+vec2 corner(vec2 id) { return .12 + .76 * vec2(hash(id), hash(id + vec2(37.2, 17.9))); }
 vec3 effect(vec2 uv) {
   vec2 p = even(uv);
-  float scale = 10.0;
-  vec2 shift = vec2(0.62, 0.38);
-
-  // Organic warp so glass shards look hand-cut rather than a rigid grid
-  vec2 warp = (vec2(noise(p * 3.1 + 1.7), noise(p * 3.1 + 19.3)) - 0.5) * 0.060;
-  vec2 wp = (p + warp) * scale + shift;
-  vec2 n = floor(wp);
-  vec2 f = fract(wp);
-
-  // Pass 1: find nearest Voronoi site (high jitter for varied irregular polygons)
-  vec2 bestG = vec2(0.0);
-  vec2 bestO = vec2(0.0);
-  vec2 mr = vec2(0.0);
-  float md = 8.0;
-  for (int j = -1; j <= 1; j++) {
-    for (int i = -1; i <= 1; i++) {
-      vec2 g = vec2(float(i), float(j));
-      vec2 o = 0.08 + 0.84 * hash2(n + g);
-      vec2 r = g + o - f;
-      float d = dot(r, r);
-      if (d < md) {
-        md = d;
-        mr = r;
-        bestG = g;
-        bestO = o;
-      }
-    }
+  vec3 c = sheet(uv);
+  float here = 1. / distanceAt(uv), object = solid(uv);
+  // Lead follows the outline of everything in the picture
+  float shape = 0.;
+  for (int ring = 1; ring <= 2; ring++) for (int i = 0; i < 8; i++) {
+    float a = (float(i) + .5 * float(ring)) * .3927;
+    vec2 o = vec2(cos(a) / aspect, sin(a)) * .0042 * float(ring), u = uv + o, v = uv - o;
+    float both = step(.5, min(object, min(solid(u), solid(v))));
+    float bump = abs(1. / distanceAt(u) + 1. / distanceAt(v) - 2. * here) / here;
+    shape += max(max(abs(solid(u) - solid(v)), smoothstep(.03, .07, bump) * both), smoothstep(.16, .3, length(sheet(u) - sheet(v))) * both);
   }
-
-  // Pass 2: exact Euclidean distance to nearest Voronoi border
-  float edgeDist = 8.0;
-  for (int j = -1; j <= 1; j++) {
-    for (int i = -1; i <= 1; i++) {
-      vec2 g = bestG + vec2(float(i), float(j));
-      vec2 o = 0.08 + 0.84 * hash2(n + g);
-      vec2 r = g + o - f;
-      if (dot(mr - r, mr - r) > 0.0001) {
-        edgeDist = min(edgeDist, dot(0.5 * (mr + r), normalize(r - mr)));
-      }
-    }
+  shape = smoothstep(.16, .42, shape / 16.);
+  // Large areas are too big for one pane, so they are cut again; the fighter is not
+  float fighter = object * smoothstep(8.3, 7.9, distanceAt(uv)) * step(.03, length(c - vec3(.525, .663, .361))) * step(.12, length(c - vec3(.851, .741, .525)));
+  vec2 g = (p + (vec2(noise(p * 3.), noise(p * 3. + 19.)) - .5) * .05) * vec2(5.2, 6.4) + .3, home = floor(g);
+  vec2 best = vec2(0.), id = home;
+  float nearest = 9., border = 9.;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 cell = home + vec2(i, j), r = cell + corner(cell) - g;
+    if (dot(r, r) < nearest) { nearest = dot(r, r); best = r; id = cell; }
   }
-
-  // Constant cell center UV for unified glass pane color
-  vec2 cellId = n + bestG;
-  vec2 cellBase = (cellId + bestO - shift) / scale;
-  vec2 cellWarp = (vec2(noise(cellBase * 3.1 + 1.7), noise(cellBase * 3.1 + 19.3)) - 0.5) * 0.060;
-  vec2 cellUv = clamp((cellBase - cellWarp) / vec2(aspect, 1.0), vec2(0.002), vec2(0.998));
-
-  // Scene properties at current pixel and cell center
-  vec3 rawHere = scene(uv);
-  vec3 rawCell = scene(cellUv);
-  float sHere = solid(uv);
-  float sCell = solid(cellUv);
-  float dHere = distanceAt(uv);
-  float dCell = distanceAt(cellUv);
-
-  // Only split a Voronoi cell across true silhouette/depth boundaries or dark eye contrasts
-  float depthJump = abs(dHere - dCell) / max(min(dHere, dCell), 1.4);
-  float lHere = dot(rawHere, vec3(0.3, 0.59, 0.11));
-  float lCell = dot(rawCell, vec3(0.3, 0.59, 0.11));
-  float darkFeature = step(0.16, abs(lHere - lCell)) * step(min(lHere, lCell), 0.045);
-  float crossBoundary = step(0.35, abs(sHere - sCell)) + step(0.26, depthJump) + darkFeature;
-  vec3 paneRaw = crossBoundary > 0.5 ? rawHere : rawCell;
-
-  // Push into rich, luminous backlit jewel tones
-  vec3 col = screen(paneRaw);
-  float lum = dot(col, vec3(0.299, 0.587, 0.114));
-  col = mix(vec3(lum), col, 1.62);
-  col = pow(clamp(col, 0.0, 1.0), vec3(0.90));
-
-  // Distinct per-pane glass sheet variation (brightness + warm/cool jewel shift)
-  float h1 = hash(cellId + vec2(7.1, 13.4));
-  float h2 = hash(cellId + vec2(41.7, 23.9));
-  float h3 = hash(cellId + vec2(91.3, 5.2));
-  col *= 0.84 + 0.30 * h1;
-  col *= mix(vec3(0.92, 1.01, 1.10), vec3(1.10, 0.99, 0.89), h2);
-
-  // Cathedral-glass wavy ripples + backlit center glow (deeper saturated rim near lead)
-  vec2 ripP = p * vec2(15.0, 26.0) + vec2(h1 * 43.0, h2 * 61.0);
-  float ripple = noise(ripP) * 0.60 + noise(ripP * 2.3 + 5.7) * 0.40;
-  float backlit = 0.78 + 0.40 * smoothstep(0.04, 0.36, edgeDist);
-  col *= backlit * (0.88 + 0.24 * ripple);
-
-  // Sunlit glass sheen tilted uniquely per pane + thin glossy bevel along upper-left edge
-  vec2 fromCenter = normalize(-mr + vec2(0.0001));
-  float bevelSide = dot(fromCenter, normalize(vec2(-0.65, 0.76)));
-  float bevelBand = smoothstep(0.046, 0.092, edgeDist) * (1.0 - smoothstep(0.092, 0.195, edgeDist));
-  col += vec3(0.25, 0.27, 0.30) * max(bevelSide, 0.0) * bevelBand * (0.42 + 0.58 * lum);
-  col *= 1.0 - 0.18 * max(-bevelSide, 0.0) * bevelBand;
-
-  // Luminous sunlit glass glint on randomly tilted panes
-  float glint = smoothstep(0.56, 0.95, h3) * smoothstep(0.08, 0.35, edgeDist) * (0.35 + 0.65 * ripple);
-  col += (col * 0.34 + vec3(0.10, 0.11, 0.12)) * glint * (0.3 + 0.7 * lum);
-
-  // Lead came borders along Voronoi cell boundaries + crisp silhouette/depth edges
-  vec2 dx = vec2(0.0040 / aspect, 0.0);
-  vec2 dy = vec2(0.0, 0.0040);
-  float sEdge = abs(solid(uv + dx) - solid(uv - dx)) + abs(solid(uv + dy) - solid(uv - dy));
-  float dEdge = (abs(distanceAt(uv + dx) - distanceAt(uv - dx)) + abs(distanceAt(uv + dy) - distanceAt(uv - dy))) / max(dHere, 1.4);
-  float lEdge = abs(dot(scene(uv + dx) - scene(uv - dx), vec3(0.3, 0.59, 0.11))) + abs(dot(scene(uv + dy) - scene(uv - dy), vec3(0.3, 0.59, 0.11)));
-  float eyeEdge = step(lHere, 0.075) * lEdge * 2.4;
-  float sceneLead = smoothstep(0.30, 0.62, sEdge * 1.45 + dEdge * 1.65 + eyeEdge);
-
-  float leadW = 0.054;
-  float voronoiLead = 1.0 - smoothstep(leadW - 0.013, leadW + 0.013, edgeDist);
-  float lead = max(voronoiLead, sceneLead * 0.96);
-
-  // Dark charcoal lead came with subtle rounded metallic highlight down the middle
-  float ridge = (1.0 - smoothstep(0.0, 0.019, edgeDist)) * voronoiLead;
-  vec3 leadCol = vec3(0.038, 0.036, 0.046) + vec3(0.075, 0.075, 0.088) * ridge;
-
-  return clamp(mix(col, leadCol, lead), 0.0, 1.0);
+  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+    vec2 cell = id + vec2(i, j), r = cell + corner(cell) - g;
+    if (dot(best - r, best - r) > .0001) border = min(border, dot(.5 * (best + r), normalize(r - best)));
+  }
+  border = mix(border, 1., fighter);
+  id = mix(id, floor(c.rg * 9.), fighter);
+  float lead = max(shape, smoothstep(.05, .034, border));
+  // Glass glows from behind: strong color, wavy, and a little different in every pane
+  float light = dot(c, vec3(.3, .59, .11));
+  c = clamp(mix(vec3(light), c, 1.75), .02, 1.);
+  c *= .78 + .42 * hash(id + 7.);
+  c *= mix(vec3(.88, 1., 1.14), vec3(1.14, 1., .86), hash(id + 41.));
+  float waves = noise(p * vec2(13., 24.) + id * 3.) * .6 + noise(p * vec2(34., 60.)) * .4;
+  c *= .8 + .42 * waves;
+  // Daylight behind the window, brightest at the upper middle
+  c *= .82 + .5 * smoothstep(.75, .05, length(p - vec2(.55 * aspect, .72)));
+  c += .1 * smoothstep(.72, .95, waves) * (.4 + c);
+  vec3 metal = vec3(.045, .043, .055) + .07 * smoothstep(.03, 0., border);
+  return clamp(mix(c, metal, lead), 0., 1.);
 }
 `,
       },
     },
-    camera: { from: [1.5, 0.8, 5.25], at: [0.15, 1.56, 0], height: 2.44, width: 2.84 },
+    camera: { from: [1.9, 1.35, 7.3], at: [-0.32, 1.5, 0], height: 2.85, width: 3.6 },
   },
 });

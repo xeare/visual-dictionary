@@ -23,7 +23,7 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
-    camera: { from: [0.88, 0.68, 5.05], at: [0.16, 1.18, 0.05], height: 2.22, width: 2.7 },
+    camera: { from: [0.88, 0.68, 5.05], at: [0.34, 1.46, 0.05], height: 2.95, width: 3.6 },
     setting: {
       sky: [0x1c6fe0, 0xffe87a],
       fog: [22, 65],

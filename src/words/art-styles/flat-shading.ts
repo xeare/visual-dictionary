@@ -14,6 +14,7 @@ export default defineWord({
   picture: {
     kind: 'scene',
     still: 0.5,
-    look: { surface: 'faceted', ambient: 0.7, sun: 3.9, cardSky: [0xf08a78, 0xffd9b0] },
+    look: { surface: 'faceted', ambient: 0.7, sun: 3.9, cardSky: [0x8f9fe0, 0xf3d9ea] },
+    camera: { from: [2.7, 1.3, 6.3], at: [-0.32, 1.35, 0], height: 2.45, width: 3 },
   },
 });

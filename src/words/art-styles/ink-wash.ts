@@ -21,133 +21,93 @@ export default defineWord({
   confusedWith: ['watercolor', 'painterly', 'hatching', 'ukiyo-e'],
   order: 75,
   picture: {
-    kind: 'scene',
+    kind: 'painted',
     still: 0.5,
-    look: {
-      effect: {
-        depth: true,
-        glsl: /* glsl */ `
-float fbm(vec2 p) {
-  return noise(p) * .54 + noise(p * 2.1 + 13.7) * .28 + noise(p * 4.7 + 31.4) * .18;
+    glsl: /* glsl */ `
+float peak(float x, float at, float wide, float high) { return high * exp(-pow(abs(x - at) / wide, 1.5)); }
+float ridge(float x, float layer) {
+  if (layer < .5) return -.12 + peak(x, -.25, .3, .62) + peak(x, .22, .2, .4) + peak(x, .95, .3, .5);
+  if (layer < 1.5) return -.32 + peak(x, .62, .2, .98) + peak(x, .98, .17, .62) + peak(x, .32, .15, .42);
+  return -.52 + peak(x, 1.2, .34, .5) + peak(x, .72, .24, .18);
 }
-
-float logDepth(vec2 uv) {
-  return log(clamp(distanceAt(uv), 1., 28.));
+// One press of the brush: thin, wide, thin. Returns cover; y of the result runs across it.
+vec2 dab(vec2 p, vec2 a, float angle, float len, float wide) {
+  vec2 q = (p - a) * turn(angle);
+  float t = q.x / len, w = wide * pow(max(sin(PI * pow(clamp(t, 0., 1.), .62)), 0.), .8);
+  return vec2(smoothstep(w, w * .72, abs(q.y)) * step(0., t) * step(t, 1.), q.y / wide);
 }
-
-// Eight-direction edge sample returning depth jump, color jump, and edge direction for calligraphic brush nib width.
-vec4 contourAt(vec2 uv, float r) {
-  float dMax = 0., cMax = 0.;
-  vec2 grad = vec2(0.);
-  float d0 = logDepth(uv);
-  vec3 c0 = screen(scene(uv));
-  for (int i = 0; i < 8; i++) {
-    float a = float(i) * .785398;
-    vec2 dir = vec2(cos(a), sin(a));
-    vec2 u = clamp(uv + vec2(dir.x / aspect, dir.y) * r, vec2(.001), vec2(.999));
-    float dd = logDepth(u) - d0;
-    float dc = length(screen(scene(u)) - c0);
-    dMax = max(dMax, abs(dd));
-    cMax = max(cMax, dc);
-    grad += dir * (dd * 3. + dc);
+vec3 picture(vec2 p) {
+  bool ink_ = on > .5;
+  float tooth = noise(p * 95.) * .55 + noise(p * vec2(30., 170.)) * .45;
+  vec2 q = p;
+  if (ink_) q += (vec2(fbm(p * 5.), fbm(p * 5. + 9.)) - .5) * .05;
+  float ink = 0.;
+  vec3 plain = mix(vec3(.72, .86, .93), vec3(.2, .48, .78), smoothstep(-.3, 1., p.y));
+  // Mountains: wet black along the ridge, washed away to nothing at the foot
+  for (int i = 0; i < 3; i++) {
+    float k = float(i), top = ridge(q.x, k);
+    if (ink_) top += (fbm(vec2(p.x * 7. + k * 9., k)) - .5) * .11;
+    float below = top - q.y;
+    plain = mix(plain, mix(vec3(.34, .56, .62), vec3(.09, .3, .2), k * .5) * (1. + .25 * p.y), smoothstep(-.004, .004, below));
+    float strong = .3 + .27 * k;
+    float wash = smoothstep(-.012, .012, below) * exp(-max(below, 0.) * (2.6 + .8 * k));
+    // Rock face: slanted dry strokes
+    float rock = fbm(vec2(q.x * 15. + q.y * 6., q.y * 4.5 - q.x * 2. + k * 4.));
+    wash *= .5 + 1.05 * smoothstep(.3, .62, rock);
+    wash += .55 * smoothstep(.022, .002, abs(below - .008)) * smoothstep(.36, .55, fbm(vec2(p.x * 6. + k * 3., 4.)));
+    ink = mix(ink, 0., .8 * smoothstep(0., .02, below)) + strong * wash;
   }
-  return vec4(dMax, cMax, grad);
+  // Drifting mist
+  if (ink_) ink *= 1. - .85 * smoothstep(.46, .66, fbm(vec2(p.x * 1.3 - time * .05, p.y * 4.5 + 2.))) * smoothstep(.45, -.1, p.y);
+  // Water
+  float shore = smoothstep(-.5, -.54, p.y);
+  plain = mix(plain, mix(vec3(.12, .36, .5), vec3(.45, .7, .78), smoothstep(-1., -.5, p.y)), shore);
+  ink *= 1. - .92 * shore;
+  float ripple = noise(vec2(p.x * 3. + floor(p.y * 26.) * 5. - time * .1, floor(p.y * 26.)));
+  ink += shore * .32 * smoothstep(.7, .82, ripple) * smoothstep(.35, .1, abs(fract(p.y * 26.) - .5)) * smoothstep(.3, .6, tooth);
+  // A boat and the man in it
+  vec2 b = p - vec2(.38 + .015 * sin(time * .7), -.66 + .006 * sin(time * 1.3));
+  float hull = abs(b.y - .5 * b.x * b.x + .012) - .024 * smoothstep(.24, .1, abs(b.x));
+  hull = smoothstep(.005, -.005, max(hull, abs(b.x) - .24));
+  float man = smoothstep(.006, -.006, max(abs(b.x + .05) - .035 + .3 * (b.y - .06), abs(b.y - .055) - .05));
+  float hat = smoothstep(.006, -.006, max(abs(b.x + .05) - .065 + 1.3 * (b.y - .105), .105 - b.y));
+  float pole = smoothstep(.0055, .002, abs(b.y - .07 - .55 * (b.x + .03))) * step(-.03, b.x) * step(b.x, .27);
+  plain = mix(plain, vec3(.3, .14, .06), max(hull, pole));
+  plain = mix(plain, vec3(.62, .14, .1), man);
+  plain = mix(plain, vec3(.85, .66, .3), hat);
+  ink = max(ink, max(max(hull * .92, man * .7), max(hat * .95, pole * .8)));
+  // Bamboo in front, one stroke for every joint and every leaf
+  for (int s = 0; s < 3; s++) {
+    float k = float(s), sway = .012 * sin(time * .9 + k) * (p.y + 1.);
+    float mid = -1.02 + .19 * k + .07 * p.y * (k - .6) + .05 * p.y * p.y - sway;
+    float wide = .042 - .009 * k, off = (p.x - mid) / wide, joint = p.y * 2.4 + k * .37, part = fract(joint);
+    float body = smoothstep(1., .86, abs(off) - .16 * smoothstep(.1, 0., min(part, 1. - part))) * smoothstep(.0, .025, min(part, 1. - part) - .012);
+    plain = mix(plain, vec3(.2, .46, .12) * (1.25 - .5 * off * off), body);
+    // Dry hairs of the brush leave the paper bare down the middle
+    float dry = smoothstep(.25, .75, noise(vec2(off * 5. + k * 7., p.y * 1.6 + floor(joint) * 3.)));
+    ink = mix(ink, (.86 - .2 * k) * mix(.45 + .5 * abs(off), 1., dry), body);
+    ink = max(ink, .95 * smoothstep(.02, .008, abs(min(part, 1. - part) - .012)) * step(abs(off), 1.15) * smoothstep(1.3, .8, abs(off)));
+  }
+  for (int i = 0; i < 26; i++) {
+    float k = float(i), bunch = floor(k / 4.4), r = hash(vec2(k, 3.1)), sway = .05 * sin(time * 1.1 + bunch);
+    vec2 root = vec2(-.93 + .42 * hash(vec2(bunch, 1.3)) - .1 * step(3., bunch), .92 - .235 * bunch);
+    float angle = -.42 - .42 * (k - bunch * 4.4 - 2.) + .3 * (r - .5) + sway;
+    vec2 leaf = dab(p, root, -angle * 1.0, .24 + .2 * r, .03 + .014 * hash(vec2(k, 8.)));
+    plain = mix(plain, vec3(.16, .42, .08) * (.8 + .5 * r), leaf.x);
+    float dry = smoothstep(.15, .5, noise(vec2(leaf.y * 5. + k * 9., p.x * 7.)) + .25);
+    ink = mix(ink, (.62 + .36 * r) * dry, leaf.x);
+  }
+  if (!ink_) return plain;
+  ink *= .86 + .28 * tooth;
+  vec3 paper = vec3(.86, .8, .67) * (.93 + .09 * tooth) * (.96 + .08 * fbm(p * 2.));
+  vec3 c = mix(paper, vec3(.012, .012, .016), clamp(1. - exp(-ink * 3.3), 0., .97));
+  // The painter's red seal
+  vec2 z = p - vec2(.98, -.8);
+  float seal = box(z, vec2(.062, .075), .012) + (noise(p * 60.) - .5) * .012;
+  float cut = min(abs(z.x) - .006, min(abs(z.y - .025) - .006, max(abs(z.y + .03) - .006, z.x)));
+  c = mix(c, vec3(.55, .035, .02), smoothstep(.004, -.004, seal) * smoothstep(0., .004, cut) * (.75 + .3 * tooth));
+  return c;
 }
-
-vec3 effect(vec2 uv) {
-  vec2 p = even(uv);
-
-  // Sweeping hand-brushed warp shared by wash and contour so ink stays aligned with brush strokes.
-  vec2 sweep = (vec2(fbm(p * 3.4), fbm(p * 3.4 + 17.3)) - .5) * .009;
-  vec2 bleed = (vec2(fbm(p * 10. + 4.1), fbm(p * 10. + 29.4)) - .5) * .005;
-  vec2 cuv = clamp(uv + sweep, vec2(.001), vec2(.999));
-  vec2 wuv = clamp(uv + sweep + bleed, vec2(.001), vec2(.999));
-
-  // Painted base simplified into broad wet ink washes.
-  vec3 c = screen(calm(wuv, .02));
-  float lum = dot(c, vec3(.299, .587, .114));
-  float dist = distanceAt(wuv);
-  float isObj = solid(wuv);
-
-  // Foreground subject vs. misty midground grass and distant mountains.
-  float fg = smoothstep(8.4, 6.9, dist) * isObj;
-  float midFade = smoothstep(7.6, 17., dist);
-  float mistWave = fbm(vec2(p.x * 2. + 1.3, p.y * 5.6 + 3.2));
-  float mist = midFade * (.48 + .52 * mistWave);
-
-  // Sumi-e tonal curve: bright bare-paper highlights, luminous smoky mid-gray washes, velvety sumi-black deepest shadows.
-  float dark = clamp(1. - lum, 0., 1.);
-  float midWashTone = pow(smoothstep(.2, .94, dark), 1.32) * .72;
-  float deepCrevice = smoothstep(.82, .96, dark) * .32;
-  float washBase = clamp(midWashTone + deepCrevice, 0., .96);
-
-  // Soft layered wet-wash tiers (pale mist, smoky gray, deep charcoal) without hard steps.
-  float tiered = mix(washBase, floor(washBase * 4. + .35) / 4., .2);
-
-  // Cloudy wet pigment dilution and organic watery mottling inside each wash.
-  float dilution = fbm(p * 4.2 + 6.7);
-  float poolGrain = noise(p * 15. + 3.1);
-  float wetWash = tiered * (.56 + .76 * dilution) * (.86 + .26 * poolGrain);
-  // Keep truly black pockets (eyes, deepest shadows) velvety dark.
-  wetWash = max(wetWash, smoothstep(.86, .96, dark) * .92);
-
-  // Darker drying-ink pooling near wash transitions.
-  vec4 poolInfo = contourAt(wuv, .01);
-  float washPool = smoothstep(.18, .55, poolInfo.y) * fg * (.16 + .24 * dilution);
-
-  // Background grass, tree and far hill dissolve into poetic pale misty washes and bare paper.
-  float bgWash = wetWash * mix(.92, .26, mist);
-  float skyMist = smoothstep(.48, .88, fbm(vec2(p.x * 1.5 + 2.4, p.y * 4.))) * smoothstep(.22, .95, uv.y) * .12;
-  float ink = mix(skyMist, mix(bgWash, wetWash + washPool, fg), isObj);
-
-  // Directional calligraphy nib + organic brush pressure for expressive thick-to-thin strokes.
-  vec4 dirProbe = contourAt(cuv, .0055);
-  vec2 edgeNormal = length(dirProbe.zw) > .001 ? normalize(dirProbe.zw) : vec2(0., 1.);
-  // Held-brush nib bias: thicker on undersides and sweeping diagonal curves, finer on sunlit top-right edges.
-  float nibBias = .45 + .55 * abs(dot(edgeNormal, normalize(vec2(.65, .76))));
-  float shadeBias = .55 + .45 * smoothstep(.2, .8, dark);
-  float wavePress = smoothstep(.2, .8, fbm(p * 2. + vec2(3.4, 1.8)));
-  float pressure = clamp(wavePress * .62 + nibBias * shadeBias * .48, 0., 1.);
-
-  float strokeR = mix(.0018, .0135, pressure * pressure);
-  vec4 edges = contourAt(cuv, strokeR);
-
-  float cDist = distanceAt(cuv);
-  float cFg = smoothstep(8.5, 6.8, cDist);
-  float sil = smoothstep(.055, .24, edges.x) * (.14 + .86 * cFg);
-  float inner = smoothstep(.29, .66, edges.y) * cFg * .82;
-  float rawStroke = max(sil, inner);
-
-  // Dry-brush "flying white" (feibai) bristle streaks where the brush lifts thin.
-  float bristle = noise(vec2(p.x * 30. + p.y * 22., p.y * 110. - p.x * 74.));
-  float dryBreak = (1. - bristle) * .32 * (1. - pressure * .82) * (1. - sil * .55);
-  float brush = smoothstep(.18, .62, rawStroke * (.8 + .48 * pressure) - dryBreak);
-
-  // Soft capillary wet-ink feathering bleeding outward from dark calligraphic strokes into absorbent paper.
-  vec4 haloEdges = contourAt(wuv, .016);
-  float capillary = smoothstep(.08, .38, haloEdges.x) * cFg * (.22 + .36 * dilution);
-
-  // Combine washes, capillary ink bleed, and bold calligraphic brushwork.
-  float totalInk = clamp(max(ink + capillary * .44, brush * .97), 0., 1.);
-
-  // Warm fibrous rice paper (xuan / washi) texture.
-  float grain = noise(p * 185.);
-  float fiber1 = noise(vec2(p.x * 22., p.y * 170. + noise(p * 11.) * 4.5));
-  float fiber2 = noise(vec2(p.x * 160. + noise(p * 10. + 6.) * 4.5, p.y * 20.));
-  float paperTex = .942 + .058 * grain + .04 * (fiber1 * .6 + fiber2 * .4 - .5);
-
-  vec3 paper = vec3(.958, .926, .856) * paperTex;
-  vec3 lightWash = vec3(.73, .715, .685);
-  vec3 midWash = vec3(.33, .328, .325);
-  vec3 sumiBlack = vec3(.052, .05, .048);
-
-  // Three-stop sumi ink ramp: warm bare paper -> pale mist -> smoky charcoal -> velvety sumi black.
-  vec3 col = mix(paper, lightWash, smoothstep(0., .32, totalInk));
-  col = mix(col, midWash, smoothstep(.24, .65, totalInk));
-  col = mix(col, sumiBlack, smoothstep(.58, .94, totalInk));
-  return col;
-}`,
-      },
-    },
+`,
   },
 });

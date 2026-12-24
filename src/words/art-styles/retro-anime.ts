@@ -24,14 +24,15 @@ export default defineWord({
     kind: 'scene',
     still: 0.5,
     setting: {
-      sky: [0x175285, 0xf6b37a],
+      sky: [0x39327f, 0xff9a5e],
       fog: [18, 56],
       sunFrom: [5.8, 3.0, 3.6],
       sun: 3.6,
       sunColor: 0xffe0ad,
       ambient: 0.68,
       ambientColor: 0x7ca6dc,
-      ground: 0.72,
+      ground: 0.6,
+      backlight: 0.12,
     },
     look: {
       surface: 'toon',
@@ -97,6 +98,6 @@ vec3 effect(vec2 uv) {
 `,
       },
     },
-    camera: { from: [1.35, 0.88, 5.4], at: [0.16, 1.56, 0], height: 2.08, width: 2.48 },
+    camera: { from: [0.5, 0.55, 6], at: [0.4, 1.72, 0], height: 2.75, width: 3.4 },
   },
 });

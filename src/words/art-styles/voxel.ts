@@ -115,6 +115,6 @@ export default defineWord({
     kind: 'scene',
     still: 0.5,
     look: { props: cubes, hide: ['fighter', 'stump', 'nearTree'] },
-    camera: { from: [1.2, 2, 6.7], at: [0.15, 1.1, 0], height: 2.05, width: 2.4 },
+    camera: { from: [1.9, 2.5, 7.2], at: [-0.2, 1.42, 0], height: 3.05, width: 4 },
   },
 });
