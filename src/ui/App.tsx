@@ -130,7 +130,6 @@ export function App() {
               selected={phone ? undefined : selected}
               onSelect={toggle}
               combination={combination}
-              recipesStartOpen={!phone}
             />
             <Tray combination={combination} onOpen={open} gallery={area} />
           </ResizablePanel>

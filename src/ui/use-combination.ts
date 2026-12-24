@@ -13,17 +13,9 @@ export function useCombination() {
     (id: string) => setIds((now) => (now.includes(id) ? now.filter((other) => other !== id) : [...now, id])),
     [setIds],
   );
-  const add = useCallback(
-    (some: string[]) => setIds((now) => [...now, ...some.filter((id) => !now.includes(id))]),
-    [setIds],
-  );
-  const remove = useCallback(
-    (some: string[]) => setIds((now) => now.filter((id) => !some.includes(id))),
-    [setIds],
-  );
   const clear = useCallback(() => setIds([]), [setIds]);
 
-  return { words, has: (id: string) => ids.includes(id), toggle, add, remove, clear };
+  return { words, has: (id: string) => ids.includes(id), toggle, clear };
 }
 
 export type Combination = ReturnType<typeof useCombination>;

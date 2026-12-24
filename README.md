@@ -2,7 +2,7 @@
 
 Open `index.html`. Find a picture that looks like what you have in mind, and copy it for your agent.
 
-To ask for several at once, press + on each picture (on a phone, "Combine with other words" on the word's page), or choose a starter set. "Copy all" at the bottom copies one request for all of them. Where two disagree, the agent follows the one you picked first.
+To ask for several at once, press + on each picture (on a phone, "Combine with other words" on the word's page). "Copy all" at the bottom copies one request for all of them. Where two disagree, the agent follows the one you picked first.
 
 `refs/` has one image per word that any agent can read, and `refs/index.md` lists them all.
 
@@ -33,7 +33,7 @@ After a subtle change to the drawing code itself, run `npx tsx scripts/make-refs
 
 - `src/words/` has one file per word, in a folder per category.
 - `src/pictures/` draws them. `picture.ts` describes everything a word can ask for.
-- `src/dictionary/` loads and searches them, writes what gets copied, and lists the starter sets in `recipes.ts`.
+- `src/dictionary/` loads and searches them, and writes what gets copied.
 - `src/ui/` is the page, built with React and shadcn/ui.
 
 `mockup/` is the original prototype. Nothing here uses it.

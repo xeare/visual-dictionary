@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findWord, words } from '../src/dictionary/dictionary';
-import { recipes } from '../src/dictionary/recipes';
+import { words } from '../src/dictionary/dictionary';
 import { combinedRequest, requestFor } from '../src/dictionary/request';
 import { search } from '../src/dictionary/search';
 
@@ -82,20 +81,5 @@ describe('several words in one request', () => {
   });
   it('is an ordinary request when there is only one', () => {
     expect(combinedRequest([bloom], page)).toBe(requestFor(bloom, page));
-  });
-});
-
-describe('starter sets', () => {
-  it.each(recipes.map((recipe) => [recipe.name, recipe.words] as const))(
-    '%s uses 3 to 6 different words that exist',
-    (_, ids) => {
-      expect(ids.filter((id) => !findWord(id))).toEqual([]);
-      expect(new Set(ids).size).toBe(ids.length);
-      expect(ids.length).toBeGreaterThanOrEqual(3);
-      expect(ids.length).toBeLessThanOrEqual(6);
-    },
-  );
-  it('have names of their own', () => {
-    expect(new Set(recipes.map(({ name }) => name)).size).toBe(recipes.length);
   });
 });

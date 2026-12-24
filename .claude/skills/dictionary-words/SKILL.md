@@ -79,12 +79,12 @@ If any answer is no, change the picture and look again. Exaggerate: a textbook e
 ## Remove a word
 
 1. Delete `src/words/<category>/<id>.ts`.
-2. Remove its id from every `confusedWith` (search `src/words` for `'<id>'`), and drop mentions of it in `wrong`. If that leaves a word with no look-alike, give it another real one. If a starter set in `src/dictionary/recipes.ts` uses it, replace it there.
+2. Remove its id from every `confusedWith` (search `src/words` for `'<id>'`), and drop mentions of it in `wrong`. If that leaves a word with no look-alike, give it another real one.
 3. Run `npm run check`. The build deletes the unused images from `refs/` and `cards/`; if it says it could not, tell the user which files to delete.
 
 ## Change a word
 
-Edit its file, then follow "Build and check" and "Judge the picture". To rename one, rename the file to match the new name and update every `confusedWith` and every starter set in `src/dictionary/recipes.ts` that used the old id.
+Edit its file, then follow "Build and check" and "Judge the picture". To rename one, rename the file to match the new name and update every `confusedWith` that used the old id.
 
 ## When you are done
 

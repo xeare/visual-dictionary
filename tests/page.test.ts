@@ -110,33 +110,6 @@ describe('using it', () => {
     expect(await tray().count()).toBe(0);
   });
 
-  it('adds a starter set to what is picked, and takes it out again', async () => {
-    const { page } = opened;
-    const set = page.getByRole('button', { name: 'Anime action' });
-    await add('bloom', 'Bloom');
-    await set.click();
-    expect(await tray().getByRole('listitem').allTextContents()).toEqual([
-      'Bloom',
-      'Cel shading',
-      'Speed lines',
-      'Smear frame',
-      'Impact frame',
-      'Hit stop',
-    ]);
-    await set.click();
-    expect(await tray().getByRole('listitem').allTextContents()).toEqual(['Bloom']);
-  });
-
-  it('keeps words that another chosen set still needs', async () => {
-    const set = (name: string) => opened.page.getByRole('button', { name });
-    await set('Cozy farm game').click();
-    const farm = await tray().getByRole('listitem').allTextContents();
-    await set('Storybook').click();
-    await set('Storybook').click();
-    expect(farm).toContain('Pastel palette');
-    expect(await tray().getByRole('listitem').allTextContents()).toEqual(farm);
-  });
-
   it('keeps the keyboard focus when picked words are taken out', async () => {
     const focused = () =>
       opened.page.evaluate(
