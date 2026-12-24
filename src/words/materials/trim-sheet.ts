@@ -41,11 +41,11 @@ vec3 strip(float i, float u, float v) {
 bool inside(vec2 p, vec2 low, vec2 high) { return all(greaterThan(p, low)) && all(lessThan(p, high)); }
 vec3 picture(vec2 p) {
   vec3 c = vec3(.72, .7, .64);
-  vec2 s = p - vec2(-1.2, -.42);
+  vec2 s = p - vec2(-1.17, -.42);
   if (box(s - vec2(.3, .42), vec2(.325, .445), .01) < 0.) c = vec3(.96);
   if (inside(s, vec2(0.), vec2(.6, .84))) return strip(3. - floor(s.y / .21), s.x / .15, fract(s.y / .21));
   // A gate built from the strips
-  vec2 q = (p - vec2(.4, 0.)) / .92;
+  vec2 q = (p - vec2(.38, 0.)) / .86;
   vec3 blank = vec3(.42, .43, .45);
   float hit = -1.;
   vec2 at = vec2(0.);

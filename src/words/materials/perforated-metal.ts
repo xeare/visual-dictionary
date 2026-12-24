@@ -44,8 +44,8 @@ float shape(vec3 p) {
   return min(d, pencil(p, vec3(.0, .12, .2), vec3(.62, 1.45, -.1))) * .85;
 }
 Material material(vec3 p, inout vec3 n) {
-  if (cup(p) < .004) return Material(vec3(.85, .4, .02), .1, .35, vec3(0.), 0., 1.);
   float a = pencil(p, vec3(.15, .12, .1), vec3(-.42, 1.62, .0)), b = pencil(p, vec3(-.2, .12, -.1), vec3(.3, 1.72, .1));
+  if (cup(p) < min(min(a, b), pencil(p, vec3(.0, .12, .2), vec3(.62, 1.45, -.1)))) return Material(vec3(.85, .4, .02), .1, .35, vec3(0.), 0., 1.);
   vec3 c = a < .005 ? vec3(.7, .05, .06) : b < .005 ? vec3(.9, .88, .8) : vec3(.05, .35, .2);
   return Material(c, 0., .4, vec3(0.), 0., 1.);
 }

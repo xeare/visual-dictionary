@@ -34,8 +34,8 @@ float height(vec2 p) {
   if (on < .5) return .004 * noise(p * 70.);
   vec4 s = stone(p + .012 * (vec2(noise(p * 9.), noise(p * 9. + 40.)) - .5));
   float wide = .4 + .06 * hash(s.zw + 4.);
-  float d = box(s.xy, vec2(wide, .42), .2);
-  return smoothstep(.04, -.22, d) * (.045 + .035 * hash(s.zw)) + .006 * noise(p * 32.);
+  float d = box(s.xy, vec2(wide + .03, .45), .28);
+  return smoothstep(.03, -.32, d) * 1.25 * smoothstep(.0, .05, .575 - abs(p.x + .1 - floor((p.x + .1) / 1.15 + .5) * 1.15)) * (.045 + .035 * hash(s.zw)) + .006 * noise(p * 32.);
 }
 Look look(vec2 p, float h, inout vec3 n) {
   if (on < .5) return Look(vec3(.2, .21, .23) * (.8 + .4 * noise(p * 90.)), 0., .8);

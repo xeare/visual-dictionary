@@ -41,8 +41,10 @@ Material material(vec3 p, inout vec3 n) {
   }
   Cell c = cells(q * 10.);
   vec3 lean = vec3(hash(c.id), hash(c.id + 4.), hash(c.id + 8.)) - .5;
-  n = normalize(-normalize(q) * .5 + lean * 1.9 + vec3(0., .1, .35));
-  float bright = hash(c.id + 2.);
+  // Each crystal is a five-sided point.
+  float side = (floor(atan(c.toward.y, c.toward.x) / (2. * PI) * 5. + hash(c.id)) + .5 - hash(c.id)) / 5. * 2. * PI;
+  n = normalize(vec3(-cos(side), -sin(side), .75) + lean * .8);
+  float bright = clamp(hash(c.id + 2.) * .5 + .5 * hash(vec2(side, c.id.x + c.id.y)), 0., 1.);
   vec3 violet = mix(vec3(.12, .015, .3), vec3(.5, .2, .85), bright) * smoothstep(-.02, .12, c.edge + .06);
   return Material(violet, 0., .08, violet * .35 + vec3(.9, .75, 1.) * pow(bright, 14.), 0., 2.2);
 }

@@ -5,9 +5,9 @@ export default defineWord({
   name: 'Matcap',
   summary: 'Shading borrowed from a painted ball',
   meaning:
-    'Short for material capture. A picture of one shaded ball is used to color a whole object: each spot copies the color from the ball where it faces the same way. Lights are ignored, so it always looks the same.',
+    'Short for material capture. A picture of one shaded ball is used to color a whole object: each spot copies the color from the ball where it faces the same way. Moving a light changes nothing.',
   ask: 'Use a matcap: color each point by looking up a painted sphere image using the direction the surface faces relative to the camera. Use no scene lights or shadows.',
-  right: ["The object has exactly the ball's colors", 'Shading does not change as the view turns'],
+  right: ["The object has exactly the ball's colors", 'Highlights stay on the same side of the screen'],
   wrong: ['Cast shadows or light changing in the scene', 'Smooth gray with ordinary lighting'],
   searches:
     'zbrush sculpt clay material capture sphere shading fake lighting cheap wax red clay lit sphere preview toon',
@@ -28,13 +28,13 @@ vec3 painted(vec3 n) {
 vec3 plain(vec3 n) { return vec3(.34) * (.35 + .9 * max(dot(n, normalize(vec3(-.4, .8, .5))), 0.)); }
 vec3 picture(vec2 p) {
   vec3 back = mix(vec3(.2, .22, .2), vec3(.34, .37, .33), smoothstep(-1., 1., p.y));
-  vec2 b = (p - vec2(-.86, .02)) / .36;
+  vec2 b = (p - vec2(-.8, .02)) / .32;
   if (dot(b, b) < 1.) { vec3 n = vec3(b, sqrt(1. - dot(b, b))); return mix(plain(n), painted(n), on); }
   // An arrow from the ball to the statue
   vec2 a = p - vec2(-.33, .02);
   float arrow = min(box(a, vec2(.09, .014), .0), max(abs(a.y) + (a.x - .13), .06 - a.x));
   if (arrow < 0.) return vec3(.9);
-  vec3 from = vec3(0., 1.05, 6.), way = ray(p - vec2(.55, 0.), from, vec3(0., .88, 0.), 5.7);
+  vec3 from = vec3(0., 1.05, 6.), way = ray(p - vec2(.5, 0.), from, vec3(0., .88, 0.), 5.2);
   float t = march(from, way, 12.);
   if (t < 0.) return back;
   vec3 n = normalAt(from + way * t);

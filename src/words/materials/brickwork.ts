@@ -5,7 +5,7 @@ export default defineWord({
   name: 'Brickwork',
   summary: 'Staggered rows of bricks and mortar',
   meaning:
-    'Baked clay blocks laid in level rows, each row shifted by half a brick so the joints never line up. Sunken grey mortar fills the gaps. Color varies from brick to brick, and bricks fan out around arches.',
+    'Baked clay blocks laid in level rows, each row shifted by half a brick so joints never line up from one row to the next. Sunken grey mortar fills the gaps. Color varies from brick to brick, and bricks fan out around arches.',
   ask: 'Build it in brickwork: rows of rectangular bricks shifted by half a brick each row, recessed pale mortar joints about 1 cm wide, and slight color changes between bricks. Fan the bricks around arches.',
   right: ['Joints are staggered from row to row', 'Mortar sits lower than the bricks'],
   wrong: [

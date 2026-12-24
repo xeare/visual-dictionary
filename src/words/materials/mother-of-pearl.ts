@@ -42,7 +42,7 @@ Material material(vec3 p, inout vec3 n) {
   vec3 hue = .5 + .5 * cos(2. * PI * (flow * 1.5 + vec3(0., .36, .62)));
   vec3 cream = vec3(.8, .77, .72);
   vec3 c = mix(cream, mix(cream, vec3(1.) * hue, .3), on * (ball ? .6 : 1.));
-  return Material(c * .8, 0., .22, on * max(hue - .4, 0.) * .1, .7, 1.);
+  return Material(c * .8, 0., .22, cream * .2 + on * max(hue - .4, 0.) * .08, .7, 1.);
 }
 `),
   },

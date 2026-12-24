@@ -22,13 +22,13 @@ export default defineWord({
     glsl: /* glsl */ `
 vec3 tile(float i, vec2 u) {
   vec2 q = floor(u * 16.) / 16. + 1. / 32., k = floor(u * 16.);
-  float grain = hash(k + i * 31.), y = q.y;
+  float grain = hash(k + i * 31.);
   if (i < .5) return mix(vec3(.2, .5, .08), vec3(.35, .7, .14), grain);
   if (i < 1.5) { vec2 b = q * vec2(2., 4.); b.x += .5 * mod(floor(b.y), 2.); vec2 f = fract(b); return f.y < .26 || f.x < .13 ? vec3(.7, .65, .58) : vec3(.65, .16, .09) * (.8 + .3 * grain); }
   if (i < 2.5) return fract(q.x * 4.) < .25 ? vec3(.24, .1, .03) : vec3(.6, .34, .13) * (.8 + .3 * hash(vec2(k.x, floor(k.y / 5.))));
   if (i < 3.5) return mix(vec3(.03, .2, .65), vec3(.2, .55, .95), step(.62, noise(q * vec2(4., 9.) + 3.)));
   if (i < 4.5) return mix(vec3(.9, .16, .01), vec3(1., .75, .08), step(.52, noise(q * 5. + 9.)));
-  if (i < 5.5) { float d = length(q - .5 - vec2(0., .02)); return abs(q.x - .5) + abs(q.y - .5) < .36 ? mix(vec3(.1, .75, .8), vec3(.75, 1., 1.), step(q.x + 1. - q.y, .9)) : vec3(.3, .3, .34) * (.8 + .3 * grain); }
+  if (i < 5.5) return abs(q.x - .5) + abs(q.y - .5) < .36 ? mix(vec3(.1, .75, .8), vec3(.75, 1., 1.), step(q.x + 1. - q.y, .9)) : vec3(.3, .3, .34) * (.8 + .3 * grain);
   if (i < 6.5) return mix(vec3(.9, .74, .42), vec3(.98, .85, .55), grain);
   if (i < 7.5) return max(abs(q.x - .5), abs(q.y - .5)) > .38 || abs(q.x - q.y) < .07 ? vec3(.42, .22, .07) : vec3(.72, .46, .18) * (.85 + .2 * grain);
   return min(fract(q.x * 2.), fract(q.y * 2.)) < .13 ? vec3(.16, .17, .2) : vec3(.42, .44, .5) * (.8 + .3 * grain);

@@ -5,7 +5,7 @@ export default defineWord({
   name: 'Wax drips',
   summary: 'Melted wax frozen as it ran',
   meaning:
-    'Melted wax that ran down and hardened on the way. Runs of different lengths hang from the top, each ending in a thick rounded drop, with older runs buried under newer ones. Seen on candles and sealed bottles.',
+    'Melted wax that ran down and hardened on the way. Runs of different lengths hang from the top, each ending in a thick rounded drop. Seen on candles and sealed bottles.',
   ask: 'Add wax drips: thick, smooth runs of different lengths flowing down from the top edge, each ending in a fatter drop, merging where they touch, with a satin shine. Do not make the edge straight.',
   right: ['Runs of different lengths with fat ends', 'Runs merge smoothly at the top'],
   wrong: [
@@ -22,24 +22,22 @@ export default defineWord({
     still: 0,
     glsl: onStudioFloor(/* glsl */ `
 vec3 backdrop = vec3(.8, .7, .52);
-float bottle(vec3 p) {
-  float y = p.y, r = mix(.52, .175, smoothstep(.72, 1.18, y));
-  return max((length(p.xz) - r) * .72, max(y - 1.72, -y));
-}
-vec2 run(float a) {
-  float u = a / (2. * PI) * 11.;
-  float id = floor(u), f = fract(u) - .5, len = hash(vec2(mod(id, 11.), 4.));
-  float x = f * 2.;
-  return vec2(.1 + (.12 + .66 * len) * smoothstep(1., .45, abs(x)), len);
-}
+float wide(float y) { return mix(.52, .175, smoothstep(.72, 1.18, y)); }
+float bottle(vec3 p) { return max((length(p.xz) - wide(p.y)) * .72, max(p.y - 1.72, -p.y)); }
 float wax(vec3 p) {
-  float a = atan(p.x, p.z), low = 1.24;
-  if (on > .5) low = 1.42 - run(a).x;
-  float thick = .014;
-  if (on > .5) thick += .02 * exp(-pow((p.y - low - .06) * 11., 2.)) + .006 * cos(fract(a / (2. * PI) * 11.) * 2. * PI + PI);
-  float d = max((bottle(vec3(p.x, min(p.y, 1.7), p.z)) - thick), (low - p.y) * .3);
-  d = max(d, p.y - 1.79);
-  return on > .5 ? d - .002 : d;
+  // How far off the glass, whatever its slope.
+  float slope = (wide(p.y + .01) - wide(p.y - .01)) / .02, r = length(p.xz);
+  float off = (r - wide(p.y)) / sqrt(1. + slope * slope);
+  float top = p.y - 1.72, cap = max(max(off - .045, top - .05), (on > .5 ? 1.42 : 1.24) - p.y);
+  if (on < .5) return cap;
+  float u = atan(p.x, p.z) / (2. * PI) * 9., d = cap;
+  for (int i = -1; i <= 1; i++) {
+    float id = floor(u) + float(i), seed = mod(id, 9.), low = 1.24 - .56 * hash(vec2(seed, 4.));
+    vec3 q = vec3((u - id - .5 - .3 * (hash(vec2(seed, 9.)) - .5)) / 9. * 2. * PI * r, p.y, off);
+    d = blend(d, capsule(q, vec3(0., 1.5, 0.), vec3(0., low, 0.), .042), .05);
+    d = blend(d, length(q - vec3(0., low, .012)) - .066, .05);
+  }
+  return d;
 }
 float shape(vec3 p) { return min(bottle(p), wax(p)) * .7; }
 Material material(vec3 p, inout vec3 n) {

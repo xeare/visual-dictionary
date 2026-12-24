@@ -25,12 +25,12 @@ vec3 backdrop = vec3(.7, .62, .5);
 vec3 tilt(vec3 p) { p -= vec3(-.22, .8, 0.); p.yz *= turn(-1.02); p.xz *= turn(.3); return p; }
 float shape(vec3 p) {
   vec3 q = tilt(p);
-  float r = length(q.xz), d = cylinder(q, .74 + .12 * q.y, .1) - .035;
-  d = max(d, -(cylinder(q - vec3(0., .16, 0.), .655 + .12 * q.y, .13) - .02));
-  d = max(d, -(length(q - vec3(0., .17, .76)) - .1));
+  float d = cylinder(q, .74 + .12 * q.y, .1) - .035;
   float handle = box(q - vec3(1.08, .05, 0.), vec3(.42, .035, .085 + .04 * smoothstep(1.1, 1.45, q.x)), .03);
   handle = max(handle, -(length((q.xz - vec2(1.36, 0.)) * vec2(.6, 1.)) - .045));
-  return blend(d, handle, .08) * .85;
+  d = blend(d, handle, .08);
+  d = max(d, -(cylinder(q - vec3(0., .16, 0.), .655 + .12 * q.y, .13) - .02));
+  return max(d, -(length(q - vec3(0., .17, .76)) - .1)) * .85;
 }
 Material material(vec3 p, inout vec3 n) {
   vec3 q = tilt(p) * 52.;

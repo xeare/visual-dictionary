@@ -18,7 +18,7 @@ export default defineWord({
     still: 0,
     glsl: closeUp(/* glsl */ `
 float line(vec2 p) { return p.y - .42 + .03 * sin(p.x * 2.); }
-// Height of the nearest cone, how far from its middle, and which one.
+// Height of the tallest cone here (holes cut through), how far from its middle, and which one.
 vec3 cones(vec2 p) {
   vec3 best = vec3(0., 9., 0.);
   for (int s = 0; s < 2; s++) {

@@ -4,7 +4,7 @@ import { onStudioFloor } from '../../pictures/material-ball';
 
 export default defineWord({
   name: 'Slime',
-  summary: 'Wet, glowing, see-through goo',
+  summary: 'Wet, shiny, see-through goo',
   meaning:
     'Thick, wet goo that sags, drips and clings. Light passes through it, so thin parts look bright and thick parts look deep, with small air bubbles trapped inside. Classic for monsters, toxic waste and toys.',
   ask: 'Make it slime: thick, glossy, see-through green goo that sags over edges in rounded drips, brighter where thin, with trapped air bubbles and sharp wet highlights. Do not make it look like solid plastic.',

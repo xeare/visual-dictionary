@@ -30,7 +30,7 @@ vec3 local(vec3 p) { p.xz *= turn(-.55); return p; }
 float door(vec3 q) { return box(q - vec3(-.3, .42, .62), vec3(.25, .42, .06), .01); }
 float shape(vec3 p) {
   vec3 q = local(p);
-  float wave = on * .026 * sin((q.x + q.z) * 48.);
+  float wave = on * .026 * sin((q.x + q.z) * 48.) * smoothstep(.0, .07, max(.84 - abs(q.x), .6 - abs(q.z)));
   float d = box(q - vec3(0., .55, 0.), vec3(.84, .62, .6), .01) - wave;
   vec3 r = q - vec3(0., 1.27, 0.);
   r.yz *= turn(-.3);
@@ -41,7 +41,6 @@ float shape(vec3 p) {
 Material material(vec3 p, inout vec3 n) {
   vec3 q = local(p);
   if (door(q) < .008) {
-    float plank = smoothstep(.03, .0, abs(fract(q.x * 8. + .1) - .5) - .47);
     return Material(vec3(.3, .1, .03) * (.7 + .6 * noise(q.xy * vec2(40., 4.))), 0., .7, vec3(0.), 0., 1.);
   }
   vec3 c = vec3(.5, .56, .6) * (.85 + .3 * fbm(p * 4.));

@@ -47,7 +47,6 @@ vec3 picture(vec2 p) {
     vec3 n = normalize(vec3(f / (size * .425), up * .9 + .12));
     if (popped > .5) n = normalize(vec3(.6 * (noise(q * 28.) - .5), .6 * (noise(q * 28. + 9.) - .5), .5));
     c = behind(p - n.xy * .085 * (1. - popped * .8)) * (.82 + .2 * n.y) + .03;
-    vec3 back = reflect(vec3(0., 0., -1.), n);
     c += vec3(1.3) * smoothstep(.13, .06, box(f / size - vec2(-.14, .16), vec2(.05, .035), .02) + .06) * (1. - popped);
     c += .5 * pow(max(dot(n, normalize(vec3(.6, -.6, .4))), 0.), 6.);
     c += popped * .35 * pow(max(dot(n, normalize(vec3(-.3, .4, .7))), 0.), 14.);

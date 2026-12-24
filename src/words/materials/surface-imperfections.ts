@@ -36,7 +36,6 @@ float print_(vec2 p, vec2 at, float a) {
   return lines * smoothstep(.2, .14, r) * (.55 + .6 * noise(q * 13. + a));
 }
 vec3 picture(vec2 p) {
-  vec3 from = vec3(p * .9, 0.);
   float panel = box(p, vec2(1.12, .8), .1), glass = box(p, vec2(1.05, .73), .05);
   if (panel > 0.) return vec3(.62, .55, .46) * (.45 + .5 * smoothstep(.0, .22, panel)) * (.95 + .1 * noise(p * vec2(4., 60.)));
   if (glass > 0.) return vec3(.05) + .1 * smoothstep(.0, .07, glass);

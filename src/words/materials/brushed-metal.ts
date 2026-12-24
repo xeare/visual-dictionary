@@ -35,8 +35,8 @@ Material material(vec3 p, inout vec3 n) {
   vec3 q = local(p);
   if (lever(q) < .004 || q.y < -.56) return Material(vec3(.02), 0., .35, vec3(0.), 0., 1.);
   float along = abs(n.x) > .8 ? q.z : q.x;
-  float grain = noise(vec2(q.y * 210., along * 2.5)) + noise(vec2(q.y * 105. + 9., along * 1.6)) - 1.;
-  n = normalize(n + on * vec3(0., .13 * grain, 0.));
+  float grain = noise(vec2(q.y * 290., along * 2.5)) + noise(vec2(q.y * 150. + 9., along * 1.6)) - 1.;
+  n = normalize(n + on * vec3(0., .1 * grain, 0.));
   return Material(vec3(.74, .74, .73) * (1. + .5 * on * grain), 1., mix(.03, .36, on), vec3(0.), 0., 1.);
 }
 `),

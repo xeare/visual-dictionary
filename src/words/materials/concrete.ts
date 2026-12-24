@@ -31,7 +31,7 @@ float shape(vec3 p) {
   d = min(d, box(q - vec3(.0, .75, -.25), vec3(.92, .26, .5), .012));
   d = min(d, box(q - vec3(.0, 1.25, -.5), vec3(.92, .25, .25), .012));
   if (on > .5) {
-    d += .03 * smoothstep(.6, .85, fbm(q * 9.));
+    if (d < .05) d += .03 * smoothstep(.6, .85, fbm(q * 9.));
     vec3 s = vec3(abs(q.x) - .92, q.y - .75, q.z + .3);
     d = max(d, -cylinder(s.yxz, .05, .05));
     d = max(d, -cylinder(vec3(s.y + .5, s.x, s.z - .55), .05, .05));

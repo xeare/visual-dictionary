@@ -22,7 +22,7 @@ export default defineWord({
     glsl: /* glsl */ `
 vec3 rainbow(float t) { return .5 + .5 * cos(2. * PI * (t + vec3(0., .33, .67))); }
 float star(vec2 p, float r) { p = abs(p); return (pow(p.x, .55) + pow(p.y, .55)) - pow(r, .55); }
-float dragon(vec2 p) {
+float bird(vec2 p) {
   // A flying bird of fire: body, wings and tail
   vec2 q = vec2(abs(p.x), p.y);
   float d = length((p - vec2(0., .0)) * vec2(1.7, 1.)) - .13;
@@ -51,7 +51,7 @@ vec3 picture(vec2 p) {
   c = frame;
   if (art < 0.) {
     c = sheet;
-    float d = dragon((q - vec2(0., .22)) * .78);
+    float d = bird((q - vec2(0., .22)) * .78);
     c = mix(c, vec3(.12, .02, .03), smoothstep(.022, .014, d));
     c = mix(c, mix(vec3(.95, .55, .05), vec3(.8, .08, .04), smoothstep(-.2, .3, q.y - abs(q.x) * .3)), smoothstep(.004, -.004, d));
     c = mix(c, vec3(1.), smoothstep(.004, -.004, length((vec2(abs(q.x), q.y) - vec2(.028, .44))) - .014));
