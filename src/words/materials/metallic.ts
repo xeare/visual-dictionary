@@ -20,6 +20,8 @@ export default defineWord({
     'metal-flakes',
     'heat-tint',
     'gold-leaf',
+    'brushed-metal',
+    'liquid-metal',
   ],
   order: 10,
   picture: {

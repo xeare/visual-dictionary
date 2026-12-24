@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'sprite sheet atlas edge lines wrong color bleeding neighboring sprite padding extrude thin colored line at border tileset',
-  confusedWith: ['tile-seams', 'tiling', 'texture-stretching'],
+  confusedWith: ['tile-seams', 'tiling', 'texture-stretching', 'texture-atlas'],
   order: 50,
   picture: {
     kind: 'motion',

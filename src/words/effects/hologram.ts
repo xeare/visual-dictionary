@@ -27,6 +27,7 @@ export default defineWord({
     'energy-shield',
     'diegetic-interface',
     'ghost-placement',
+    'holographic-foil',
   ],
   order: 142,
   picture: {

@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'shower door bathroom window privacy glass blurred panel matte glass milky acrylic glassmorphism blurry see through satin etched',
-  confusedWith: ['transmission', 'translucency', 'ice-and-frost'],
+  confusedWith: ['transmission', 'translucency', 'ice-and-frost', 'cracked-glass'],
   order: 112,
   picture: {
     kind: 'painted',

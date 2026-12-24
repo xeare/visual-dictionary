@@ -16,6 +16,7 @@ export default defineWord({
     'colored-shadows',
     'ambient-occlusion',
     'overcast-light',
+    'matcap',
   ],
   order: 125,
   picture: {

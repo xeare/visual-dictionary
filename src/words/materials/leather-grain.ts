@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'leather sofa jacket football basketball wallet saddle hide cowhide skin texture pebbled bumpy brown boots bag armor plastic looking',
-  confusedWith: ['scales', 'normal-map', 'roughness'],
+  confusedWith: ['scales', 'normal-map', 'roughness', 'chitin', 'wrinkled-skin'],
   order: 76,
   picture: {
     kind: 'painted',

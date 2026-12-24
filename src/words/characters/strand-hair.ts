@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Single hairs visible at the edges', 'A band of shine running across the strands'],
   wrong: ['A smooth helmet shape', 'Flat strips with visible see-through edges'],
   searches: 'hair realistic groom fur strands locks wig helmet hair plastic hair ponytail flyaway cards long',
-  confusedWith: ['anisotropy', 'cloth', 'fur'],
+  confusedWith: ['anisotropy', 'cloth', 'fur', 'feathers'],
   order: 70,
   picture: {
     kind: 'painted',

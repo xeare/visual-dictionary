@@ -11,7 +11,16 @@ export default defineWord({
   wrong: ['Random grainy bumps', 'Dents in tidy rows, like a golf ball', 'One big smooth reflection'],
   searches:
     'hand beaten copper pot bowl dented dimples dimpled forged blacksmith armor brass cauldron handmade facets moscow mule mug',
-  confusedWith: ['normal-map', 'metallic', 'displacement', 'diamond-plate'],
+  confusedWith: [
+    'normal-map',
+    'metallic',
+    'displacement',
+    'diamond-plate',
+    'brushed-metal',
+    'galvanized-spangle',
+    'cast-iron',
+    'obsidian',
+  ],
   order: 142,
   picture: {
     kind: 'painted',

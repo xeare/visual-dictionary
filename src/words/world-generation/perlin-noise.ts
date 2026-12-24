@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Static like an old television (that is white noise)', 'Visible squares or repeating patches'],
   searches:
     'smooth random coherent gradient simplex noise procedural generation clouds blobs static too random natural variation',
-  confusedWith: ['fractal-noise', 'film-grain', 'heightmap', 'cellular-automata-caves'],
+  confusedWith: ['fractal-noise', 'film-grain', 'heightmap', 'cellular-automata-caves', 'procedural-texture'],
   order: 10,
   picture: {
     kind: 'painted',

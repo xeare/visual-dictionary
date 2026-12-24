@@ -26,6 +26,9 @@ export default defineWord({
     'leather-grain',
     'scales',
     'inverted-normals',
+    'corrugated-metal',
+    'brickwork',
+    'detail-texture',
   ],
   order: 140,
   picture: {

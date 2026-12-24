@@ -194,7 +194,14 @@ export default defineWord({
   ],
   searches:
     'paper craft folded paper model origami tearaway pepakura paper toy cardboard foldable crease glue tabs template net paper mario handmade card',
-  confusedWith: ['paper-cutout', 'low-poly', 'flat-shading', 'claymation'],
+  confusedWith: [
+    'paper-cutout',
+    'low-poly',
+    'flat-shading',
+    'claymation',
+    'crumpled-paper',
+    'corrugated-cardboard',
+  ],
   order: 31,
   picture: {
     kind: 'scene',

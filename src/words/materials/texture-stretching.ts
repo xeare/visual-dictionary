@@ -10,7 +10,14 @@ export default defineWord({
   wrong: ['Streaks down every steep side', 'The same patch repeating everywhere (that is tiling)'],
   searches:
     'stretched smeared streaky cliff terrain mountain side warped uv distorted triplanar pulled texture lines down steep slope hill',
-  confusedWith: ['tiling', 'material-blending', 'parallax', 'texture-bleeding'],
+  confusedWith: [
+    'tiling',
+    'material-blending',
+    'parallax',
+    'texture-bleeding',
+    'triplanar-mapping',
+    'texel-density',
+  ],
   order: 181,
   picture: {
     kind: 'painted',

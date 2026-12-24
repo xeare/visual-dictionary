@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'furry fluffy fuzzy hairy animal coat pelt teddy bear monster soft plush shell texturing cat dog wolf hair short',
-  confusedWith: ['strand-hair', 'sheen', 'felt'],
+  confusedWith: ['strand-hair', 'sheen', 'felt', 'feathers'],
   order: 75,
   picture: {
     kind: 'painted',

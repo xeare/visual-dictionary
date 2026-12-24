@@ -20,6 +20,7 @@ export default defineWord({
     'game-boy-style',
     'mosaic',
     'compression-artifacts',
+    'texel-density',
   ],
   order: 50,
   picture: {

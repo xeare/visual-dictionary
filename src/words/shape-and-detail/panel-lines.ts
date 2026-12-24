@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'gundam mecha robot armor plates seams grooves car door gap shut lines spaceship hull smooth plastic toy hard surface model kit',
-  confusedWith: ['greebles', 'bevel', 'engraving', 'modular-pieces'],
+  confusedWith: ['greebles', 'bevel', 'engraving', 'modular-pieces', 'chitin', 'circuit-board', 'trim-sheet'],
   order: 64,
   picture: {
     kind: 'painted',

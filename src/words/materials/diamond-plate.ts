@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'tread plate checker plate industrial floor metal ramp truck bed toolbox factory grip anti slip steel sci-fi corridor walkway bumps',
-  confusedWith: ['hammered-metal', 'normal-map', 'tiling'],
+  confusedWith: ['hammered-metal', 'normal-map', 'tiling', 'corrugated-metal', 'perforated-metal'],
   order: 145,
   picture: {
     kind: 'painted',

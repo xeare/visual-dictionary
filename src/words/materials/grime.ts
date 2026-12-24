@@ -10,7 +10,17 @@ export default defineWord({
   wrong: ['Dirt sprinkled evenly like noise', 'Damage on the outer edges (that is edge wear)'],
   searches:
     'dirty dirt stains streaks filthy grunge old bathroom tiles weathered too clean sterile rust leak mold',
-  confusedWith: ['edge-wear', 'moss', 'ambient-occlusion', 'patina', 'rust', 'charring', 'dust-layer'],
+  confusedWith: [
+    'edge-wear',
+    'moss',
+    'ambient-occlusion',
+    'patina',
+    'rust',
+    'charring',
+    'dust-layer',
+    'water-stains',
+    'surface-imperfections',
+  ],
   order: 210,
   picture: {
     kind: 'painted',

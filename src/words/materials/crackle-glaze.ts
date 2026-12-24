@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'crazing craquelure cracked ceramic pottery porcelain celadon vase teacup glaze fine cracks spiderweb lines old china antique raku',
-  confusedWith: ['kintsugi', 'marble-veining', 'cracked-mud', 'voronoi-cells'],
+  confusedWith: ['kintsugi', 'marble-veining', 'cracked-mud', 'voronoi-cells', 'cracked-glass', 'bone'],
   order: 193,
   picture: {
     kind: 'painted',

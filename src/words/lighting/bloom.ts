@@ -20,6 +20,7 @@ export default defineWord({
     'high-key-lighting',
     'light-beam',
     'overexposure',
+    'emissive-mask',
   ],
   order: 30,
   picture: {

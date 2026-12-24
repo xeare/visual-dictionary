@@ -10,7 +10,15 @@ export default defineWord({
   wrong: ['A solid white outline around everything', 'White noise spread over all the water'],
   searches:
     'white water shoreline surf beach waves crash whitewater rapids splash wake sea foam spray coast rocks',
-  confusedWith: ['ocean-waves', 'water-depth-color', 'flow-map', 'waterfall', 'splash'],
+  confusedWith: [
+    'ocean-waves',
+    'water-depth-color',
+    'flow-map',
+    'waterfall',
+    'splash',
+    'bubble-wrap',
+    'foam-rubber',
+  ],
   order: 50,
   picture: {
     kind: 'painted',

@@ -20,6 +20,7 @@ export default defineWord({
     'pointillism',
     'pop-art',
     'moire',
+    'perforated-metal',
   ],
   order: 90,
   picture: {

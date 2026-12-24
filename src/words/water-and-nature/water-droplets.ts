@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'dew drops beads condensation raindrops leaf lens water wet glass macro morning droplets sweat moisture beading',
-  confusedWith: ['refraction', 'rain'],
+  confusedWith: ['refraction', 'rain', 'bubble-wrap'],
   order: 72,
   picture: {
     kind: 'painted',

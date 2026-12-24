@@ -11,7 +11,14 @@ export default defineWord({
   wrong: ['Bumps that look printed on when seen from low down', 'Edges swimming at very shallow angles'],
   searches:
     'cobblestone brick depth pom parallax occlusion mapping flat floor deep grooves fake 3d texture stones',
-  confusedWith: ['normal-map', 'displacement', 'parallax-scrolling', 'texture-stretching', 'cracked-mud'],
+  confusedWith: [
+    'normal-map',
+    'displacement',
+    'parallax-scrolling',
+    'texture-stretching',
+    'cracked-mud',
+    'cobblestone',
+  ],
   order: 160,
   picture: {
     kind: 'painted',

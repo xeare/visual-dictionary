@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'infrared heat flir predator splinter cell arkham detective scanner temperature false color ironbow thermography thermal vision hot cold signature visor',
-  confusedWith: ['color-temperature', 'emissive', 'infrared-film', 'night-vision'],
+  confusedWith: ['color-temperature', 'emissive', 'infrared-film', 'night-vision', 'emissive-mask'],
   order: 32,
   picture: {
     kind: 'scene',

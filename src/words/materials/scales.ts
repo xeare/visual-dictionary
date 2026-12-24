@@ -15,7 +15,15 @@ export default defineWord({
   ],
   searches:
     'dragon egg fish snake lizard reptile skin mermaid scale mail armor pangolin roof tiles shingles plates scaly game of thrones',
-  confusedWith: ['sequins', 'leather-grain', 'normal-map'],
+  confusedWith: [
+    'sequins',
+    'leather-grain',
+    'normal-map',
+    'chainmail',
+    'feathers',
+    'chitin',
+    'wrinkled-skin',
+  ],
   order: 77,
   picture: {
     kind: 'painted',

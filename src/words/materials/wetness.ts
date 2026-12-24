@@ -17,6 +17,7 @@ export default defineWord({
     'cyberpunk',
     'puddles',
     'wet-shoreline',
+    'water-stains',
   ],
   order: 220,
   picture: {

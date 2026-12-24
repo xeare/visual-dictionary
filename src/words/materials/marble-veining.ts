@@ -23,6 +23,8 @@ export default defineWord({
     'crackle-glaze',
     'banded-agate',
     'terrazzo',
+    'mycelium',
+    'procedural-texture',
   ],
   order: 184,
   picture: {

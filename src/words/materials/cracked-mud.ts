@@ -14,7 +14,17 @@ export default defineWord({
   ],
   searches:
     'dry cracked earth desert drought lake bed riverbed parched soil ground wasteland clay plates arid mad max dead land',
-  confusedWith: ['crackle-glaze', 'parallax', 'fracture', 'peeling-paint'],
+  confusedWith: [
+    'crackle-glaze',
+    'parallax',
+    'fracture',
+    'peeling-paint',
+    'cobblestone',
+    'basalt-columns',
+    'rippled-sand',
+    'fossil-imprint',
+    'wrinkled-skin',
+  ],
   order: 194,
   picture: {
     kind: 'painted',

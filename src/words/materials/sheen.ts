@@ -9,7 +9,7 @@ export default defineWord({
   ask: 'Add sheen to the cloth: a soft, pale glow where the surface turns away from the camera, as if tiny fibers catch the light.',
   right: ['Folds and edges look pale and dusty', 'The middle stays deep in color'],
   wrong: ['Hard shiny highlights on cloth', 'A bright neon edge (that is Fresnel)'],
-  searches: 'velvet fabric cloth fuzzy peach fuzz felt soft material suede moss dusty edges cushion',
+  searches: 'velvet fabric cloth fuzzy peach fuzz felt soft material suede moss dusty edges cushion velour',
   confusedWith: [
     'fresnel',
     'roughness',

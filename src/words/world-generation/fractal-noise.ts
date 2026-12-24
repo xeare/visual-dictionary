@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Smooth round blobs, which means one layer only', 'Fine layers so strong that it turns to static'],
   searches:
     'fbm octaves fractal brownian motion layered noise rough coastline too smooth blobs lacunarity persistence island generator detail',
-  confusedWith: ['perlin-noise', 'terracing', 'erosion', 'biome-blending'],
+  confusedWith: ['perlin-noise', 'terracing', 'erosion', 'biome-blending', 'procedural-texture'],
   order: 20,
   picture: {
     kind: 'painted',

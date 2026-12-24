@@ -15,7 +15,7 @@ export default defineWord({
     'Fast water-like ripples (that is flow map) or rising flames (that is smoke and fire)',
   ],
   searches: 'lava magma volcano molten crust basalt glowing cracks heat fire river viscous fissures volcanic',
-  confusedWith: ['smoke-and-fire', 'flow-map'],
+  confusedWith: ['smoke-and-fire', 'flow-map', 'wax-drips'],
   order: 65,
   picture: {
     kind: 'painted',

@@ -19,6 +19,9 @@ export default defineWord({
     'opalescence',
     'heat-tint',
     'rainbow',
+    'mother-of-pearl',
+    'chitin',
+    'holographic-foil',
   ],
   order: 80,
   picture: {

@@ -14,7 +14,18 @@ export default defineWord({
   ],
   searches:
     'cloth threads woven linen canvas burlap denim cotton textile warp weft close up macro basket flat looking clothes',
-  confusedWith: ['knitted-look', 'embroidery', 'sheen', 'tiling', 'quilting'],
+  confusedWith: [
+    'knitted-look',
+    'embroidery',
+    'sheen',
+    'tiling',
+    'quilting',
+    'chainmail',
+    'denim',
+    'lace',
+    'wicker',
+    'carbon-fiber',
+  ],
   order: 72,
   picture: {
     kind: 'painted',

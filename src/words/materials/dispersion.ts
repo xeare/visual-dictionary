@@ -14,7 +14,14 @@ export default defineWord({
   ],
   searches:
     'prism rainbow pink floyd dark side of the moon diamond fire gem crystal spectrum split light refraction colors chandelier',
-  confusedWith: ['iridescence', 'chromatic-aberration', 'transmission', 'refraction', 'rainbow'],
+  confusedWith: [
+    'iridescence',
+    'chromatic-aberration',
+    'transmission',
+    'refraction',
+    'rainbow',
+    'faceted-gem',
+  ],
   order: 114,
   picture: {
     kind: 'painted',

@@ -14,8 +14,8 @@ export default defineWord({
     'Everything at one depth, like a printed picture',
   ],
   searches:
-    'insect in amber mosquito jurassic park fossil bug trapped bubbles inside glass resin crystal specks flaws impurities gem',
-  confusedWith: ['transmission', 'decals', 'opalescence'],
+    'insect in amber mosquito jurassic park fossil bug trapped bubbles inside glass resin crystal specks flaws impurities gem bubble seeded',
+  confusedWith: ['transmission', 'decals', 'opalescence', 'geode', 'fossil-imprint'],
   order: 111,
   picture: {
     kind: 'painted',

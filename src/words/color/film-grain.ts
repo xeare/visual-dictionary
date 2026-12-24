@@ -19,6 +19,7 @@ export default defineWord({
     'film-burn',
     'night-vision',
     'perlin-noise',
+    'detail-texture',
   ],
   order: 50,
   picture: {

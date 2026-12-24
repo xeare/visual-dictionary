@@ -11,7 +11,15 @@ export default defineWord({
   wrong: ['The whole object getting darker', 'Bumps added to the surface (that is a normal map)'],
   searches:
     'matte dull satin polished glossy smooth rough unpolished shiny too shiny plastic wet looking blurry reflections finish',
-  confusedWith: ['metallic', 'glossy-reflections', 'specular-highlight', 'leather-grain'],
+  confusedWith: [
+    'metallic',
+    'glossy-reflections',
+    'specular-highlight',
+    'leather-grain',
+    'brushed-metal',
+    'cast-iron',
+    'surface-imperfections',
+  ],
   order: 20,
   picture: {
     kind: 'painted',

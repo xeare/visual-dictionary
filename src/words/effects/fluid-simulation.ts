@@ -85,7 +85,7 @@ export default defineWord({
   wrong: ['A flat plane that only moves up and down', 'Liquid slowly vanishing or growing'],
   searches:
     'water pour liquid splash bucket simulation dam break honey lava blood realistic physics tank slosh',
-  confusedWith: ['ocean-waves', 'soft-body', 'particles'],
+  confusedWith: ['ocean-waves', 'soft-body', 'particles', 'liquid-metal'],
   order: 90,
   picture: {
     kind: 'motion',

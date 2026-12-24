@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A regular grid of squares', 'Curved or overlapping borders'],
   searches:
     'worley cellular noise giraffe pattern cracked regions map territories stained patchwork irregular polygons nearest point',
-  confusedWith: ['crackle-glaze', 'mosaic', 'poisson-disk-scattering'],
+  confusedWith: ['crackle-glaze', 'mosaic', 'poisson-disk-scattering', 'coral', 'honeycomb'],
   order: 30,
   picture: {
     kind: 'painted',

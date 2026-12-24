@@ -100,6 +100,7 @@ export default defineWord({
     'graybox',
     'bsp-dungeon',
     'wave-function-collapse',
+    'trim-sheet',
   ],
   order: 58,
   picture: {

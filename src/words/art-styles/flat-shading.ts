@@ -9,7 +9,16 @@ export default defineWord({
   right: ['Crisp facets', 'One tone per triangle'],
   wrong: ['Outlines', 'Stepped shadows across a smooth surface (that is cel)'],
   searches: 'low poly lowpoly facets faceted triangles polygon crystal papercraft origami geometric angular',
-  confusedWith: ['cel-shading', 'wireframe', 'blueprint', 'flat-vector', 'cubism', 'papercraft'],
+  confusedWith: [
+    'cel-shading',
+    'wireframe',
+    'blueprint',
+    'flat-vector',
+    'cubism',
+    'papercraft',
+    'faceted-gem',
+    'vertex-colors',
+  ],
   order: 20,
   picture: {
     kind: 'scene',

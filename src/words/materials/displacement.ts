@@ -12,7 +12,16 @@ export default defineWord({
   wrong: ['Bumps inside a perfectly smooth outline (that is a normal map)', 'Cracks opening between faces'],
   searches:
     'spiky bumpy real geometry tessellation height map lumpy rocky bark sculpted silhouette detail deep',
-  confusedWith: ['normal-map', 'parallax', 'hammered-metal', 'greebles', 'heightmap'],
+  confusedWith: [
+    'normal-map',
+    'parallax',
+    'hammered-metal',
+    'greebles',
+    'heightmap',
+    'corrugated-metal',
+    'tree-bark',
+    'barnacles',
+  ],
   order: 150,
   picture: {
     kind: 'painted',

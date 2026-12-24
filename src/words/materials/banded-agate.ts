@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'agate geode slice coaster crystal rings layers stone stripes colorful cut rock onyx malachite jasper concentric mineral',
-  confusedWith: ['wood-grain', 'marble-veining', 'damascus-steel'],
+  confusedWith: ['wood-grain', 'marble-veining', 'damascus-steel', 'geode'],
   order: 185,
   picture: {
     kind: 'painted',

@@ -9,7 +9,14 @@ export default defineWord({
   right: ['Thin bright edge, darker front', 'Shape readable at a glance'],
   wrong: ['Glow all over', 'An ink outline (that is cel)'],
   searches: 'glowy edges glowing outline halo backlit backlight dramatic silhouette edge moody dark heroic',
-  confusedWith: ['cel-shading', 'god-rays', 'underlighting', 'two-color-lighting', 'outline-highlight'],
+  confusedWith: [
+    'cel-shading',
+    'god-rays',
+    'underlighting',
+    'two-color-lighting',
+    'outline-highlight',
+    'matcap',
+  ],
   order: 10,
   picture: {
     kind: 'scene',

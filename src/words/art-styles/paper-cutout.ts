@@ -27,6 +27,7 @@ export default defineWord({
     'felt',
     'papercraft',
     'shadow-puppets',
+    'crumpled-paper',
   ],
   order: 18,
   picture: {

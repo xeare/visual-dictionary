@@ -11,7 +11,7 @@ export default defineWord({
   wrong: ['Smooth rolling hills', 'Hundreds of thin steps, which looks like a bug'],
   searches:
     'rice fields stepped hills plateaus cliffs layers flat levels staircase terrain contour strategy map buildable quantized height',
-  confusedWith: ['heightmap', 'erosion', 'posterization', 'fractal-noise'],
+  confusedWith: ['heightmap', 'erosion', 'posterization', 'fractal-noise', 'basalt-columns'],
   order: 50,
   picture: {
     kind: 'painted',

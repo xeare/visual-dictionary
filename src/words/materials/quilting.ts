@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'puffer jacket quilted padded blanket duvet handbag chanel gambeson armor diamond stitching upholstery chesterfield tufted cushion mattress',
-  confusedWith: ['fabric-weave', 'sheen', 'embroidery'],
+  confusedWith: ['fabric-weave', 'sheen', 'embroidery', 'denim'],
   order: 73,
   picture: {
     kind: 'painted',

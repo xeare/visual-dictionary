@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A ruler-straight line between sand and snow', 'A blurry smear of mixed color'],
   searches:
     'hard edge between desert and forest transition border minecraft biomes snow meets sand climate zones gradual change',
-  confusedWith: ['material-blending', 'distance-fog', 'fractal-noise'],
+  confusedWith: ['material-blending', 'distance-fog', 'fractal-noise', 'vertex-colors'],
   order: 70,
   picture: {
     kind: 'painted',

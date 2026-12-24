@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Shiny objects reflecting plain gray', 'An object that looks pasted onto the background'],
   searches:
     'hdri hdr ibl image based lighting skybox sky light reflections ambient surroundings cubemap pasted on gray flat',
-  confusedWith: ['global-illumination', 'metallic', 'mirror-reflections'],
+  confusedWith: ['global-illumination', 'metallic', 'mirror-reflections', 'matcap'],
   order: 120,
   picture: {
     kind: 'painted',

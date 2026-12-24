@@ -70,6 +70,7 @@ export default defineWord({
     'cracked-mud',
     'splitting-enemy',
     'crumbling-platform',
+    'cracked-glass',
   ],
   order: 100,
   picture: {

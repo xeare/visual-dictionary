@@ -19,7 +19,7 @@ export default defineWord({
   ],
   searches:
     'speckled floor chips confetti stone counter bathroom retro italian seventies airport marble pieces granite sprinkles spotted pot',
-  confusedWith: ['mosaic', 'marble-veining', 'scattering'],
+  confusedWith: ['mosaic', 'marble-veining', 'scattering', 'cobblestone', 'concrete'],
   order: 187,
   picture: {
     kind: 'painted',

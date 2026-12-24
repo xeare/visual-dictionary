@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'desert storm dust storm haboob mad max dune cannot see brown wall wind blowing sand mummy low visibility orange',
-  confusedWith: ['dust-haze', 'volumetric-fog', 'tornado', 'heat-shimmer'],
+  confusedWith: ['dust-haze', 'volumetric-fog', 'tornado', 'heat-shimmer', 'rippled-sand'],
   order: 82,
   picture: {
     kind: 'painted',

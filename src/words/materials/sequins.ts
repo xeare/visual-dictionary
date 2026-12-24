@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'sparkly dress glitter disco party gown paillettes spangles stage costume glam shiny discs mermaid cushion showgirl flip',
-  confusedWith: ['metal-flakes', 'scales', 'sheen'],
+  confusedWith: ['metal-flakes', 'scales', 'sheen', 'chainmail', 'feathers'],
   order: 54,
   picture: {
     kind: 'painted',

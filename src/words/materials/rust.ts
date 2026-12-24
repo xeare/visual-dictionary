@@ -18,7 +18,16 @@ export default defineWord({
   ],
   searches:
     'rusty corroded corrosion old iron metal orange brown decay abandoned weathered oxidized oxide scrap flaky neglected shipwreck',
-  confusedWith: ['patina', 'edge-wear', 'grime', 'peeling-paint'],
+  confusedWith: [
+    'patina',
+    'edge-wear',
+    'grime',
+    'peeling-paint',
+    'galvanized-spangle',
+    'cast-iron',
+    'water-stains',
+    'barnacles',
+  ],
   order: 212,
   picture: {
     kind: 'painted',

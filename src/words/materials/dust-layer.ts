@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'dusty old attic abandoned untouched forgotten neglected finger drawing wiped grey film books shelf furniture haunted museum',
-  confusedWith: ['grime', 'snow-cover', 'dust-haze'],
+  confusedWith: ['grime', 'snow-cover', 'dust-haze', 'surface-imperfections'],
   order: 211,
   picture: {
     kind: 'painted',

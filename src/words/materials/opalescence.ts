@@ -16,7 +16,15 @@ export default defineWord({
   ],
   searches:
     'opal fire play of color milky gem jewel moonstone rainbow patches glowing inside stone fantasy crystal magic pendant',
-  confusedWith: ['iridescence', 'subsurface-scattering', 'inclusions', 'chatoyancy'],
+  confusedWith: [
+    'iridescence',
+    'subsurface-scattering',
+    'inclusions',
+    'chatoyancy',
+    'faceted-gem',
+    'mother-of-pearl',
+    'holographic-foil',
+  ],
   order: 82,
   picture: {
     kind: 'painted',

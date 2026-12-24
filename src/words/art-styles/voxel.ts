@@ -109,7 +109,7 @@ export default defineWord({
   right: ['Real cubes with depth and shadow', 'All cubes the same size'],
   wrong: ['Flat squares (that is pixel art)', 'Smooth or slanted surfaces'],
   searches: 'cubes cube blocks blocky bricks minecraft 3d pixels lego chunky',
-  confusedWith: ['pixel-art', 'low-poly', 'claymation', 'miniature-look', 'toy-bricks'],
+  confusedWith: ['pixel-art', 'low-poly', 'claymation', 'miniature-look', 'toy-bricks', 'basalt-columns'],
   order: 40,
   picture: {
     kind: 'scene',

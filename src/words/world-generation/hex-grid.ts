@@ -15,7 +15,7 @@ export default defineWord({
   wrong: ['Squares where diagonal moves cheat', 'Gaps or overlaps between tiles'],
   searches:
     'hexagon honeycomb tiles civilization catan board map strategy six sides hexagonal neighbors wargame settlers',
-  confusedWith: ['movement-range-tiles', 'isometric', 'grid-snapping'],
+  confusedWith: ['movement-range-tiles', 'isometric', 'grid-snapping', 'basalt-columns', 'honeycomb'],
   order: 140,
   picture: {
     kind: 'motion',

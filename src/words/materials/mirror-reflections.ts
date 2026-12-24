@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'mirror polished floor marble shiny floor still water planar reflection upside down copy lake bathroom',
-  confusedWith: ['glossy-reflections', 'water-reflections', 'metallic'],
+  confusedWith: ['glossy-reflections', 'water-reflections', 'metallic', 'liquid-metal'],
   order: 120,
   picture: {
     kind: 'painted',

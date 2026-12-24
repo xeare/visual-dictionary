@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Shapes visibly popping as you walk', 'Simplified shapes seen up close'],
   searches:
     'lod popping pop in distance optimization triangles simplify mesh far away performance lag poly count',
-  confusedWith: ['dithered-fade', 'billboard', 'low-poly', 'pop-in'],
+  confusedWith: ['dithered-fade', 'billboard', 'low-poly', 'pop-in', 'texel-density'],
   order: 30,
   picture: {
     kind: 'motion',

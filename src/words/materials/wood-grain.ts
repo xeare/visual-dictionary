@@ -15,7 +15,17 @@ export default defineWord({
   ],
   searches:
     'wooden plank timber lumber tree rings growth rings oak pine lines on wood brown plastic looking wood table texture carpentry',
-  confusedWith: ['marble-veining', 'tiling', 'anisotropy', 'banded-agate', 'damascus-steel'],
+  confusedWith: [
+    'marble-veining',
+    'tiling',
+    'anisotropy',
+    'banded-agate',
+    'damascus-steel',
+    'wicker',
+    'bone',
+    'tree-bark',
+    'corrugated-cardboard',
+  ],
   order: 182,
   picture: {
     kind: 'painted',

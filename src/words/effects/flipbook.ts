@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['One still picture that only grows and fades', 'Every explosion starting in sync'],
   searches:
     'sprite sheet explosion smoke animation frames texture sheet vfx 2d animated grid subuv atlas boom',
-  confusedWith: ['on-twos', 'smoke-and-fire', 'billboard'],
+  confusedWith: ['on-twos', 'smoke-and-fire', 'billboard', 'texture-atlas'],
   order: 60,
   picture: {
     kind: 'painted',

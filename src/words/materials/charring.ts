@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'burnt burned wood charcoal scorched fire damage black log campfire house alligator char ash coal blackened shou sugi ban',
-  confusedWith: ['heat-tint', 'embers', 'grime'],
+  confusedWith: ['heat-tint', 'embers', 'grime', 'tree-bark'],
   order: 216,
   picture: {
     kind: 'painted',

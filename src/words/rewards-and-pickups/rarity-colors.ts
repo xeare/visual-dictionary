@@ -19,7 +19,7 @@ export default defineWord({
   wrong: ['Colors chosen at random per item', 'Ten tiers nobody can tell apart'],
   searches:
     'common uncommon rare epic legendary tier loot quality item grade border green blue purple orange wow diablo',
-  confusedWith: ['loot-beam', 'accent-color', 'inventory-grid', 'card-flip-reveal'],
+  confusedWith: ['loot-beam', 'accent-color', 'inventory-grid', 'card-flip-reveal', 'holographic-foil'],
   order: 30,
   picture: {
     kind: 'motion',

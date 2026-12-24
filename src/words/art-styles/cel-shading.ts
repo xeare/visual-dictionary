@@ -16,6 +16,7 @@ export default defineWord({
     'posterization',
     'stained-glass',
     'half-lambert',
+    'matcap',
   ],
   order: 10,
   picture: {

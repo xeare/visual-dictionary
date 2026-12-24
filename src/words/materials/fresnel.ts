@@ -10,7 +10,7 @@ export default defineWord({
   right: ['A smooth glow that hugs every edge', 'The middle stays dark'],
   wrong: ['An even outline all around (that is an outline)', 'Light only on one side (that is rim light)'],
   searches: 'shield force field ghost hologram x ray edge glow water angle reflection rim fresnel',
-  confusedWith: ['rim-light', 'sheen', 'specular-highlight', 'energy-shield'],
+  confusedWith: ['rim-light', 'sheen', 'specular-highlight', 'energy-shield', 'matcap'],
   order: 40,
   picture: {
     kind: 'painted',

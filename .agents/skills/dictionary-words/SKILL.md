@@ -48,7 +48,7 @@ Use `setting` for anything both versions need, such as night for a glow. Use `op
 
 **Materials, water, weather, special light, composition**: `kind: 'painted'`, a GLSL function that paints the picture from the position, the time and `on`. `src/pictures/painting.ts` lists the helpers for shapes, shadows and surfaces.
 
-- For a surface on an object, use `onStudioFloor` from `material-ball.ts` and write only the material. For light bouncing indoors, use `inRoom` from `room.ts`. `shapes.ts` has a pawn and a statue. For hills and mountains, give `overTerrain` from `terrain.ts` a height and a color.
+- For a surface on an object, use `onStudioFloor` from `material-ball.ts` and write only the material. For a bumpy surface that fills the picture, such as bricks or chainmail, use `closeUp` from `close-up.ts`. For light bouncing indoors, use `inRoom` from `room.ts`. `shapes.ts` has a pawn and a statue. For hills and mountains, give `overTerrain` from `terrain.ts` a height and a color.
 - Choose a subject people know the thing from: a candle for light inside wax, a swimming pool for caustics. Give it colors and framing no neighbor uses.
 - Keep it light: at most about 100 march steps, and 50 samples per pixel only where nothing less works.
 - When the word names a flaw, such as tiling or foot sliding, `with` shows the flaw, and `ask` says how to fix it and that the "with" picture shows the problem.

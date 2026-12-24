@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'mucha alphonse poster ornate floral decorative flowers vines curls whiplash belle epoque 1900 tarot card halo ornamental elegant lily jugendstil',
-  confusedWith: ['art-deco', 'ukiyo-e', 'stained-glass', 'illuminated-manuscript'],
+  confusedWith: ['art-deco', 'ukiyo-e', 'stained-glass', 'illuminated-manuscript', 'filigree'],
   order: 77,
   picture: {
     kind: 'scene',

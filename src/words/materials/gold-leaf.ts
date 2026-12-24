@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'gilded gilding golden foil gilt temple buddha picture frame wrinkled crinkled torn flaking gold paint luxury klimt icon halo',
-  confusedWith: ['metallic', 'kintsugi', 'peeling-paint'],
+  confusedWith: ['metallic', 'kintsugi', 'peeling-paint', 'filigree'],
   order: 12,
   picture: {
     kind: 'painted',

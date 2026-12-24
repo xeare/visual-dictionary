@@ -21,6 +21,8 @@ export default defineWord({
     'dispersion',
     'frosted-glass',
     'inclusions',
+    'faceted-gem',
+    'bubble-wrap',
   ],
   order: 110,
   picture: {
