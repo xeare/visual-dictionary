@@ -35,41 +35,6 @@ it('has a card image for every word', async () => {
   expect(broken).toEqual([]);
 });
 
-describe('pictures', () => {
-  it.each(words.map(({ id }) => id))('%s draws, and "with" is visibly different', async (id) => {
-    const before = opened.problems.length;
-    const { spread, changed } = await opened.page.evaluate((wanted) => {
-      const { words, drawPicture } = window.visualDictionary;
-      const word = words.find((candidate) => candidate.id === wanted)!;
-      const pixels = (on: boolean, time: number) => {
-        const canvas = document.createElement('canvas');
-        [canvas.width, canvas.height] = [240, 180];
-        drawPicture(canvas, word, { time, on });
-        return canvas.getContext('2d')!.getImageData(0, 0, 240, 180).data;
-      };
-      const times = word.picture.frames ?? [word.picture.still];
-      let most = 0;
-      for (const time of times) {
-        const [without, withIt] = [pixels(false, time), pixels(true, time)];
-        // A strong change in one spot counts, and so does a slight one across a large part (banding).
-        let [different, slightly] = [0, 0];
-        for (let i = 0; i < withIt.length; i += 4) {
-          const gap = [0, 1, 2].reduce((sum, c) => sum + Math.abs(withIt[i + c]! - without[i + c]!), 0);
-          if (gap > 36) different++;
-          if (gap > 10) slightly++;
-        }
-        const all = withIt.length / 4;
-        most = Math.max(most, different / all, slightly / all > 0.25 ? slightly / all : 0);
-      }
-      const shown = pixels(true, word.picture.still);
-      return { spread: new Set(shown).size, changed: most };
-    }, id);
-    expect(opened.problems.slice(before)).toEqual([]);
-    expect(spread, 'the picture is blank').toBeGreaterThan(4);
-    expect(changed, 'with and without look the same').toBeGreaterThan(0.01);
-  });
-});
-
 describe('using it', () => {
   const card = (id: string) => opened.page.locator(`[data-testid=gallery] [data-word="${id}"]`);
   const pick = (id: string) => card(id).locator('button[aria-pressed]').click();

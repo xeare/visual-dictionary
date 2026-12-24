@@ -26,20 +26,23 @@ export default defineWord({
     glsl: onStudioFloor(/* glsl */ `
 vec3 backdrop = vec3(.13, .2, .22);
 vec3 local(vec3 p) { p.y -= .76; p.xz *= turn(.32); p.yz *= turn(.62); return p; }
-float shape(vec3 p) { return box(local(p), vec3(1.08, .86, .045), .03); }
 float tread(vec2 q) {
-  vec2 u = q / .215 + .5, cell = floor(u), f = fract(u) - .5;
+  if (max(abs(q.x) - 1.012, abs(q.y) - .759) > 0.) return 0.;
+  vec2 u = q / .253, cell = floor(u), f = fract(u) - .5;
   f *= turn(mod(cell.x + cell.y, 2.) < .5 ? PI / 4. : -PI / 4.);
-  return smoothstep(1., .45, abs(f.y) / .17 + f.x * f.x / .3);
+  float in_ = max(1. - abs(f.y) / .2 - f.x * f.x / .24, 0.);
+  return in_ * (2. - in_);
+}
+float shape(vec3 p) {
+  vec3 q = local(p);
+  float d = box(q, vec3(1.08, .86, .045), .03);
+  return on > .5 && d < .08 && q.z > 0. ? (d - .03 * tread(q.xy)) * .6 : d;
 }
 Material material(vec3 p, inout vec3 n) {
-  vec3 q = local(p);
-  float face = on * step(.03, q.z) * step(max(abs(q.x) - .967, abs(q.y) - .752), 0.), h = tread(q.xy) * face;
-  vec3 slope = vec3(tread(q.xy + vec2(.004, 0.)) * face - h, tread(q.xy + vec2(0., .004)) * face - h, 0.) / .004;
-  slope.yz *= turn(-.62);
-  slope.xz *= turn(-.32);
-  n = normalize(n - slope * .03);
-  return Material(mix(vec3(.2, .21, .23), vec3(.72, .74, .77), h), .7, .4, vec3(0.), 0., 1.);
+  vec2 q = local(p).xy;
+  // Worn bright on top, with a shadow on the side away from the light.
+  float bar = on * smoothstep(0., .5, tread(q)), shade = on * max(tread(q + vec2(-.03, .03)), tread(q + vec2(-.015, .015))) * (1. - bar);
+  return Material(mix(vec3(.2, .21, .23) * (1. - .8 * shade), vec3(.6, .62, .65), bar), .35, .45, vec3(0.), 0., 1. - .7 * shade);
 }
 `),
   },

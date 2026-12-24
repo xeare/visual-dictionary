@@ -5,7 +5,7 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { categories } from '../src/words/categories';
-import { openPage } from './open-page';
+import { openPages } from './open-page';
 import { cards, fingerprints, manifestFile, refs, savedFingerprints } from './reference-files';
 
 await mkdir(refs, { recursive: true });
@@ -19,42 +19,50 @@ const missingOrChanged = (fileOf: (id: string) => URL) =>
 const stale = missingOrChanged(imageOf);
 const staleCards = missingOrChanged(cardOf);
 
-const { page, problems, close } = await openPage();
+const pages = await openPages(Math.max(stale.length, staleCards.length));
 try {
-  const words = await page.evaluate(() =>
-    window.visualDictionary.words.map(({ id, name, summary, ask, category }) => ({
-      id,
-      name,
-      summary,
-      ask,
-      category,
-    })),
+  const words = await pages.use(({ page }) =>
+    page.evaluate(() =>
+      window.visualDictionary.words.map(({ id, name, summary, ask, category }) => ({
+        id,
+        name,
+        summary,
+        ask,
+        category,
+      })),
+    ),
   );
-  for (const id of stale) {
-    const png = await page.evaluate(async (wanted) => {
-      const { words, drawReferenceSheet } = window.visualDictionary;
-      const word = words.find((candidate) => candidate.id === wanted);
-      if (!word)
-        throw new Error(
-          `"${wanted}" is not in the built page. Run "npm run build", not just "npm run refs".`,
-        );
-      return (await drawReferenceSheet(word)).toDataURL('image/png').split(',')[1]!;
-    }, id);
+  const drawImage = async (id: string) => {
+    const png = await pages.use(({ page }) =>
+      page.evaluate(async (wanted) => {
+        const { words, drawReferenceSheet } = window.visualDictionary;
+        const word = words.find((candidate) => candidate.id === wanted);
+        if (!word)
+          throw new Error(
+            `"${wanted}" is not in the built page. Run "npm run build", not just "npm run refs".`,
+          );
+        return (await drawReferenceSheet(word)).toDataURL('image/png').split(',')[1]!;
+      }, id),
+    );
     await writeFile(imageOf(id), Buffer.from(png, 'base64'));
     console.log(`drew refs/${id}.png`);
-  }
-  for (const id of staleCards) {
-    const webp = await page.evaluate((wanted) => {
-      const { words, drawPicture } = window.visualDictionary;
-      const word = words.find((candidate) => candidate.id === wanted);
-      if (!word) throw new Error(`"${wanted}" is not in the built page. Run "npm run build".`);
-      const canvas = document.createElement('canvas');
-      [canvas.width, canvas.height] = [640, 480];
-      drawPicture(canvas, word, { time: word.picture.still, asCard: true });
-      return canvas.toDataURL('image/webp', 0.82).split(',')[1]!;
-    }, id);
+  };
+  const drawCard = async (id: string) => {
+    const webp = await pages.use(({ page }) =>
+      page.evaluate((wanted) => {
+        const { words, drawPicture } = window.visualDictionary;
+        const word = words.find((candidate) => candidate.id === wanted);
+        if (!word) throw new Error(`"${wanted}" is not in the built page. Run "npm run build".`);
+        const canvas = document.createElement('canvas');
+        [canvas.width, canvas.height] = [640, 480];
+        drawPicture(canvas, word, { time: word.picture.still, asCard: true });
+        return canvas.toDataURL('image/webp', 0.82).split(',')[1]!;
+      }, id),
+    );
     await writeFile(cardOf(id), Buffer.from(webp, 'base64'));
-  }
+  };
+  await Promise.all([...stale.map(drawImage), ...staleCards.map(drawCard)]);
+  const problems = pages.problems();
   if (problems.length) throw new Error(`The page reported problems:\n${problems.join('\n')}`);
 
   for (const [folder, name, ending] of [
@@ -89,5 +97,5 @@ try {
     `${words.length} words, ${stale.length} reference images and ${staleCards.length} card images drawn`,
   );
 } finally {
-  await close();
+  await pages.close();
 }

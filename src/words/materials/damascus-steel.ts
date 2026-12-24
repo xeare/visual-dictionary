@@ -22,10 +22,10 @@ export default defineWord({
     still: 0,
     glsl: onStudioFloor(/* glsl */ `
 vec3 backdrop = vec3(.2, .24, .1);
-vec3 local(vec3 p) { p -= vec3(.2, .03, 0.); p.xy *= turn(-.24); p.xz *= turn(.12); return p; }
-float edgeAt(float y) { return -.3 + .74 * sqrt(clamp(y / 1.05, 0., 1.)); }
+vec3 local(vec3 p) { p -= vec3(.08, .03, 0.); p.xy *= turn(-.24); p.xz *= turn(.12); return p; }
+float edgeAt(float y) { return -.3 + .95 * sqrt(clamp(y / 1.05, 0., 1.)); }
 float blade(vec3 q) {
-  float thick = .055 * clamp((edgeAt(q.y) - q.x) / .5, 0., 1.);
+  float thick = .055 * clamp((edgeAt(q.y) - q.x) / .6, 0., 1.);
   return max(max(-.3 - q.x, (q.x - edgeAt(q.y)) * .6), max(max(q.y - 1.2, -q.y), abs(q.z) - thick));
 }
 float handle(vec3 q) { return box(q - vec3(-.1, 1.46, 0.), vec3(.115, .28, .075), .05); }
@@ -41,11 +41,15 @@ Material material(vec3 p, inout vec3 n) {
     if (handle(q) < board(p)) return Material(vec3(.05, .02, .012), 0., .35, vec3(0.), .3, 1.);
     return Material(mix(vec3(.42, .2, .075), vec3(.55, .3, .13), grain), 0., .6, vec3(0.), 0., 1.);
   }
-  vec2 u = q.xy + .1 * (vec2(noise(q.xy * 5.), noise(q.xy * 5. + 9.)) - .5);
-  float v = noise(u * vec2(3.4, 2.5) + 1.7) * 13. + noise(u * 8. + 5.) * 2.4 + u.x * 9.;
-  float line = smoothstep(-.35, .35, sin(v * 6.2832));
+  // Many thin layers, each its own grey, bent by the hammer and cut through at a shallow angle.
+  vec2 u = q.xy + .09 * (vec2(noise(q.xy * 4.), noise(q.xy * 4. + 9.)) - .5);
+  float v = noise(u * vec2(3., 1.9) + 1.7) * 19. + noise(u * vec2(9., 6.) + 5.) * 3.2 + u.x * 15.;
+  float k = floor(v), f = fract(v);
+  float tone = mix(hash(vec2(k - 1., 7.)), hash(vec2(k, 7.)), smoothstep(0., .25, f));
+  float etched = smoothstep(.3, .12, abs(f - .15)) * .5;
+  float line = clamp(tone * 1.1 - etched, 0., 1.);
   float bevel = smoothstep(.09, .075, edgeAt(q.y) - q.x);
-  vec3 steel = mix(vec3(.52, .54, .57), mix(vec3(.1, .105, .115), vec3(.72, .74, .77), line), on);
+  vec3 steel = mix(vec3(.52, .54, .57), mix(vec3(.13, .135, .145), vec3(.78, .8, .83), line), on);
   return Material(mix(steel, vec3(.85, .87, .9), bevel), .5, .32, vec3(0.), 0., 1.);
 }
 `),

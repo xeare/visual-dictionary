@@ -1,3 +1,4 @@
+import { availableParallelism } from 'node:os';
 import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright-core';
 
 export const project = new URL('../', import.meta.url);
@@ -41,4 +42,40 @@ export async function openPage(
   await page.goto(new URL('index.html', project).href);
   await page.waitForFunction(() => 'visualDictionary' in window);
   return { page, problems, close: () => browser.close() };
+}
+
+type OpenedPage = Awaited<ReturnType<typeof openPage>>;
+
+/**
+ * Several copies of the page, each in its own browser, for drawing many pictures at once. `use`
+ * waits for a free one and has it to itself until the work is done. Opens as many as the computer
+ * can keep busy, but never more than `most`.
+ */
+export async function openPages(most = Infinity) {
+  const count = Math.max(1, Math.min(most, 5, Math.floor(availableParallelism() / 2)));
+  const results = await Promise.allSettled(Array.from({ length: count }, () => openPage()));
+  const all = results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
+  const close = async () => void (await Promise.all(all.map((opened) => opened.close())));
+  const failed = results.find((result) => result.status === 'rejected');
+  if (failed) {
+    await close();
+    throw failed.reason;
+  }
+
+  const free = [...all];
+  const waiting: ((opened: OpenedPage) => void)[] = [];
+  return {
+    async use<T>(work: (opened: OpenedPage) => Promise<T>): Promise<T> {
+      const mine = free.pop() ?? (await new Promise<OpenedPage>((resolve) => waiting.push(resolve)));
+      try {
+        return await work(mine);
+      } finally {
+        const next = waiting.shift();
+        if (next) next(mine);
+        else free.push(mine);
+      }
+    },
+    problems: () => all.flatMap(({ problems }) => problems),
+    close,
+  };
 }
