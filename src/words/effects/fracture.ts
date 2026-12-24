@@ -67,6 +67,7 @@ export default defineWord({
     'kintsugi',
     'armor-break',
     'frozen-solid',
+    'cracked-mud',
   ],
   order: 100,
   picture: {

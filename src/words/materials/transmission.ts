@@ -20,6 +20,7 @@ export default defineWord({
     'ice-and-frost',
     'dispersion',
     'frosted-glass',
+    'inclusions',
   ],
   order: 110,
   picture: {

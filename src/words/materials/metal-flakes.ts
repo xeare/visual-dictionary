@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'car paint sparkle glitter glittery sparkly metallic paint nail polish candy paint shimmer specks bowling ball helmet twinkle glints',
-  confusedWith: ['clear-coat', 'metallic', 'iridescence'],
+  confusedWith: ['clear-coat', 'metallic', 'iridescence', 'sequins'],
   order: 52,
   picture: {
     kind: 'painted',

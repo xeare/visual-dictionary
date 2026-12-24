@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'tiles roman byzantine tessera tesserae ravenna gaudi bathroom floor ancient stone pieces grout tiled wall ceramic squares pompeii',
-  confusedWith: ['stained-glass', 'pixel-art', 'pointillism'],
+  confusedWith: ['stained-glass', 'pixel-art', 'pointillism', 'terrazzo'],
   order: 75.5,
   picture: {
     kind: 'scene',

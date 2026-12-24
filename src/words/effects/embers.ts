@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'floating sparks orange dots campfire bonfire ash glowing specks drifting up fireflies lava forge burning air cozy hell volcano',
-  confusedWith: ['particles', 'smoke-and-fire'],
+  confusedWith: ['particles', 'smoke-and-fire', 'charring'],
   order: 23,
   picture: {
     kind: 'painted',

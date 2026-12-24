@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Scratches spread evenly everywhere', 'A perfect bright outline on every edge'],
   searches:
     'worn chipped paint scratched used old weathered corners rusty metal crate new brand new clean plastic',
-  confusedWith: ['grime', 'bevel', 'decals', 'rust'],
+  confusedWith: ['grime', 'bevel', 'decals', 'rust', 'peeling-paint'],
   order: 200,
   picture: {
     kind: 'painted',

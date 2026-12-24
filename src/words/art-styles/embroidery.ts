@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'stitch stitched sewn sewing needlework thread satin stitch cross stitch hoop patch cloth fabric linen flowers handmade craft textile tapestry',
-  confusedWith: ['knitted-look', 'felt', 'cloth'],
+  confusedWith: ['knitted-look', 'felt', 'cloth', 'fabric-weave', 'quilting'],
   order: 45,
   picture: {
     kind: 'painted',

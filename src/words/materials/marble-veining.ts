@@ -16,7 +16,14 @@ export default defineWord({
   ],
   searches:
     'marbled stone countertop carrara kitchen bathroom statue luxury polished rock veins lines swirls palace floor temple column',
-  confusedWith: ['wood-grain', 'kintsugi', 'subsurface-scattering'],
+  confusedWith: [
+    'wood-grain',
+    'kintsugi',
+    'subsurface-scattering',
+    'crackle-glaze',
+    'banded-agate',
+    'terrazzo',
+  ],
   order: 184,
   picture: {
     kind: 'painted',

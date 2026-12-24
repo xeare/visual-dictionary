@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'gold cracks golden veins repaired broken bowl pottery ceramic japanese mended healed seams kintsukuroi glowing cracks vase cup',
-  confusedWith: ['marble-veining', 'fracture', 'decals'],
+  confusedWith: ['marble-veining', 'fracture', 'decals', 'crackle-glaze', 'gold-leaf'],
   order: 192,
   picture: {
     kind: 'painted',

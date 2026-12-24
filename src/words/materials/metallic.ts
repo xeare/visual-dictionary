@@ -11,7 +11,16 @@ export default defineWord({
   wrong: ['Flat gray or yellow paint that is meant to be metal', 'White highlights on a gold object'],
   searches:
     'metal gold golden copper steel silver chrome brass iron shiny reflective plastic looking metalness',
-  confusedWith: ['roughness', 'fresnel', 'mirror-reflections', 'steampunk', 'hammered-metal', 'metal-flakes'],
+  confusedWith: [
+    'roughness',
+    'fresnel',
+    'mirror-reflections',
+    'steampunk',
+    'hammered-metal',
+    'metal-flakes',
+    'heat-tint',
+    'gold-leaf',
+  ],
   order: 10,
   picture: {
     kind: 'painted',

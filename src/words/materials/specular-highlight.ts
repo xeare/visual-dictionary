@@ -10,7 +10,7 @@ export default defineWord({
   right: ['One bright spot facing the light', 'It slides as the camera moves'],
   wrong: ['A white blob painted on that never moves', 'Highlights on the shaded side'],
   searches: 'shiny spot white dot gloss glint sparkle eye shine highlight lifeless flat chalky dead specular',
-  confusedWith: ['roughness', 'clear-coat', 'fresnel'],
+  confusedWith: ['roughness', 'clear-coat', 'fresnel', 'chatoyancy'],
   order: 30,
   picture: {
     kind: 'painted',

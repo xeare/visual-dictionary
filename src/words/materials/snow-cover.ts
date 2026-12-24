@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Everything tinted white', 'Snow on walls and undersides'],
   searches:
     'snowy winter frost white roof rooftop covered mountain christmas cold settled accumulation frozen',
-  confusedWith: ['moss', 'snowfall', 'ice-and-frost'],
+  confusedWith: ['moss', 'snowfall', 'ice-and-frost', 'dust-layer'],
   order: 230,
   picture: {
     kind: 'painted',
