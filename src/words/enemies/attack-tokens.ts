@@ -1,91 +1,7 @@
 import { defineWord } from '../../dictionary/word';
 import { drawBurst } from '../../pictures/fight';
 import type { Pen } from '../../pictures/picture';
-
-/** Someone seen from above: a round body with a snout and eyes that show which way they face. */
-function drawFromAbove(
-  { c, limb }: Pen,
-  x: number,
-  y: number,
-  facing: number,
-  { size = 40, color = '#ffc93c', alpha = 1, hurt = false, held = 0, swing = 0.5 } = {},
-) {
-  c.save();
-  c.globalAlpha = alpha;
-  c.translate(x, y);
-  if (alpha === 1) {
-    c.fillStyle = '#0004';
-    c.beginPath();
-    c.arc(size * 0.14, size * 0.24, size * 1.02, 0, 7);
-    c.fill();
-  }
-  c.rotate(facing);
-  if (held) {
-    c.save();
-    c.translate(size * 0.45, size * 0.8);
-    c.rotate(swing);
-    limb(
-      [
-        [0, 0],
-        [held, 0],
-      ],
-      size * 0.27,
-      '#eef4f7',
-    );
-    limb(
-      [
-        [0, 0],
-        [1, 0],
-      ],
-      size * 0.5,
-      color,
-    );
-    c.restore();
-  }
-  c.fillStyle = color;
-  c.beginPath();
-  c.arc(0, 0, size, 0.72, -0.72);
-  c.lineTo(size * 1.42, 0);
-  c.fill();
-  for (const side of [-1, 1]) {
-    if (hurt) {
-      const [ex, ey] = [size * 0.52, side * size * 0.4];
-      const r = size * 0.17;
-      limb(
-        [
-          [ex - r, ey - r],
-          [ex + r, ey + r],
-        ],
-        size * 0.1,
-        '#17130f',
-      );
-      limb(
-        [
-          [ex - r, ey + r],
-          [ex + r, ey - r],
-        ],
-        size * 0.1,
-        '#17130f',
-      );
-      continue;
-    }
-    c.fillStyle = '#fff';
-    c.beginPath();
-    c.arc(size * 0.5, side * size * 0.4, size * 0.27, 0, 7);
-    c.fill();
-    c.fillStyle = '#17130f';
-    c.beginPath();
-    c.arc(size * 0.6, side * size * 0.38, size * 0.15, 0, 7);
-    c.fill();
-  }
-  c.restore();
-}
-
-function drawTiles({ c }: Pen) {
-  c.fillStyle = '#ffffff0b';
-  for (let i = -8; i < 18; i++)
-    for (let j = -8; j < 14; j++) if ((i + j) % 2) c.fillRect(i * 76, j * 76 - 6, 76, 76);
-}
+import { drawFromAbove, drawTiles } from '../../pictures/top-down';
 
 const [middleX, middleY, ring, turnLasts] = [380, 260, 196, 1.8];
 
@@ -132,7 +48,7 @@ export default defineWord({
   ],
   searches:
     'kung fu circle battle circle everyone attacks at once take turns surrounded mob group fight unfair gang up crowd enemies wait one at a time slots',
-  confusedWith: ['circle-strafing', 'flocking'],
+  confusedWith: ['circle-strafing', 'flocking', 'flanking'],
   order: 20,
   picture: {
     kind: 'motion',

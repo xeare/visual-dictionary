@@ -18,7 +18,7 @@ export default defineWord({
   ],
   searches:
     'teleport gate doorway stargate rift dimension warp other world hole swirl vortex entrance rick and morty level exit travel',
-  confusedWith: ['mirror-reflections', 'magic-circle', 'energy-shield'],
+  confusedWith: ['mirror-reflections', 'magic-circle', 'energy-shield', 'iris-wipe'],
   order: 139,
   picture: {
     kind: 'painted',

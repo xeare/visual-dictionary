@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Orange blobs floating straight up', 'Flames looping in a visible pattern'],
   searches:
     'campfire flame burning fire torch explosion smoke simulation candle bonfire volumetric embers blaze burn',
-  confusedWith: ['flipbook', 'dissolve', 'particles', 'lava-flow', 'embers'],
+  confusedWith: ['flipbook', 'dissolve', 'particles', 'lava-flow', 'embers', 'tornado'],
   order: 80,
   picture: {
     kind: 'painted',

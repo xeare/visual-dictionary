@@ -58,7 +58,7 @@ Use `setting` for anything both versions need, such as night for a glow. Use `op
 - Draw from `time` alone. Never keep anything between calls: pictures are paused, slowed and drawn at single moments.
 - It must read when paused. Leave faint traces of where things were or will be, with `alpha`, when `on` is true.
 - When speed is the point, include a rest, so the picture shows both fast and still (see `effects/motion-blur.ts`).
-- Anyone who fights, dodges or holds a sword comes from `fight.ts`: named stances, blending between them, and bursts for the moment of contact. Other people come from `figure.ts`. Falling, draping and pouring come from `simulation.ts`, which works everything out once so any moment can still be drawn. If you can write the movement as a formula instead, do.
+- Anyone who fights, dodges or holds a sword comes from `fight.ts`: named stances, blending between them, and bursts for the moment of contact. Other people come from `figure.ts`, and anyone seen from above from `top-down.ts`. Falling, draping and pouring come from `simulation.ts`, which works everything out once so any moment can still be drawn. If you can write the movement as a formula instead, do.
 - `still` is the one most telling moment. `frames` are the five that tell the story: before, the key moments, after. Put them close together around the thing that matters.
 
 **What the browser cannot show honestly**, such as a realistic face or a crowd: say so, and ask the user before adding a rough version.
@@ -79,12 +79,12 @@ If any answer is no, change the picture and look again. Exaggerate: a textbook e
 ## Remove a word
 
 1. Delete `src/words/<category>/<id>.ts`.
-2. Remove its id from every `confusedWith` (search `src/words` for `'<id>'`), and drop mentions of it in `wrong`. If that leaves a word with no look-alike, give it another real one.
+2. Remove its id from every `confusedWith` (search `src/words` for `'<id>'`), and drop mentions of it in `wrong`. If that leaves a word with no look-alike, give it another real one. If a starter set in `src/dictionary/recipes.ts` uses it, replace it there.
 3. Run `npm run check`. The build deletes the unused images from `refs/` and `cards/`; if it says it could not, tell the user which files to delete.
 
 ## Change a word
 
-Edit its file, then follow "Build and check" and "Judge the picture". To rename one, rename the file to match the new name and update every `confusedWith` that used the old id.
+Edit its file, then follow "Build and check" and "Judge the picture". To rename one, rename the file to match the new name and update every `confusedWith` and every starter set in `src/dictionary/recipes.ts` that used the old id.
 
 ## When you are done
 

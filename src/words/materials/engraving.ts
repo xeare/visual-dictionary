@@ -11,7 +11,7 @@ export default defineWord({
   wrong: ['Raised ornament standing off the surface', 'Flat printed lines with no depth', 'Random scratches'],
   searches:
     'engraved etched carved filigree scrollwork ornate pocket watch gun ring silver decoration pattern inscription runes jewelry floral',
-  confusedWith: ['damascus-steel', 'normal-map', 'decals'],
+  confusedWith: ['damascus-steel', 'normal-map', 'decals', 'panel-lines'],
   order: 144,
   picture: {
     kind: 'painted',

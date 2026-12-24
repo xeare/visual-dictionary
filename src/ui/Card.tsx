@@ -1,4 +1,6 @@
+import { Check, Plus } from 'lucide-react';
 import { memo } from 'react';
+import { Button } from '@/components/ui/button';
 import { requestFor } from '@/dictionary/request';
 import type { Word } from '@/dictionary/word';
 import { cn } from '@/lib/utils';
@@ -12,10 +14,13 @@ interface Props {
   word: Word;
   isSelected: boolean;
   onSelect: (id: string) => void;
+  /** Picked to be asked for together with others. */
+  isPicked: boolean;
+  onPick: (id: string) => void;
 }
 
-/** A picture with its word. The button that selects it covers the card; Copy sits on top of that. */
-export const Card = memo(function Card({ word, isSelected, onSelect }: Props) {
+/** A picture with its word. The button that selects it covers the card; Add and Copy sit on top of that. */
+export const Card = memo(function Card({ word, isSelected, onSelect, isPicked, onPick }: Props) {
   return (
     <div
       data-word={word.id}
@@ -54,6 +59,19 @@ export const Card = memo(function Card({ word, isSelected, onSelect }: Props) {
         onClick={() => onSelect(word.id)}
         className="focus-visible:ring-ring absolute inset-0 rounded-lg outline-none focus-visible:ring-4 focus-visible:ring-inset"
       />
+      {/* Without a mouse there is no hover, so there it only marks a card picked on the word's own page. */}
+      <Button
+        size="icon-sm"
+        aria-label={isPicked ? `Remove ${word.name} from picked words` : `Add ${word.name} to picked words`}
+        title={isPicked ? 'Remove from picked words' : 'Add to picked words'}
+        onClick={() => onPick(word.id)}
+        className={cn(
+          'absolute top-1.5 left-1.5 size-7 focus-visible:opacity-100 [@media(hover:none)]:pointer-events-none',
+          !isPicked && 'opacity-0 group-hover:opacity-100 [@media(hover:none)]:hidden',
+        )}
+      >
+        {isPicked ? <Check /> : <Plus />}
+      </Button>
       <CopyButton
         size="sm"
         aria-label={`Copy ${word.name}`}

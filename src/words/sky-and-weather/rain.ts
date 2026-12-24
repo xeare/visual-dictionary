@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Thick white lines falling straight down', 'Rain falling indoors or passing through roofs'],
   searches:
     'raining storm drops downpour wet weather splash drizzle thunderstorm monsoon falling water umbrella',
-  confusedWith: ['snowfall', 'wetness', 'particles', 'water-droplets'],
+  confusedWith: ['snowfall', 'wetness', 'particles', 'water-droplets', 'lightning-storm', 'rainbow'],
   order: 60,
   picture: {
     kind: 'painted',

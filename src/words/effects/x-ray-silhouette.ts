@@ -18,7 +18,14 @@ export default defineWord({
   ],
   searches:
     'see through walls behind building hidden character occluded wallhack outline player lost behind tree roof top down camera blocked',
-  confusedWith: ['silhouette', 'outline-highlight', 'dithered-fade', 'readable-silhouette', 'hologram'],
+  confusedWith: [
+    'silhouette',
+    'outline-highlight',
+    'dithered-fade',
+    'readable-silhouette',
+    'hologram',
+    'cutaway',
+  ],
   order: 148,
   picture: {
     kind: 'motion',

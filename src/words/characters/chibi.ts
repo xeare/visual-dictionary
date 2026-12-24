@@ -124,7 +124,7 @@ export default defineWord({
   ],
   searches:
     'super deformed sd big head small body cute anime mini character bobblehead funko nendoroid stubby kawaii childlike proportions heads tall cartoon tiny',
-  confusedWith: ['shape-language', 'readable-silhouette'],
+  confusedWith: ['shape-language', 'readable-silhouette', 'exaggerated-proportions'],
   order: 90,
   picture: {
     kind: 'motion',

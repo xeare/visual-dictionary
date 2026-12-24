@@ -4,7 +4,9 @@ import { categories } from '@/dictionary/dictionary';
 import type { Word } from '@/dictionary/word';
 import { Card } from './Card';
 import { CategoryHeader } from './CategoryHeader';
+import { Recipes } from './Recipes';
 import type { CategoryFilter } from './use-category-filter';
+import type { Combination } from './use-combination';
 
 interface Props {
   area: RefObject<HTMLDivElement | null>;
@@ -15,9 +17,21 @@ interface Props {
   columns: number;
   selected: string | undefined;
   onSelect: (id: string) => void;
+  combination: Combination;
+  recipesStartOpen: boolean;
 }
 
-export function Gallery({ area, found, query, filter, columns, selected, onSelect }: Props) {
+export function Gallery({
+  area,
+  found,
+  query,
+  filter,
+  columns,
+  selected,
+  onSelect,
+  combination,
+  recipesStartOpen,
+}: Props) {
   // Closing the others can leave the only open one far down the list.
   const only = categories.find(({ id }) => filter.isOnly(id))?.id;
   useLayoutEffect(() => {
@@ -30,7 +44,14 @@ export function Gallery({ area, found, query, filter, columns, selected, onSelec
   const grid = (words: Word[]) => (
     <div className="grid gap-2.5 p-1" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
       {words.map((word) => (
-        <Card key={word.id} word={word} isSelected={word.id === selected} onSelect={onSelect} />
+        <Card
+          key={word.id}
+          word={word}
+          isSelected={word.id === selected}
+          onSelect={onSelect}
+          isPicked={combination.has(word.id)}
+          onPick={combination.toggle}
+        />
       ))}
     </div>
   );
@@ -38,9 +59,11 @@ export function Gallery({ area, found, query, filter, columns, selected, onSelec
   return (
     <div
       ref={area}
+      tabIndex={-1}
       data-testid="gallery"
-      className="min-h-0 flex-1 space-y-2 phone:px-2 overflow-y-auto px-4 pb-4 [overflow-anchor:none]"
+      className="min-h-0 flex-1 space-y-2 phone:px-2 overflow-y-auto px-4 pb-4 outline-none [overflow-anchor:none]"
     >
+      {!found && !only && <Recipes combination={combination} startsOpen={recipesStartOpen} />}
       {found ? (
         <section className="bg-card rounded-lg border p-1.5">
           <h2 className="px-2 py-2 text-lg font-bold">

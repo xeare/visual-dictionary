@@ -9,7 +9,9 @@ import { Gallery } from './Gallery';
 import { PlaybackControls } from './PlaybackControls';
 import { Sidebar } from './Sidebar';
 import { Toolbar } from './Toolbar';
+import { Tray } from './Tray';
 import { useCategoryFilter } from './use-category-filter';
+import { useCombination } from './use-combination';
 import { usePhone } from './use-phone';
 import { usePlayback } from './use-playback';
 import { useSelection } from './use-selection';
@@ -21,6 +23,7 @@ export function App() {
   const { selected, select, toggle } = useSelection(phone);
   const [query, setQuery] = useState('');
   const filter = useCategoryFilter();
+  const combination = useCombination();
   const playback = usePlayback();
   const area = useRef<HTMLDivElement>(null);
   const searchBox = useRef<HTMLInputElement>(null);
@@ -75,7 +78,15 @@ export function App() {
   }
 
   const controls = <PlaybackControls playback={playback} />;
-  const detail = word && <Detail key={word.id} word={word} onOpen={open} />;
+  const detail = word && (
+    <Detail
+      key={word.id}
+      word={word}
+      onOpen={open}
+      isPicked={combination.has(word.id)}
+      onPick={combination.toggle}
+    />
+  );
 
   return (
     <div data-phone={phone || undefined} className="h-full">
@@ -118,7 +129,10 @@ export function App() {
               // On a phone the word's own page plays the picture, so the card behind it need not.
               selected={phone ? undefined : selected}
               onSelect={toggle}
+              combination={combination}
+              recipesStartOpen={!phone}
             />
+            <Tray combination={combination} onOpen={open} gallery={area} />
           </ResizablePanel>
           {!phone && (
             <>

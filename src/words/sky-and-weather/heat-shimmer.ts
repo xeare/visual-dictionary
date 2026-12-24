@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The entire screen wobbling, like being underwater', 'Large, slow waves'],
   searches:
     'heat haze wave distortion desert road mirage hot air fire wobble summer jet engine refraction wavy',
-  confusedWith: ['lens-distortion', 'refraction', 'underwater-fog'],
+  confusedWith: ['lens-distortion', 'refraction', 'underwater-fog', 'sandstorm'],
   order: 90,
   picture: {
     kind: 'painted',

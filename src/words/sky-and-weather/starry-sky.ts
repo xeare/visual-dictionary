@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Evenly spaced dots of the same size', 'Stars showing in front of the moon or clouds'],
   searches:
     'stars night sky milky way galaxy space twinkle constellation nebula empty black sky cosmos camping',
-  confusedWith: ['moonlight', 'particles'],
+  confusedWith: ['moonlight', 'particles', 'aurora'],
   order: 50,
   picture: {
     kind: 'painted',

@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'selected selection border glow around item pick up loot interact usable hover target lock chest highlight which object can i use',
-  confusedWith: ['line-art', 'rim-light', 'aura', 'x-ray-silhouette'],
+  confusedWith: ['line-art', 'rim-light', 'aura', 'x-ray-silhouette', 'button-states'],
   order: 145,
   picture: {
     kind: 'painted',

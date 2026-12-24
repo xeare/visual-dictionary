@@ -136,7 +136,7 @@ export default defineWord({
   ],
   searches:
     'lego legos building blocks plastic studs duplo brick built toy construction minifigure shiny toys kids interlocking',
-  confusedWith: ['voxel', 'miniature-look', 'claymation'],
+  confusedWith: ['voxel', 'miniature-look', 'claymation', 'modular-pieces'],
   order: 41,
   picture: {
     kind: 'scene',

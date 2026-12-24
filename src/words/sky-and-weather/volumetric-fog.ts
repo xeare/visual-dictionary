@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Fog that stays the same gray next to a bright lamp', 'Hard, solid-looking cones'],
   searches:
     'light beams mist street lamp glow cone foggy night silent hill horror thick air smoke atmosphere headlights',
-  confusedWith: ['height-fog', 'god-rays', 'distance-fog', 'light-beam'],
+  confusedWith: ['height-fog', 'god-rays', 'distance-fog', 'light-beam', 'sandstorm'],
   order: 30,
   picture: {
     kind: 'painted',

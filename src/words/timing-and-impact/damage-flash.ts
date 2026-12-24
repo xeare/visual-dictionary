@@ -13,8 +13,8 @@ export default defineWord({
     'Edges that are always darker (that is a vignette)',
   ],
   searches:
-    'red screen border hurt vignette hit indicator got hit taking damage bloody edges ouch first person shooter pain health loss warning',
-  confusedWith: ['vignette', 'hit-flash'],
+    'red screen border hurt damage vignette hit indicator got hit taking damage bloody edges ouch first person shooter pain health loss warning',
+  confusedWith: ['vignette', 'hit-flash', 'low-health-warning'],
   order: 50,
   picture: {
     kind: 'motion',

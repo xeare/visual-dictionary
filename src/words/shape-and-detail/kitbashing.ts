@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Detail spread evenly everywhere', 'Parts floating off the surface'],
   searches:
     'spaceship sci fi greeble greebles machine detail star wars parts panels pipes mech robot modular reuse assets',
-  confusedWith: ['set-dressing', 'displacement'],
+  confusedWith: ['set-dressing', 'displacement', 'greebles', 'modular-pieces'],
   order: 60,
   picture: {
     kind: 'painted',

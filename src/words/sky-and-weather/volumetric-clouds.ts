@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Flat clouds that look printed on the sky', 'Hard, solid edges like cotton balls'],
   searches:
     'clouds 3d fluffy sky fly through realistic puffy flight sim cumulus storm painted sky flat skybox',
-  confusedWith: ['cloud-shadows', 'volumetric-fog'],
+  confusedWith: ['cloud-shadows', 'volumetric-fog', 'overcast-light', 'sea-of-clouds'],
   order: 40,
   picture: {
     kind: 'painted',

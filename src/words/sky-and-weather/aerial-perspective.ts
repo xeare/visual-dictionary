@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['A wall of flat gray (that is distance fog)', 'Far mountains as crisp and dark as near ones'],
   searches:
     'mountains distance blue haze faded depth landscape far away hills atmosphere atmospheric perspective layers open world',
-  confusedWith: ['distance-fog', 'height-fog', 'depth-layering'],
+  confusedWith: ['distance-fog', 'height-fog', 'depth-layering', 'sea-of-clouds'],
   order: 10,
   picture: {
     kind: 'painted',

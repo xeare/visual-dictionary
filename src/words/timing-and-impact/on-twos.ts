@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The whole game stuttering', 'Blending between the poses'],
   searches:
     'choppy stop motion hand drawn anime spiderverse spider-verse stepped frames low framerate stutter crisp claymation',
-  confusedWith: ['hit-stop', 'slow-motion', 'held-pose', 'jitter', 'claymation'],
+  confusedWith: ['hit-stop', 'slow-motion', 'held-pose', 'jitter', 'claymation', 'typewriter-text'],
   order: 10,
   picture: {
     kind: 'motion',

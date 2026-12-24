@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'fake night blue filter dark daytime to nighttime western movie american night cheap night shot in day tint',
-  confusedWith: ['moonlight', 'color-grading', 'color-temperature'],
+  confusedWith: ['moonlight', 'color-grading', 'color-temperature', 'day-night-cycle'],
   order: 22,
   picture: {
     kind: 'painted',

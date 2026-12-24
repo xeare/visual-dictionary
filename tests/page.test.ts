@@ -85,6 +85,83 @@ describe('using it', () => {
     expect(types).toContain('image/png');
   });
 
+  const tray = () => opened.page.getByRole('region', { name: 'Picked words' });
+  const add = async (id: string, name: string) => {
+    await card(id).hover();
+    await card(id)
+      .getByRole('button', { name: `Add ${name} to picked words` })
+      .click();
+  };
+
+  it('combines picked cards into one request, and remembers them', async () => {
+    const { page } = opened;
+    expect(await tray().count()).toBe(0);
+    await add('overshoot', 'Overshoot');
+    await add('bloom', 'Bloom');
+    expect(await title(), 'picking a card does not select it').not.toBe('Bloom');
+    await page.reload();
+    await tray().getByRole('button', { name: 'Copy all 2' }).click();
+    const ask = (id: string) => words.find((word) => word.id === id)!.ask;
+    await expect.poll(clipboard).toContain(`1. ${ask('overshoot')}\nReference image: `);
+    expect(await clipboard()).toContain(`2. ${ask('bloom')}\nReference image: `);
+    await tray().getByRole('button', { name: 'Remove Overshoot' }).click();
+    expect(await tray().getByRole('listitem').allTextContents()).toEqual(['Bloom']);
+    await tray().getByRole('button', { name: 'Clear' }).click();
+    expect(await tray().count()).toBe(0);
+  });
+
+  it('adds a starter set to what is picked, and takes it out again', async () => {
+    const { page } = opened;
+    const set = page.getByRole('button', { name: 'Anime action' });
+    await add('bloom', 'Bloom');
+    await set.click();
+    expect(await tray().getByRole('listitem').allTextContents()).toEqual([
+      'Bloom',
+      'Cel shading',
+      'Speed lines',
+      'Smear frame',
+      'Impact frame',
+      'Hit stop',
+    ]);
+    await set.click();
+    expect(await tray().getByRole('listitem').allTextContents()).toEqual(['Bloom']);
+  });
+
+  it('keeps words that another chosen set still needs', async () => {
+    const set = (name: string) => opened.page.getByRole('button', { name });
+    await set('Cozy farm game').click();
+    const farm = await tray().getByRole('listitem').allTextContents();
+    await set('Storybook').click();
+    await set('Storybook').click();
+    expect(farm).toContain('Pastel palette');
+    expect(await tray().getByRole('listitem').allTextContents()).toEqual(farm);
+  });
+
+  it('keeps the keyboard focus when picked words are taken out', async () => {
+    const focused = () =>
+      opened.page.evaluate(
+        () =>
+          document.activeElement!.getAttribute('aria-label') ??
+          document.activeElement!.getAttribute('data-testid'),
+      );
+    await add('bloom', 'Bloom');
+    await add('trail', 'Trail');
+    await tray().getByRole('button', { name: 'Remove Bloom' }).click();
+    expect(await focused()).toBe('Picked words');
+    await tray().getByRole('button', { name: 'Clear' }).click();
+    expect(await focused()).toBe('gallery');
+  });
+
+  it('forgets a picked word that no longer exists', async () => {
+    await opened.page.evaluate(() =>
+      localStorage.setItem('combination', JSON.stringify(['long-gone', 'bloom'])),
+    );
+    // Leaving the page would save over it, so the reload has to read it first.
+    await opened.page.reload();
+    await tray().waitFor();
+    expect(await tray().getByRole('listitem').allTextContents()).toEqual(['Bloom']);
+  });
+
   it('collapses a category on both sides and remembers it', async () => {
     const { page } = opened;
     await page.locator('nav').getByRole('button', { name: 'Lighting', exact: true }).click();

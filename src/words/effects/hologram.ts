@@ -19,7 +19,14 @@ export default defineWord({
   ],
   searches:
     'projection sci-fi blue transparent person scanlines star wars message projector ghost futuristic interface lines see through hud cyber',
-  confusedWith: ['fresnel', 'translucency', 'transmission', 'x-ray-silhouette', 'energy-shield'],
+  confusedWith: [
+    'fresnel',
+    'translucency',
+    'transmission',
+    'x-ray-silhouette',
+    'energy-shield',
+    'diegetic-interface',
+  ],
   order: 142,
   picture: {
     kind: 'painted',

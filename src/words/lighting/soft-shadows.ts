@@ -9,7 +9,7 @@ export default defineWord({
   right: ['Sharper at the feet, blurrier far away', 'Gentle contrast'],
   wrong: ['One crisp edge (that is hard shadows)', 'No shadow at all'],
   searches: 'blurry shadow shadows gentle overcast cloudy diffuse smooth studio cozy',
-  confusedWith: ['hard-shadows'],
+  confusedWith: ['hard-shadows', 'overcast-light'],
   order: 80,
   picture: {
     kind: 'scene',

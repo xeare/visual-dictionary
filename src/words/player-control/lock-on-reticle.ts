@@ -290,7 +290,14 @@ export default defineWord({
   ],
   searches:
     'target lock lock-on z-targeting souls dark souls zelda ocarina focus reticle brackets tracking enemy aim hud marker',
-  confusedWith: ['telegraphing', 'follow-camera', 'circle-strafing', 'target-magnetism'],
+  confusedWith: [
+    'telegraphing',
+    'follow-camera',
+    'circle-strafing',
+    'target-magnetism',
+    'weak-point',
+    'objective-marker',
+  ],
   order: 120,
   picture: {
     kind: 'motion',

@@ -10,7 +10,13 @@ export default defineWord({
   wrong: ['One flat grey in the shade', 'Reflections of the surroundings (that is environment lighting)'],
   searches:
     'ambient light flat shade looks flat blue on top orange underneath gradient ambient hemispheric sky light ground bounce two tone shadow side',
-  confusedWith: ['environment-lighting', 'color-bleeding', 'colored-shadows', 'ambient-occlusion'],
+  confusedWith: [
+    'environment-lighting',
+    'color-bleeding',
+    'colored-shadows',
+    'ambient-occlusion',
+    'overcast-light',
+  ],
   order: 125,
   picture: {
     kind: 'painted',

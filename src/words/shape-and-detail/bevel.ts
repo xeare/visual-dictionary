@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Razor-sharp edges with no highlight', 'Edges so round the shape looks inflated'],
   searches:
     'rounded corners soft edges chamfer sharp edges fake computer looking hard surface box blocky toy',
-  confusedWith: ['smooth-shading', 'edge-wear'],
+  confusedWith: ['smooth-shading', 'edge-wear', 'panel-lines'],
   order: 10,
   picture: {
     kind: 'painted',

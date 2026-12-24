@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Glow on every bright spot (that is bloom)', 'A flat fog'],
   searches:
     'sunbeams beams shafts light through trees volumetric foggy misty holy atmosphere atmospheric glow dusty sun',
-  confusedWith: ['rim-light', 'light-beam'],
+  confusedWith: ['rim-light', 'light-beam', 'aurora'],
   order: 50,
   picture: {
     kind: 'scene',

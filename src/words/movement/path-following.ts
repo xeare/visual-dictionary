@@ -69,7 +69,7 @@ export default defineWord({
   ],
   searches:
     'patrol route waypoints spline curve track rail road cart train guard moving platform robotic turns sharp corners cutting corner checkpoint',
-  confusedWith: ['wander', 'leading-lines'],
+  confusedWith: ['wander', 'leading-lines', 'patrol-path'],
   order: 80,
   picture: {
     kind: 'motion',

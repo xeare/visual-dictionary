@@ -13,7 +13,7 @@ export default defineWord({
   wrong: ['Brightness pumping with every small turn', 'The outdoors staying pure white'],
   searches:
     'auto exposure hdr tunnel cave exit bright blinding adjust dark room brightness eyes iris going outside',
-  confusedWith: ['tone-mapping', 'bloom', 'screen-flash', 'overexposure'],
+  confusedWith: ['tone-mapping', 'bloom', 'screen-flash', 'overexposure', 'fade-to-black'],
   order: 40,
   picture: {
     kind: 'painted',

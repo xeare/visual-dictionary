@@ -18,4 +18,5 @@ export const categories = [
   { id: 'shooting', name: 'Shooting' },
   { id: 'enemies', name: 'Enemies' },
   { id: 'effects', name: 'Effects' },
+  { id: 'interface', name: 'User interface' },
 ] as const;

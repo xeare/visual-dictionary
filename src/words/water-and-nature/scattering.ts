@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Even rows like an orchard', 'Identical copies all facing the same way'],
   searches:
     'forest trees placement random rocks foliage procedural vegetation spread grid rows natural clumps biome pcg',
-  confusedWith: ['tiling', 'set-dressing', 'terrazzo'],
+  confusedWith: ['tiling', 'set-dressing', 'terrazzo', 'big-medium-small'],
   order: 110,
   picture: {
     kind: 'painted',

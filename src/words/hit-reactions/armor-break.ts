@@ -25,7 +25,7 @@ export default defineWord({
   ],
   searches:
     'shield break armour destroyed plates fly off vulnerable exposed weak point stagger monster hunter part break crack shell helmet knocked off',
-  confusedWith: ['hyper-armor', 'fracture', 'guard-break', 'disarm'],
+  confusedWith: ['hyper-armor', 'fracture', 'guard-break', 'disarm', 'weak-point'],
   order: 107,
   picture: {
     kind: 'motion',

@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react';
+import { Check, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { findWord } from '@/dictionary/dictionary';
 import { referenceFile, referenceAddress, requestFor } from '@/dictionary/request';
@@ -11,6 +11,9 @@ import { Picture } from './Picture';
 interface Props {
   word: Word;
   onOpen: (id: string) => void;
+  /** Picked to be asked for together with others. */
+  isPicked: boolean;
+  onPick: (id: string) => void;
 }
 
 function copyImage(word: Word) {
@@ -26,7 +29,7 @@ function copyImage(word: Word) {
   return navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
 }
 
-export function Detail({ word, onOpen }: Props) {
+export function Detail({ word, onOpen, isPicked, onPick }: Props) {
   const lookAlikes = word.confusedWith.map(findWord).filter((other) => other !== undefined);
   return (
     <article className="@container phone:px-3 space-y-4 px-5 py-4">
@@ -96,6 +99,16 @@ export function Detail({ word, onOpen }: Props) {
             Copy image
           </CopyButton>
         </div>
+        <Button
+          size="lg"
+          variant={isPicked ? 'default' : 'outline'}
+          aria-pressed={isPicked}
+          className="h-11 w-full text-base font-semibold"
+          onClick={() => onPick(word.id)}
+        >
+          {isPicked ? <Check /> : <Plus />}
+          Combine with other words
+        </Button>
       </section>
 
       {(

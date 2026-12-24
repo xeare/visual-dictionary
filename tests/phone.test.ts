@@ -77,6 +77,28 @@ describe('on a phone', () => {
     expect(address()).toBe('');
   });
 
+  it('combines words picked on their own pages, and the tray fits', async () => {
+    const { page } = opened;
+    for (const id of ['bloom', 'exaggerated-proportions', 'anamorphic-flare', 'trail']) {
+      await card(id).tap();
+      await wordPage().getByRole('button', { name: 'Combine with other words' }).tap();
+      await page.goBack();
+      await expect.poll(() => wordPage().count()).toBe(0);
+    }
+    for (const [width, height] of [
+      [390, 844],
+      [320, 568],
+      [844, 390],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      expect(await tooWide()).toEqual([]);
+      const gallery = await page.locator('.overflow-y-auto[data-testid=gallery]').boundingBox();
+      expect(gallery!.height, 'room left for pictures').toBeGreaterThan(height * 0.3);
+    }
+    await page.getByRole('button', { name: 'Copy all 4' }).tap();
+    await page.getByRole('button', { name: 'Copied' }).waitFor();
+  });
+
   it('opens the word in the address, and can still get to the gallery', async () => {
     await visit('#trail');
     expect(await title()).toBe('Trail');

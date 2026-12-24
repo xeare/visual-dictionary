@@ -1,6 +1,8 @@
+import { readFile } from 'node:fs/promises';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { openPages } from '../scripts/open-page';
-import { sourcesOf } from '../scripts/reference-files';
+import { drawnPart, sourcesOf } from '../scripts/reference-files';
+import { looksTheSame } from '../scripts/same-look';
 import { words } from '../src/dictionary/dictionary';
 
 // Draws with the built index.html, like page.test.ts.
@@ -61,5 +63,46 @@ describe('what a picture is made from', () => {
     const sources = await sourcesOf('src/pictures/reference-sheet.ts');
     for (const file of ['draw', 'pen', 'stage', 'painting', 'effects', 'world'])
       expect(sources).toContain(`src/pictures/${file}.ts`);
+  });
+
+  it('leaves out only the text an image does not show', async () => {
+    const word = await readFile('src/words/lighting/bloom.ts', 'utf8');
+    const change = (field: string) =>
+      word.replaceAll('\r\n', '\n').replace(new RegExp(`^  ${field}:`, 'm'), `  ${field}: 'changed' +`);
+    const drawn = (text: string) => drawnPart(text.replaceAll('\r\n', '\n'));
+    for (const field of ['summary', 'ask', 'right', 'wrong', 'searches', 'confusedWith', 'order'])
+      expect(drawn(change(field)), field).toBe(drawn(word));
+    for (const field of ['name', 'meaning', 'picture'])
+      expect(drawn(change(field)), field).not.toBe(drawn(word));
+  });
+});
+
+describe('telling a changed picture from another browser drawing the same one', () => {
+  const [width, height] = [160, 120];
+  /** Vertical stripes, with `change` added to every value. */
+  const drawn = (change: (x: number, y: number) => number) => {
+    const data = new Uint8ClampedArray(width * height * 4);
+    for (let i = 0; i < data.length; i++) {
+      const [x, y] = [Math.floor(i / 4) % width, Math.floor(i / 4 / width)];
+      data[i] = (Math.floor(x / 10) % 2 ? 160 : 90) + change(x, y);
+    }
+    return { data, width, height };
+  };
+  const original = drawn(() => 0);
+
+  it.each([
+    ['nothing changed', () => 0],
+    ['every value is off by one', () => 1],
+    ['a few letters have other edges', (x: number, y: number) => (y < 6 && x % 4 === 0 ? 60 : 0)],
+  ])('is the same when %s', (_, change) => expect(looksTheSame(original, drawn(change))).toBe(true));
+
+  it.each([
+    ['everything is slightly tinted', () => 6],
+    ['fine grain was added', (x: number, y: number) => ((x + y) % 2 ? 8 : -8)],
+    ['one small thing appeared', (x: number, y: number) => (x < 16 && y < 16 ? 40 : 0)],
+  ])('is different when %s', (_, change) => expect(looksTheSame(original, drawn(change))).toBe(false));
+
+  it('is different when the size changed', () => {
+    expect(looksTheSame(original, { ...original, width: height, height: width })).toBe(false);
   });
 });

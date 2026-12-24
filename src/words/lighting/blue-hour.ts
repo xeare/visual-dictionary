@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'twilight dusk dawn evening blue sky after sunset before sunrise lights in windows city cozy melancholy calm nightfall',
-  confusedWith: ['golden-hour', 'moonlight', 'color-temperature'],
+  confusedWith: ['golden-hour', 'moonlight', 'color-temperature', 'day-night-cycle'],
   order: 225,
   picture: {
     kind: 'painted',

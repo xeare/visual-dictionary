@@ -104,7 +104,15 @@ export default defineWord({
   ],
   searches:
     'character design circle square triangle round friendly cute villain evil spiky pointy sturdy tank boxy personality everyone looks the same generic body cartoon',
-  confusedWith: ['readable-silhouette', 'palette-swap', 'chibi', 'rubber-hose'],
+  confusedWith: [
+    'readable-silhouette',
+    'palette-swap',
+    'chibi',
+    'rubber-hose',
+    'exaggerated-proportions',
+    'taper',
+    'wonky-shapes',
+  ],
   order: 100,
   picture: {
     kind: 'motion',

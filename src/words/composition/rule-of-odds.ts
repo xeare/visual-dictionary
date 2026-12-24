@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'odd number three five group cluster props trees rocks placement how many looks artificial even pairs decorating arrangement',
-  confusedWith: ['triangular-composition', 'set-dressing', 'rule-of-thirds'],
+  confusedWith: ['triangular-composition', 'set-dressing', 'rule-of-thirds', 'big-medium-small'],
   order: 21,
   picture: {
     kind: 'painted',

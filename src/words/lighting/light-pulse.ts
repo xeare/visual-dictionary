@@ -13,7 +13,7 @@ export default defineWord({
   ],
   searches:
     'breathing glow throbbing heartbeat magic crystal pickup collectible alarm warning light fade in and out pulsing blinking slowly save point',
-  confusedWith: ['light-flicker', 'emissive', 'bloom'],
+  confusedWith: ['light-flicker', 'emissive', 'bloom', 'low-health-warning'],
   order: 194,
   picture: {
     kind: 'painted',

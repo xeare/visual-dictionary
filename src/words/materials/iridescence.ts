@@ -18,6 +18,7 @@ export default defineWord({
     'metal-flakes',
     'opalescence',
     'heat-tint',
+    'rainbow',
   ],
   order: 80,
   picture: {

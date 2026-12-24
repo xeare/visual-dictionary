@@ -15,6 +15,8 @@ export default defineWord({
     'frame-within-a-frame',
     'damage-flash',
     'letterboxing',
+    'iris-wipe',
+    'low-health-warning',
   ],
   order: 47,
   picture: {

@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'hp bar chip damage trailing ghost drain delayed health chunk souls fighting ui life meter hud feedback health bar lag',
-  confusedWith: ['hit-flash', 'hit-stop', 'floating-damage-numbers', 'smoothing'],
+  confusedWith: ['hit-flash', 'hit-stop', 'floating-damage-numbers', 'smoothing', 'segmented-health-bar'],
   order: 41,
   picture: {
     kind: 'motion',
