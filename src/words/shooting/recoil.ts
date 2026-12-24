@@ -35,7 +35,7 @@ export default defineWord({
   ],
   searches:
     'kickback kick gun shooter cannon blaster muzzle rise climb fire shot shooting punch punchy fps weapon recoil weightless toy laser',
-  confusedWith: ['knockback', 'screen-shake', 'camera-kick', 'muzzle-flash'],
+  confusedWith: ['knockback', 'screen-shake', 'camera-kick', 'muzzle-flash', 'burst-fire'],
   order: 20,
   picture: {
     kind: 'motion',

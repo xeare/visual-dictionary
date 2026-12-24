@@ -17,7 +17,16 @@ export default defineWord({
   ],
   searches:
     'ability recharge timer icon skill pie clock dark overlay mmo moba league of legends wow when can i use it again hotbar spell reload',
-  confusedWith: ['radial-menu', 'segmented-health-bar', 'button-states', 'charge-up'],
+  confusedWith: [
+    'radial-menu',
+    'segmented-health-bar',
+    'button-states',
+    'charge-up',
+    'hotbar',
+    'quick-time-event',
+    'stamina-ring',
+    'overheat',
+  ],
   order: 30,
   picture: {
     kind: 'motion',

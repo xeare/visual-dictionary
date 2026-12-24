@@ -22,7 +22,7 @@ export default defineWord({
   ],
   searches:
     'hit box hurtbox collision bigger area sword passes through missed should have hit unfair near miss reach range hit detection forgiving outline debug',
-  confusedWith: ['target-magnetism', 'coyote-time'],
+  confusedWith: ['target-magnetism', 'coyote-time', 'splash-damage'],
   order: 90,
   picture: {
     kind: 'motion',

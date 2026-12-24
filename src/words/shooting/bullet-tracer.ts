@@ -52,7 +52,7 @@ export default defineWord({
   ],
   searches:
     'bullet line streak light laser lines from gun shots invisible bullets where did I shoot tracer rounds star wars glowing',
-  confusedWith: ['trail', 'muzzle-flash'],
+  confusedWith: ['trail', 'muzzle-flash', 'tunneling', 'burst-fire', 'hitscan'],
   order: 30,
   picture: {
     kind: 'motion',

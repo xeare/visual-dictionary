@@ -25,6 +25,7 @@ export default defineWord({
     'golden-spiral',
     'asymmetrical-balance',
     'rule-of-odds',
+    'over-the-shoulder',
   ],
   order: 5,
   picture: {

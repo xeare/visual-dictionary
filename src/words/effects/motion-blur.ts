@@ -18,6 +18,7 @@ export default defineWord({
     'speed-lines',
     'radial-blur',
     'ghosting',
+    'whip-pan',
   ],
   order: 15,
   picture: {

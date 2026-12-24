@@ -33,7 +33,7 @@ export default defineWord({
   ],
   searches:
     'rune summoning circle spell ritual pentagram symbols alchemy transmutation glyph seal wizard anime casting ground sigil',
-  confusedWith: ['shockwave', 'gobo', 'portal', 'decals'],
+  confusedWith: ['shockwave', 'gobo', 'portal', 'decals', 'summoner'],
   order: 136,
   picture: {
     kind: 'motion',

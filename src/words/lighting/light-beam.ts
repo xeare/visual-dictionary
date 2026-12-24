@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'lighthouse searchlight flashlight cone headlights in fog volumetric spotlight light shaft projector batman signal ufo visible light in air dusty',
-  confusedWith: ['god-rays', 'spot-light', 'volumetric-fog', 'bloom', 'vision-cone'],
+  confusedWith: ['god-rays', 'spot-light', 'volumetric-fog', 'bloom', 'vision-cone', 'loot-beam'],
   order: 152,
   picture: {
     kind: 'painted',

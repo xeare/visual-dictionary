@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['The view snapping over at every tap', 'The player pushed to the edge of the screen'],
   searches:
     "camera lead player off center see ahead side scroller platformer can't see enemies coming late reaction view",
-  confusedWith: ['lead-room', 'follow-camera', 'anticipation'],
+  confusedWith: ['lead-room', 'follow-camera', 'anticipation', 'camera-deadzone'],
   order: 110,
   picture: {
     kind: 'motion',

@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'skillshot indicator moba league lol dota hades aim aiming range line arrow projectile hitbox preview cast lane ground guide reticle spell',
-  confusedWith: ['decals', 'leading-lines', 'attack-marker'],
+  confusedWith: ['decals', 'leading-lines', 'attack-marker', 'trajectory-preview'],
   order: 35,
   picture: {
     kind: 'motion',

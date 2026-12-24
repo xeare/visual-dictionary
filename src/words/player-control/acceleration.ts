@@ -50,7 +50,7 @@ export default defineWord({
   ],
   searches:
     'slippery ice sluggish snappy responsive stiff robotic run start stop speed up slow down deceleration friction momentum ramp glide heavy movement',
-  confusedWith: ['easing', 'skid-turn', 'dash'],
+  confusedWith: ['easing', 'skid-turn', 'dash', 'momentum'],
   order: 10,
   picture: {
     kind: 'motion',

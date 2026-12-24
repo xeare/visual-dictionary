@@ -16,7 +16,18 @@ export default defineWord({
   ],
   searches:
     'waypoint quest marker where do i go lost arrow diamond distance meters destination guide indicator off screen pointer skyrim compass',
-  confusedWith: ['minimap', 'lock-on-reticle', 'alert-icon', 'damage-direction-indicator'],
+  confusedWith: [
+    'minimap',
+    'lock-on-reticle',
+    'alert-icon',
+    'damage-direction-indicator',
+    'rally-point',
+    'button-prompt',
+    'compass-bar',
+    'off-screen-indicator',
+    'landmark',
+    'loot-beam',
+  ],
   order: 72,
   picture: {
     kind: 'motion',

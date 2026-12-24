@@ -18,6 +18,7 @@ export default defineWord({
     'one-point-perspective',
     'radial-composition',
     's-curve',
+    'branching-paths',
   ],
   order: 10,
   picture: {

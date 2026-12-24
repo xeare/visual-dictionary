@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'death star surface detail nurnies sci fi hull texture tiny boxes spaceship looks like a toy too smooth plain borg cube scale',
-  confusedWith: ['kitbashing', 'panel-lines', 'displacement', 'big-medium-small'],
+  confusedWith: ['kitbashing', 'panel-lines', 'displacement', 'big-medium-small', 'graybox'],
   order: 62,
   picture: {
     kind: 'painted',

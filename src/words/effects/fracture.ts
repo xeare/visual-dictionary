@@ -68,6 +68,8 @@ export default defineWord({
     'armor-break',
     'frozen-solid',
     'cracked-mud',
+    'splitting-enemy',
+    'crumbling-platform',
   ],
   order: 100,
   picture: {

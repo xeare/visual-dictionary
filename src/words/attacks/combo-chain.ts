@@ -21,6 +21,7 @@ export default defineWord({
     'feint',
     'flurry',
     'spin-attack',
+    'combo-counter',
   ],
   order: 40,
   picture: {

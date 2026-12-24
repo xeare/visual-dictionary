@@ -33,7 +33,7 @@ export default defineWord({
   ],
   searches:
     'electric shock shocked zapped taser lightning stun electrified tesla coil skeleton cartoon paralyzed current buzz jolt pikachu',
-  confusedWith: ['lightning-arc', 'hitstun', 'jitter', 'frozen-solid'],
+  confusedWith: ['lightning-arc', 'hitstun', 'jitter', 'frozen-solid', 'chain-lightning'],
   order: 34,
   picture: {
     kind: 'motion',

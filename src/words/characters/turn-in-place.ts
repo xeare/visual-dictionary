@@ -26,7 +26,7 @@ export default defineWord({
   ],
   searches:
     'rotate on the spot spinning turntable standing feet slide when turning camera look around pivot swivel step around',
-  confusedWith: ['foot-sliding', 'head-tracking'],
+  confusedWith: ['foot-sliding', 'head-tracking', 'tank-controls'],
   order: 12,
   picture: {
     kind: 'motion',

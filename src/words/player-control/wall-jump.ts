@@ -27,7 +27,7 @@ export default defineWord({
   ],
   searches:
     'bounce between walls wall kick climb shaft zigzag ninja parkour jump off wall mario megaman ricochet narrow',
-  confusedWith: ['wall-slide', 'double-jump', 'ledge-grab'],
+  confusedWith: ['wall-slide', 'double-jump', 'ledge-grab', 'wall-run'],
   order: 75,
   picture: {
     kind: 'motion',

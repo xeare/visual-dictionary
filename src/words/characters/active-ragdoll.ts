@@ -118,7 +118,7 @@ export default defineWord({
   ],
   searches:
     'physical animation wobbly drunk stumble balance powered ragdoll gang beasts human fall flat euphoria gta stagger flail physics hit reaction',
-  confusedWith: ['ragdoll', 'procedural-animation', 'overshoot'],
+  confusedWith: ['ragdoll', 'procedural-animation', 'overshoot', 'physics-jitter'],
   order: 52,
   picture: {
     kind: 'motion',

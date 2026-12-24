@@ -29,7 +29,15 @@ export default defineWord({
   ],
   searches:
     'super saiyan power up glow around character flames energy buff status poison holy boss elite rare enemy surrounding light ki chakra',
-  confusedWith: ['outline-highlight', 'energy-shield', 'bloom', 'charge-up', 'enrage', 'aurora'],
+  confusedWith: [
+    'outline-highlight',
+    'energy-shield',
+    'bloom',
+    'charge-up',
+    'enrage',
+    'aurora',
+    'level-up-burst',
+  ],
   order: 133,
   picture: {
     kind: 'motion',

@@ -297,6 +297,8 @@ export default defineWord({
     'target-magnetism',
     'weak-point',
     'objective-marker',
+    'orbit-camera',
+    'twin-stick-aiming',
   ],
   order: 120,
   picture: {

@@ -26,6 +26,7 @@ export default defineWord({
     'charge-attack',
     'feint',
     'alert-icon',
+    'crusher',
   ],
   order: 10,
   picture: {

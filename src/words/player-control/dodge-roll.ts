@@ -45,7 +45,7 @@ export default defineWord({
   ],
   searches:
     'evade somersault tumble roll out of the way dark souls elden ring avoid attack duck invincible sidestep escape',
-  confusedWith: ['dash', 'invincibility-frames', 'animation-canceling', 'air-recovery'],
+  confusedWith: ['dash', 'invincibility-frames', 'animation-canceling', 'air-recovery', 'ground-slide'],
   order: 95,
   picture: {
     kind: 'motion',

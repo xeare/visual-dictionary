@@ -10,7 +10,16 @@ export default defineWord({
   wrong: ['Lamps that glow but light nothing', 'Bright areas with no visible source'],
   searches:
     'lamp in scene motivated light cozy room visible bulb desk lamp neon sign tv glow night interior film',
-  confusedWith: ['point-light', 'emissive', 'bloom', 'cyberpunk', 'pools-of-light', 'light-flicker'],
+  confusedWith: [
+    'point-light',
+    'emissive',
+    'bloom',
+    'cyberpunk',
+    'pools-of-light',
+    'light-flicker',
+    'safe-room',
+    'signposting',
+  ],
   order: 190,
   picture: {
     kind: 'painted',

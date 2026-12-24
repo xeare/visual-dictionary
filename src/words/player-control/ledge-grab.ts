@@ -69,7 +69,17 @@ export default defineWord({
   ],
   searches:
     'hang from edge cliffhanger pull up climb up mantle grab platform catch ledge hands parkour tomb raider almost fell',
-  confusedWith: ['wall-slide', 'corner-correction', 'wall-jump', 'coyote-time', 'grapple-swing'],
+  confusedWith: [
+    'wall-slide',
+    'corner-correction',
+    'wall-jump',
+    'coyote-time',
+    'grapple-swing',
+    'climbable-ledge-markings',
+    'ladder',
+    'ledge-forgiveness',
+    'mantle',
+  ],
   order: 80,
   picture: {
     kind: 'motion',

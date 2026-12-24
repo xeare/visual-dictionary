@@ -42,7 +42,7 @@ export default defineWord({
   ],
   searches:
     'bullet hell shmup danmaku ring spiral fan spread lots of bullets circles boss dodge touhou undertale shapes enemy shooting everywhere',
-  confusedWith: ['particles', 'shockwave'],
+  confusedWith: ['particles', 'shockwave', 'rotating-laser', 'bullet-spread'],
   order: 110,
   picture: {
     kind: 'motion',

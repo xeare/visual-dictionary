@@ -18,6 +18,7 @@ export default defineWord({
     'desaturation',
     'film-burn',
     'night-vision',
+    'perlin-noise',
   ],
   order: 50,
   picture: {

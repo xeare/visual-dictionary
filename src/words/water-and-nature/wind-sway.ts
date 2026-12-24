@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Everything swinging together in rhythm', 'Whole plants sliding sideways'],
   searches:
     'grass moving wind blowing trees foliage gust breeze swaying field static plants lifeless waves wheat vertex',
-  confusedWith: ['follow-through', 'grass-interaction', 'falling-leaves'],
+  confusedWith: ['follow-through', 'grass-interaction', 'falling-leaves', 'wind-zone'],
   order: 90,
   picture: {
     kind: 'motion',

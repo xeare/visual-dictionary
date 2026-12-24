@@ -25,7 +25,16 @@ export default defineWord({
   right: ['Never goes past the target', 'Every hop is smaller and quicker'],
   wrong: ['Going past the target and coming back (that is overshoot)', 'Hops that are all the same size'],
   searches: 'bouncy bounces ball rebound hop hopping drop falling land lands playful cartoon coin loot stiff',
-  confusedWith: ['overshoot', 'squash-and-stretch', 'arcs', 'ease-out', 'bobbing', 'ground-bounce'],
+  confusedWith: [
+    'overshoot',
+    'squash-and-stretch',
+    'arcs',
+    'ease-out',
+    'bobbing',
+    'ground-bounce',
+    'bounce-pad',
+    'ricochet',
+  ],
   order: 35,
   picture: {
     kind: 'motion',

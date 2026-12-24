@@ -19,7 +19,7 @@ export default defineWord({
   ],
   searches:
     'enemy hides behind crate wall cover shooter gears of war duck lean out peek smart ai just stands there shooting survive',
-  confusedWith: ['flanking', 'kiting'],
+  confusedWith: ['flanking', 'kiting', 'crouch'],
   order: 36,
   picture: {
     kind: 'motion',

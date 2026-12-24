@@ -17,7 +17,14 @@ export default defineWord({
   ],
   searches:
     'hearts zelda pips chunks ticks hp bar how many hits left lives count blocks cells notches life bar hud',
-  confusedWith: ['delayed-health-bar', 'low-health-warning', 'cooldown-sweep', 'diegetic-interface'],
+  confusedWith: [
+    'delayed-health-bar',
+    'low-health-warning',
+    'cooldown-sweep',
+    'diegetic-interface',
+    'floating-nameplate',
+    'stamina-ring',
+  ],
   order: 10,
   picture: {
     kind: 'motion',

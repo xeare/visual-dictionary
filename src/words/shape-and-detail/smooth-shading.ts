@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Every triangle visible (that is flat shading)', 'Strange dark smears on flat boxes'],
   searches:
     'facets visible triangles polygons faceted round sphere normals weighted normals smoothing groups autosmooth shade smooth',
-  confusedWith: ['flat-shading', 'bevel', 'low-poly'],
+  confusedWith: ['flat-shading', 'bevel', 'low-poly', 'inverted-normals'],
   order: 20,
   picture: {
     kind: 'painted',

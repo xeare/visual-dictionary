@@ -17,6 +17,9 @@ export default defineWord({
     'one-point-perspective',
     'minimap',
     'cutaway',
+    'orbit-camera',
+    'top-down',
+    'hex-grid',
   ],
   order: 10,
   picture: {

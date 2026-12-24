@@ -26,6 +26,7 @@ export default defineWord({
     'x-ray-silhouette',
     'energy-shield',
     'diegetic-interface',
+    'ghost-placement',
   ],
   order: 142,
   picture: {

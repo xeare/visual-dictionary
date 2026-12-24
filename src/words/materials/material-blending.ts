@@ -11,7 +11,7 @@ export default defineWord({
   wrong: ['A hard edge between textures', 'A see-through fade where both show at once'],
   searches:
     'terrain ground grass path transition edge seam border mix two textures dirt height blend vertex paint sharp line',
-  confusedWith: ['moss', 'tiling', 'texture-stretching'],
+  confusedWith: ['moss', 'tiling', 'texture-stretching', 'biome-blending'],
   order: 170,
   picture: {
     kind: 'painted',

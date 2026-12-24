@@ -10,7 +10,15 @@ export default defineWord({
   wrong: ['Appearing or disappearing in one frame', 'Dots big enough to notice at normal distance'],
   searches:
     'screen door transparency fade out disappear popping pop in trees camera close see through dots stipple crossfade',
-  confusedWith: ['level-of-detail', 'dissolve', 'dithering', 'cutaway'],
+  confusedWith: [
+    'level-of-detail',
+    'dissolve',
+    'dithering',
+    'cutaway',
+    'camera-collision',
+    'pop-in',
+    'secret-area',
+  ],
   order: 40,
   picture: {
     kind: 'painted',

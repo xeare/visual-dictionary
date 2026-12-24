@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'ease out decelerate deceleration snappy responsive cushioned ui menu slide settle smooth stop tween cubic exponential fast start slow end dash panel glide brake',
-  confusedWith: ['easing', 'ease-in', 'bounce', 'follow-camera', 'staggered-timing'],
+  confusedWith: ['easing', 'ease-in', 'bounce', 'follow-camera', 'staggered-timing', 'count-up-numbers'],
   order: 7,
   picture: {
     kind: 'motion',

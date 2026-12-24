@@ -61,7 +61,14 @@ export default defineWord({
   ],
   searches:
     'enemies surround smart ai go around behind you attack from the side pincer dumb enemies all come from the front squad tactics cover',
-  confusedWith: ['attack-tokens', 'circle-strafing', 'taking-cover'],
+  confusedWith: [
+    'attack-tokens',
+    'circle-strafing',
+    'taking-cover',
+    'ambush',
+    'swarm-surround',
+    'chokepoint',
+  ],
   order: 35,
   picture: {
     kind: 'motion',

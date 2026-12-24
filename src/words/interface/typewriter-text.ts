@@ -13,7 +13,7 @@ export default defineWord({
   wrong: ['The whole block of text pops in at once', 'No way to skip it', 'So slow that people wait to read'],
   searches:
     'dialogue box letter by letter talking rpg text scroll undertale animal crossing visual novel speech bubble typing out words reveal',
-  confusedWith: ['staggered-timing', 'on-twos'],
+  confusedWith: ['staggered-timing', 'on-twos', 'dialogue-box'],
   order: 90,
   picture: {
     kind: 'motion',

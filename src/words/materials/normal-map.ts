@@ -25,6 +25,7 @@ export default defineWord({
     'diamond-plate',
     'leather-grain',
     'scales',
+    'inverted-normals',
   ],
   order: 140,
   picture: {

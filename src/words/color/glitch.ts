@@ -26,6 +26,7 @@ export default defineWord({
     'vaporwave',
     'anaglyph-3d',
     'compression-artifacts',
+    'screen-tearing',
   ],
   order: 57,
   picture: {

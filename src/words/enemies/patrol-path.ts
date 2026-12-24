@@ -38,7 +38,7 @@ export default defineWord({
   ],
   searches:
     'guard walks back and forth route waypoints stealth enemies stand still lifeless rounds sentry loop walking between points nav points',
-  confusedWith: ['vision-cone', 'leash-range', 'path-following'],
+  confusedWith: ['vision-cone', 'leash-range', 'path-following', 'pathfinding'],
   order: 74,
   picture: {
     kind: 'motion',

@@ -69,7 +69,15 @@ export default defineWord({
   ],
   searches:
     'radar map corner hud where am i lost dots enemies nearby navigation gta round map overview compass',
-  confusedWith: ['objective-marker', 'radial-menu', 'isometric'],
+  confusedWith: [
+    'objective-marker',
+    'radial-menu',
+    'isometric',
+    'fog-of-war',
+    'split-screen',
+    'top-down',
+    'compass-bar',
+  ],
   order: 70,
   picture: {
     kind: 'motion',

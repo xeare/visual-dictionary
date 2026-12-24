@@ -27,7 +27,7 @@ export default defineWord({
   wrong: ['Coins left just out of reach', 'Items that slow down as they arrive (that is smoothing)'],
   searches:
     'loot magnet coin attraction vacuum suck collect item auto pickup xp orbs gems fly to player attract missed coins tedious survivors',
-  confusedWith: ['smoothing', 'particles'],
+  confusedWith: ['smoothing', 'particles', 'breadcrumbing', 'coin-fly-to-counter', 'loot-fountain'],
   order: 82,
   picture: {
     kind: 'motion',

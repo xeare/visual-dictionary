@@ -66,7 +66,7 @@ export default defineWord({
   ],
   searches:
     'weapon wheel pie menu circle selection gta emote wheel controller stick quick select ring inventory round menu',
-  confusedWith: ['cooldown-sweep', 'minimap', 'button-states'],
+  confusedWith: ['cooldown-sweep', 'minimap', 'button-states', 'hotbar', 'inventory-grid', 'skill-tree'],
   order: 60,
   picture: {
     kind: 'motion',

@@ -135,7 +135,13 @@ export default defineWord({
   ],
   searches:
     'damage numbers popups crit critical rpg combat text floating hit hades borderlands dfo mmo dps counter hit points popup',
-  confusedWith: ['delayed-health-bar', 'hitmarker'],
+  confusedWith: [
+    'delayed-health-bar',
+    'hitmarker',
+    'floating-nameplate',
+    'combo-counter',
+    'count-up-numbers',
+  ],
   order: 39,
   picture: {
     kind: 'motion',

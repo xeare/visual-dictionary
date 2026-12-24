@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'panning uv scroll moving texture energy flow waterfall lava conveyor belt force field sliding pattern flowing sword glow animate surface',
-  confusedWith: ['flow-map', 'flipbook', 'tiling'],
+  confusedWith: ['flow-map', 'flipbook', 'tiling', 'conveyor-belt'],
   order: 63,
   picture: {
     kind: 'motion',

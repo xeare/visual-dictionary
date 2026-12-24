@@ -19,7 +19,16 @@ export default defineWord({
   ],
   searches:
     'laser ray death ray lightsaber tractor beam continuous shot plasma turret cannon light line straight glow sci-fi boss attack',
-  confusedWith: ['lightning-arc', 'god-rays', 'bloom', 'charge-up', 'sword-beam'],
+  confusedWith: [
+    'lightning-arc',
+    'god-rays',
+    'bloom',
+    'charge-up',
+    'sword-beam',
+    'rotating-laser',
+    'laser-sight',
+    'piercing-shot',
+  ],
   order: 123,
   picture: {
     kind: 'motion',

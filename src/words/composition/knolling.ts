@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'flat lay flatlay top down items arranged neatly tidy inventory loadout equipment screen tools organized grid gear overhead kit',
-  confusedWith: ['set-dressing', 'symmetry', 'isometric'],
+  confusedWith: ['set-dressing', 'symmetry', 'isometric', 'top-down'],
   order: 62,
   picture: {
     kind: 'painted',

@@ -72,7 +72,7 @@ export default defineWord({
   ],
   searches:
     'cascade wave stagger delay offset sequence domino ui cards choreographed unison list menu ripple reveal group items beat one after another',
-  confusedWith: ['easing', 'ease-out', 'typewriter-text'],
+  confusedWith: ['easing', 'ease-out', 'typewriter-text', 'card-flip-reveal'],
   order: 8,
   picture: {
     kind: 'motion',

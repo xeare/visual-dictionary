@@ -48,7 +48,7 @@ export default defineWord({
   ],
   searches:
     'turn around reverse direction change brake sliding slide stop drift dust heels mario sonic flips instantly weightless momentum turnaround pivot',
-  confusedWith: ['foot-sliding', 'acceleration'],
+  confusedWith: ['foot-sliding', 'acceleration', 'slippery-ice', 'ground-slide', 'tank-controls'],
   order: 15,
   picture: {
     kind: 'motion',

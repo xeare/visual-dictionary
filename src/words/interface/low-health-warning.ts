@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'nearly dead red screen heartbeat danger critical blood edges pulsing damage vignette low hp call of duty about to die blinking bar',
-  confusedWith: ['damage-flash', 'vignette', 'light-pulse', 'segmented-health-bar', 'enrage'],
+  confusedWith: ['damage-flash', 'vignette', 'light-pulse', 'segmented-health-bar', 'enrage', 'stamina-ring'],
   order: 20,
   picture: {
     kind: 'motion',

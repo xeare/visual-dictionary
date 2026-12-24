@@ -27,6 +27,7 @@ export default defineWord({
     'color-inversion',
     'pop-art',
     'compression-artifacts',
+    'terracing',
   ],
   order: 25,
   picture: {

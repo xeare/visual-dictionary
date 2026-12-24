@@ -18,6 +18,7 @@ export default defineWord({
     'visual-hierarchy',
     'knolling',
     'rule-of-odds',
+    'poisson-disk-scattering',
   ],
   order: 60,
   picture: {

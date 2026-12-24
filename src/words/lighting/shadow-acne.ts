@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Stripes that belong to the texture', 'A gap under objects after the fix (that is Peter-panning)'],
   searches:
     'weird stripes lines on ground zebra pattern moire flickering shadow bug striped artifacts glitch speckles self shadowing bias',
-  confusedWith: ['peter-panning', 'blocky-shadows', 'hatching', 'dithering'],
+  confusedWith: ['peter-panning', 'blocky-shadows', 'hatching', 'dithering', 'z-fighting'],
   order: 256,
   picture: {
     kind: 'painted',

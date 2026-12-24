@@ -41,7 +41,7 @@ export default defineWord({
   ],
   searches:
     'damping damp lerp smooth follow lag behind snapping snaps teleports jumps to value health bar slides camera turret turn chase cursor exponential interpolation',
-  confusedWith: ['easing', 'overshoot', 'follow-camera', 'pickup-magnet'],
+  confusedWith: ['easing', 'overshoot', 'follow-camera', 'pickup-magnet', 'gimbal-lock', 'rubber-banding'],
   order: 7,
   picture: {
     kind: 'motion',

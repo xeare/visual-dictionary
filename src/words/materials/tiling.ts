@@ -18,6 +18,11 @@ export default defineWord({
     'pattern-break',
     'diamond-plate',
     'fabric-weave',
+    'moire',
+    'texture-bleeding',
+    'tile-seams',
+    'autotiling',
+    'wave-function-collapse',
   ],
   order: 180,
   picture: {

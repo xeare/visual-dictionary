@@ -34,7 +34,16 @@ export default defineWord({
   wrong: ['The blast appears from nothing', 'Specks drifting outward, which looks like a leak'],
   searches:
     'charging power gather energy suck in build up wind up spell cast hold button big attack kamehameha absorb before shot',
-  confusedWith: ['anticipation', 'aura', 'particles', 'energy-beam', 'effect-timing', 'cooldown-sweep'],
+  confusedWith: [
+    'anticipation',
+    'aura',
+    'particles',
+    'energy-beam',
+    'effect-timing',
+    'cooldown-sweep',
+    'chest-opening-buildup',
+    'level-up-burst',
+  ],
   order: 120,
   picture: {
     kind: 'motion',

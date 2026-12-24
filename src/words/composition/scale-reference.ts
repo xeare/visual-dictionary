@@ -16,6 +16,8 @@ export default defineWord({
     'negative-space',
     'visual-hierarchy',
     'fill-the-frame',
+    'landmark',
+    'vantage-point',
   ],
   order: 50,
   picture: {

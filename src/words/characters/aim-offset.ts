@@ -73,7 +73,7 @@ export default defineWord({
   ],
   searches:
     'aiming up down gun bow points wrong way spine bend look up shoot third person shooter weapon rotates torso twist aim blend',
-  confusedWith: ['head-tracking', 'upper-lower-body-split'],
+  confusedWith: ['head-tracking', 'upper-lower-body-split', 'gimbal-lock'],
   order: 34,
   picture: {
     kind: 'motion',

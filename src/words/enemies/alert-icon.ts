@@ -16,7 +16,7 @@ export default defineWord({
   ],
   searches:
     'exclamation mark metal gear solid sound spotted you question mark suspicious enemy noticed me above head aggro stealth detection emote',
-  confusedWith: ['vision-cone', 'telegraphing', 'objective-marker'],
+  confusedWith: ['vision-cone', 'telegraphing', 'objective-marker', 'hearing-radius', 'speech-bubble'],
   order: 73,
   picture: {
     kind: 'motion',

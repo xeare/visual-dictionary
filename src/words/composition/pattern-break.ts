@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Several different ones, so none stands out', 'A difference so small you must search for it'],
   searches:
     'odd one out different stands out unique among many repetition rhythm repeating crowd individual rebel secret door hint anomaly',
-  confusedWith: ['accent-color', 'visual-hierarchy', 'tiling'],
+  confusedWith: ['accent-color', 'visual-hierarchy', 'tiling', 'poisson-disk-scattering'],
   order: 56,
   picture: {
     kind: 'painted',

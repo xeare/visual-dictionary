@@ -16,6 +16,7 @@ export default defineWord({
     'apex-hang-time',
     'variable-jump-height',
     'generous-hitbox',
+    'ledge-forgiveness',
   ],
   order: 50,
   picture: {

@@ -30,7 +30,7 @@ export default defineWord({
   ],
   searches:
     'cling grip stick to wall slow fall climb down scrape friction ninja megaman hollow knight wall hang dust descend',
-  confusedWith: ['wall-jump', 'ledge-grab', 'fall-gravity'],
+  confusedWith: ['wall-jump', 'ledge-grab', 'fall-gravity', 'wall-run'],
   order: 70,
   picture: {
     kind: 'motion',

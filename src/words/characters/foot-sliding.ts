@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'skating ice skating moonwalk feet slip slide walking running in place root motion treadmill speed mismatch',
-  confusedWith: ['foot-placement', 'animation-blending', 'skid-turn', 'turn-in-place'],
+  confusedWith: ['foot-placement', 'animation-blending', 'skid-turn', 'turn-in-place', 'slippery-ice'],
   order: 20,
   picture: {
     kind: 'motion',

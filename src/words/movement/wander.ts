@@ -59,7 +59,7 @@ export default defineWord({
   wrong: ['Twitching on the spot', 'An obvious repeated circle', 'Heading somewhere on purpose'],
   searches:
     'random movement firefly butterfly fish insect aimless roam roaming idle creature twitchy jittery meander drifting noise perlin steering floating around',
-  confusedWith: ['path-following', 'jitter', 'particles'],
+  confusedWith: ['path-following', 'jitter', 'particles', 'obstacle-avoidance', 'random-walk'],
   order: 78,
   picture: {
     kind: 'motion',

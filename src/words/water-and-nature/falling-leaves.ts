@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'falling leaves autumn petals cherry blossom sakura flutter drift forest ambient foliage breeze trees fall seasonal tumbling floating',
-  confusedWith: ['snowfall', 'wind-sway'],
+  confusedWith: ['snowfall', 'wind-sway', 'confetti'],
   order: 95,
   picture: {
     kind: 'painted',

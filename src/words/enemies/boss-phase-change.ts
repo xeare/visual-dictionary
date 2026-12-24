@@ -94,7 +94,7 @@ export default defineWord({
   ],
   searches:
     'second phase boss transforms final form half health bar enraged gets angry new attacks second form this is not even my final form rage mode boring boss',
-  confusedWith: ['morph-targets', 'hit-flash', 'enrage', 'weak-point'],
+  confusedWith: ['morph-targets', 'hit-flash', 'enrage', 'weak-point', 'splitting-enemy', 'arena'],
   order: 70,
   picture: {
     kind: 'motion',

@@ -10,7 +10,7 @@ export default defineWord({
   wrong: ['Lights smeared into fuzzy blobs', 'Everything glowing (that is bloom)'],
   searches:
     'blurry circles lights background city night portrait christmas lights discs balls out of focus dreamy romantic',
-  confusedWith: ['depth-of-field', 'bloom', 'lens-flare'],
+  confusedWith: ['depth-of-field', 'bloom', 'lens-flare', 'rack-focus'],
   order: 80,
   picture: {
     kind: 'painted',

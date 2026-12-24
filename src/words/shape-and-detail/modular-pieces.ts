@@ -93,7 +93,14 @@ export default defineWord({
   ],
   searches:
     'building blocks kit tileset snap grid lego level design reusable walls gaps between walls do not line up assets skyrim dungeon',
-  confusedWith: ['kitbashing', 'toy-bricks', 'panel-lines'],
+  confusedWith: [
+    'kitbashing',
+    'toy-bricks',
+    'panel-lines',
+    'graybox',
+    'bsp-dungeon',
+    'wave-function-collapse',
+  ],
   order: 58,
   picture: {
     kind: 'motion',

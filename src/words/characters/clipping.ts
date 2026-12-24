@@ -13,7 +13,16 @@ export default defineWord({
   wrong: ['A knee or foot sticking out through cloth', 'Weapons or hands sunk into bodies or walls'],
   searches:
     'poking through cape through leg interpenetration intersecting mesh hair through shoulder sword through body goes through wall overlap ghost glitch',
-  confusedWith: ['cloth', 'soft-particles', 'candy-wrapper-twist', 'tangents', 'collision-knockback'],
+  confusedWith: [
+    'cloth',
+    'soft-particles',
+    'candy-wrapper-twist',
+    'tangents',
+    'collision-knockback',
+    'camera-collision',
+    'sprite-sorting-error',
+    'tunneling',
+  ],
   order: 135,
   picture: {
     kind: 'motion',

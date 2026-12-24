@@ -20,7 +20,7 @@ export default defineWord({
   ],
   searches:
     'rocks flying chunks rubble stones gravel ground slam hammer smash impact debris kick up earth shatter pieces heavy',
-  confusedWith: ['fracture', 'particles', 'dust-puff'],
+  confusedWith: ['fracture', 'particles', 'dust-puff', 'loot-fountain'],
   order: 75,
   picture: {
     kind: 'motion',

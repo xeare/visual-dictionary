@@ -49,7 +49,14 @@ export default defineWord({
   ],
   searches:
     'aoe marker telegraph danger zone red circle on the ground orange floor indicator where attack will land warning unfair hit from nowhere boss slam get out of the fire dodge',
-  confusedWith: ['spawn-warning', 'anticipation', 'vision-cone'],
+  confusedWith: [
+    'spawn-warning',
+    'anticipation',
+    'vision-cone',
+    'movement-range-tiles',
+    'range-circle',
+    'splash-damage',
+  ],
   order: 10,
   picture: {
     kind: 'motion',

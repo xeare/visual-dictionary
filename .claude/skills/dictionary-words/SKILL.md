@@ -48,7 +48,7 @@ Use `setting` for anything both versions need, such as night for a glow. Use `op
 
 **Materials, water, weather, special light, composition**: `kind: 'painted'`, a GLSL function that paints the picture from the position, the time and `on`. `src/pictures/painting.ts` lists the helpers for shapes, shadows and surfaces.
 
-- For a surface on an object, use `onStudioFloor` from `material-ball.ts` and write only the material. For light bouncing indoors, use `inRoom` from `room.ts`. `shapes.ts` has a pawn and a statue.
+- For a surface on an object, use `onStudioFloor` from `material-ball.ts` and write only the material. For light bouncing indoors, use `inRoom` from `room.ts`. `shapes.ts` has a pawn and a statue. For hills and mountains, give `overTerrain` from `terrain.ts` a height and a color.
 - Choose a subject people know the thing from: a candle for light inside wax, a swimming pool for caustics. Give it colors and framing no neighbor uses.
 - Keep it light: at most about 100 march steps, and 50 samples per pixel only where nothing less works.
 - When the word names a flaw, such as tiling or foot sliding, `with` shows the flaw, and `ask` says how to fix it and that the "with" picture shows the problem.
@@ -58,7 +58,7 @@ Use `setting` for anything both versions need, such as night for a glow. Use `op
 - Draw from `time` alone. Never keep anything between calls: pictures are paused, slowed and drawn at single moments.
 - It must read when paused. Leave faint traces of where things were or will be, with `alpha`, when `on` is true.
 - When speed is the point, include a rest, so the picture shows both fast and still (see `effects/motion-blur.ts`).
-- Anyone who fights, dodges or holds a sword comes from `fight.ts`: named stances, blending between them, and bursts for the moment of contact. Other people come from `figure.ts`, and anyone seen from above from `top-down.ts`. Falling, draping and pouring come from `simulation.ts`, which works everything out once so any moment can still be drawn. If you can write the movement as a formula instead, do.
+- Anyone who fights, dodges or holds a sword comes from `fight.ts`: named stances, blending between them, and bursts for the moment of contact. Other people come from `figure.ts`, and anyone seen from above from `top-down.ts`. `gunner.ts` is that same person holding a gun. `sketch.ts` has maps, platforms, chests, coins, items, houses, trees and text. Falling, draping and pouring come from `simulation.ts`, which works everything out once so any moment can still be drawn. If you can write the movement as a formula instead, do.
 - `still` is the one most telling moment. `frames` are the five that tell the story: before, the key moments, after. Put them close together around the thing that matters.
 
 **What the browser cannot show honestly**, such as a realistic face or a crowd: say so, and ask the user before adding a rough version.

@@ -16,6 +16,8 @@ export default defineWord({
     'value-contrast',
     'desaturation',
     'pattern-break',
+    'climbable-ledge-markings',
+    'rarity-colors',
   ],
   order: 36,
   picture: {

@@ -16,7 +16,14 @@ export default defineWord({
   ],
   searches:
     'hover pressed disabled focus click feedback menu feels dead ui button highlight unresponsive interface rollover active',
-  confusedWith: ['radial-menu', 'outline-highlight', 'cooldown-sweep'],
+  confusedWith: [
+    'radial-menu',
+    'outline-highlight',
+    'cooldown-sweep',
+    'skeleton-loading',
+    'tooltip',
+    'pressure-plate',
+  ],
   order: 50,
   picture: {
     kind: 'motion',

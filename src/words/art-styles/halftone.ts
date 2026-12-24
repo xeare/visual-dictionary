@@ -19,6 +19,7 @@ export default defineWord({
     'risograph',
     'pointillism',
     'pop-art',
+    'moire',
   ],
   order: 90,
   picture: {

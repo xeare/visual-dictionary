@@ -28,7 +28,7 @@ export default defineWord({
   ],
   searches:
     'enemies appear out of nowhere pop in on top of me spawn marker portal summoning circle glow rune arrive wave incoming unfair teleport',
-  confusedWith: ['attack-marker'],
+  confusedWith: ['attack-marker', 'rally-point', 'ambush', 'summoner'],
   order: 60,
   picture: {
     kind: 'motion',

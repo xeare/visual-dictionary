@@ -17,7 +17,7 @@ export default defineWord({
   ],
   searches:
     'enemy chases forever stop following me aggro range deaggro reset go back home mmo tether pull boundary territory camp',
-  confusedWith: ['patrol-path', 'kiting'],
+  confusedWith: ['patrol-path', 'kiting', 'last-known-position', 'safe-room'],
   order: 76,
   picture: {
     kind: 'motion',

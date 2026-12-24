@@ -9,7 +9,14 @@ export default defineWord({
   right: ['Subject sharp, background blurred', 'More blur farther from the focus'],
   wrong: ['Far things turning pale (that is fog)', 'Everything blurry'],
   searches: 'blur blurry background focus bokeh portrait cinematic photo macro',
-  confusedWith: ['distance-fog', 'vignette', 'motion-blur', 'frame-within-a-frame', 'miniature-look'],
+  confusedWith: [
+    'distance-fog',
+    'vignette',
+    'motion-blur',
+    'frame-within-a-frame',
+    'miniature-look',
+    'rack-focus',
+  ],
   order: 20,
   picture: {
     kind: 'scene',

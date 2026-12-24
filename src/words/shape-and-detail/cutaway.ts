@@ -15,7 +15,7 @@ export default defineWord({
   ],
   searches:
     'dollhouse cross section inside of a house see the rooms x-ray sliced open sims fallout shelter interior view cut in half technical illustration hidden wall',
-  confusedWith: ['x-ray-silhouette', 'dithered-fade', 'isometric'],
+  confusedWith: ['x-ray-silhouette', 'dithered-fade', 'isometric', 'inverted-normals'],
   order: 70,
   picture: {
     kind: 'painted',

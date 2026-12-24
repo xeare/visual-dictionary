@@ -28,7 +28,15 @@ export default defineWord({
   ],
   searches:
     'stealth guard sight field of view line of sight fov detection area sneaking metal gear commandos flashlight wedge what the enemy sees spotted unfair',
-  confusedWith: ['alert-icon', 'patrol-path', 'light-beam', 'attack-marker'],
+  confusedWith: [
+    'alert-icon',
+    'patrol-path',
+    'light-beam',
+    'attack-marker',
+    'fog-of-war',
+    'hearing-radius',
+    'last-known-position',
+  ],
   order: 72,
   picture: {
     kind: 'motion',

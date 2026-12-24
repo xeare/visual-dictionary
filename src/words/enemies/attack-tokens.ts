@@ -48,7 +48,7 @@ export default defineWord({
   ],
   searches:
     'kung fu circle battle circle everyone attacks at once take turns surrounded mob group fight unfair gang up crowd enemies wait one at a time slots',
-  confusedWith: ['circle-strafing', 'flocking', 'flanking'],
+  confusedWith: ['circle-strafing', 'flocking', 'flanking', 'swarm-surround'],
   order: 20,
   picture: {
     kind: 'motion',

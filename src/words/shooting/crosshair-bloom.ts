@@ -19,7 +19,7 @@ export default defineWord({
   ],
   searches:
     'crosshair gets bigger expanding reticle spread aim cross opens lines move apart inaccurate shooting too fast accuracy halo call of duty',
-  confusedWith: ['hitmarker', 'recoil', 'bloom'],
+  confusedWith: ['hitmarker', 'recoil', 'bloom', 'aim-down-sights', 'bullet-spread'],
   order: 50,
   picture: {
     kind: 'motion',

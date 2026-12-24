@@ -12,7 +12,7 @@ export default defineWord({
     'A flat line where the fog stops',
   ],
   searches: 'ground fog mist valley morning low fog swamp graveyard misty treetops creeping exponential dawn',
-  confusedWith: ['distance-fog', 'volumetric-fog', 'aerial-perspective', 'sea-of-clouds'],
+  confusedWith: ['distance-fog', 'volumetric-fog', 'aerial-perspective', 'sea-of-clouds', 'fog-of-war'],
   order: 20,
   picture: {
     kind: 'painted',

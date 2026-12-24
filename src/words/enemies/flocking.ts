@@ -90,7 +90,7 @@ export default defineWord({
   ],
   searches:
     'boids swarm birds fish school bats bees insects murmuration herd overlap stack on top of each other clump bunch up move together group',
-  confusedWith: ['particles', 'attack-tokens'],
+  confusedWith: ['particles', 'attack-tokens', 'formation-movement', 'obstacle-avoidance', 'swarm-surround'],
   order: 50,
   picture: {
     kind: 'motion',

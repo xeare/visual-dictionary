@@ -75,7 +75,7 @@ export default defineWord({
   ],
   searches:
     'predictive aim predict where player will be aim ahead shoot in front turret always misses behind moving target intercept enemy aim smart',
-  confusedWith: ['homing-projectile', 'camera-look-ahead'],
+  confusedWith: ['homing-projectile', 'camera-look-ahead', 'hitscan', 'trajectory-preview'],
   order: 100,
   picture: {
     kind: 'motion',

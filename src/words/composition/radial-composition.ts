@@ -14,7 +14,7 @@ export default defineWord({
   ],
   searches:
     'circular circle arrangement wheel spokes mandala petals sunburst ring around center middle rose window round layout converge',
-  confusedWith: ['symmetry', 'leading-lines', 'radial-blur', 'golden-spiral'],
+  confusedWith: ['symmetry', 'leading-lines', 'radial-blur', 'golden-spiral', 'hub-and-spoke'],
   order: 17,
   picture: {
     kind: 'painted',

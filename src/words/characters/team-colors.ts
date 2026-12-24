@@ -35,7 +35,7 @@ export default defineWord({
   wrong: ['Recoloring the whole character (that is a palette swap)', 'Two side colors that look alike'],
   searches:
     'red vs blue faction friend or foe enemy ally who is who confusing fight multiplayer uniform team fortress cape shield tell apart',
-  confusedWith: ['palette-swap', 'rim-light'],
+  confusedWith: ['palette-swap', 'rim-light', 'floating-nameplate'],
   order: 110,
   picture: {
     kind: 'motion',
